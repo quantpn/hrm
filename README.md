@@ -1,4 +1,4 @@
-# Odoo Pickle
+# Odoo Project Template
 
 ## About
 
