@@ -1,0 +1,66 @@
+name: vdx-dev-odoo
+services:
+    db:
+        image: postgres:17
+        environment:
+            POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+            POSTGRES_USER: odoo
+            POSTGRES_DB: postgres
+        volumes:
+            - postgresql-data:/var/lib/postgresql/data
+            - ./postgresql/postgresql.conf:/etc/postgresql/postgresql.conf
+        command: -c 'config_file=/etc/postgresql/postgresql.conf'
+        networks:
+            - backend
+        ports:
+            - 5432:5432
+        restart: always
+        secrets:
+            - postgres_password
+    odoo:
+        image: registry.vdx.vn/group/project
+        depends_on:
+            - db
+        environment:
+            PASSWORD_FILE: /run/secrets/postgres_password
+            HOST: db
+            PORT: 5432
+            USER: odoo
+        ports:
+            - 8069:8069
+            - 8072:8072
+        volumes:
+            - ../:/mnt/custom-addons
+            - ./etc:/etc/odoo
+            - ./logs:/var/log/odoo
+            - odoo-data:/var/lib/odoo
+        secrets:
+            - postgres_password
+        networks:
+            - backend
+        restart: always
+
+    logrotate:
+        image: ghcr.io/vdx-vn/logrotate
+        depends_on:
+            - odoo
+        environment:
+            - CRON_SCHEDULE=0 * * * *
+        volumes:
+            - ./logs:/var/log/logrotate
+            - ./logrotate:/conf
+        networks:
+            - backend
+        restart: always
+
+secrets:
+    postgres_password:
+        file: ./postgresql/password.txt
+
+volumes:
+    odoo-data:
+    postgresql-data:
+
+networks:
+    backend:
+        driver: bridge
