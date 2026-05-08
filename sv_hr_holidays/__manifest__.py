@@ -25,6 +25,6 @@
         'views/hr_leave_allocation.xml',
 
     ],
-    'installable': True,
+    'installable': False,
     'license': 'LGPL-3',
 }
