@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="resource_calendar_form_custome_inherit" model="ir.ui.view">
+        <field name="name">resource_calendar_form_inherit form</field>
+        <field name="model">resource.calendar</field>
+        <field name="inherit_id" ref="resource.resource_calendar_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="after">
+                <chatter reload_on_follower="True"/>
+            </xpath>
+            <xpath expr="//field[@name='tz']" position="after">
+                <field name="description"/>
+                <field name="number_work"/>
+                <field name="flexible_attendance"/>
+                <field name="break_minutes"/>
+                <field name="calendar_id"/>
+            </xpath>
+            <xpath expr="//field[@name='work_time_rate']" position="after">
+                <field name="is_morning_shift"/>
+                <field name="is_afternoon_shift"/>
+                <field name="is_full_shift"/>
+            </xpath>
+            <xpath expr="//group[@name='resource_working_hours']" position="inside">
+                <field name="applicable_job_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//page[@name='working_hours']" position="after">
+                <page string="Detail Calendar" name="detail_calendar">
+                    <group>
+                        <group>
+                            <field name="dayoff_time" />
+                            <field name="day_0_hour_from" widget="float_time"/>
+                            <field name="day_0_minutes_work" />
+                            <field name="day_1_hour_from" widget="float_time"/>
+                            <field name="day_1_minutes_work" />
+                            <field name="day_2_hour_from" widget="float_time"/>
+                            <field name="day_2_minutes_work" />
+                            <field name="day_3_hour_from" widget="float_time"/>
+                            <field name="day_3_minutes_work" />
+                            <field name="day_4_hour_from" widget="float_time"/>
+                            <field name="day_4_minutes_work" />
+                            <field name="day_5_hour_from" widget="float_time"/>
+                            <field name="day_5_minutes_work" />
+                            <field name="day_6_hour_from" widget="float_time"/>
+                            <field name="day_6_minutes_work" />
+                        </group>
+                        <group>
+                            <field name="dayof_week"/>
+                            <field name="day_0_hour_to" widget="float_time"/>
+                            <field name="day_0_minutes_rest"/>
+                            <field name="day_1_hour_to" widget="float_time"/>
+                            <field name="day_1_minutes_rest"/>
+                            <field name="day_2_hour_to" widget="float_time"/>
+                            <field name="day_2_minutes_rest"/>
+                            <field name="day_3_hour_to" widget="float_time"/>
+                            <field name="day_3_minutes_rest"/>
+                            <field name="day_4_hour_to" widget="float_time"/>
+                            <field name="day_4_minutes_rest"/>
+                            <field name="day_5_hour_to" widget="float_time"/>
+                            <field name="day_5_minutes_rest"/>
+                            <field name="day_6_hour_to" widget="float_time"/>
+                            <field name="day_6_minutes_rest"/>
+                        </group>
+                        <group>
+                            <field name="day_0_hours_work"/>
+                            <field name="day_1_hours_work"/>
+                            <field name="day_2_hours_work"/>
+                            <field name="day_3_hours_work"/>
+                            <field name="day_4_hours_work"/>
+                            <field name="day_5_hours_work"/>
+                            <field name="day_6_hours_work"/>
+                        </group>
+                        <group>
+                            <field name="max_daily_work_hours"/>
+                            <field name="has_morning_afternoon_shift"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>

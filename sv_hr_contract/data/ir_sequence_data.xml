@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="seq_hr_contract" model="ir.sequence">
+            <field name="name">Mã Hợp Đồng Sequence</field>
+            <field name="code">hr.contract.sequence</field>
+            <field name="prefix">HD/SVN/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

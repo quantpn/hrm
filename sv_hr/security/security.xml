@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <record id="group_tdv" model="res.groups">
+            <field name="name">Group TDV</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+        </record>
+
+    </data>
+</odoo>

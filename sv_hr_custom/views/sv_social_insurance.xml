@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="sv_social_insurance_form_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.social.insurance.form</field>
+            <field name="model">sv.social.insurance</field>
+            <field name="arch" type="xml">
+                <form string="Tăng/ giảm/ điều chỉnh BHXH">
+                    <header>
+                        <button name="create_insurance_mode" string="Chế độ BHXH" type="object"  class="oe_highlight" />
+                        <button name="update_info_to_employee" string="Cập nhật thông tin nhân viên" type="object" class="oe_highlight"
+                                invisible="adjustment_type not in ['increase_labor', 'decrease_labor']"/>
+<!--                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>-->
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group col="2">
+                            <group string="Thông tin nhân sự">
+                                <field name="employee_code"/>
+                                <field name="employee_id"/>
+                                <field name="job_id"/>
+                                <field name="group_id"/>
+                                <field name="department_id"/>
+                                <field name="division_id"/>
+                                <field name="identification_id"/>
+                            </group>
+                            <group string="Thông tin bảo hiểm">
+                                <field name="insurance_code" required="1"/>
+                                <field name="has_book" />
+                                <field name="insurance_status" required="1"/>
+                                <field name="insurance_join_date"/>
+                                <field name="date_back_to_work"/>
+<!--                                <field name="from_date_uom"/>-->
+                                <field name="adjustment_type" required="1"/>
+                                <field name="plan_id" required="1"/>
+                            </group>
+                        </group>
+                        <group >
+                            <group string="Thông tin BHXH chi tiết">
+                                <field name="insurance_rate"/>
+                                <field name="zip_code"/>
+                                <field name="household_code"/>
+                                <field name="area_code"/>
+                                <field name="registered_hospital_id"/>
+                                <field name="province_code"/>
+                                <field name="hospital_code"/>
+                            </group>
+                            <group string="Mức lương">
+                                <field name="insurance_salary"/>
+                                <field name="salary_coefficient"/>
+                                <field name="work_allowance"/>
+                                <field name="tnvk_percentage"/>
+                                <field name="accident_percentage"/>
+                                <field name="salary_allowance"/>
+                                <field name="additional_allowance"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="date_of_death" invisible="adjustment_type != 'decrease_labor'"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="sv_social_insurance_tree_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.social.insurance.tree</field>
+            <field name="model">sv.social.insurance</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="employee_code"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="insurance_code"/>
+                    <field name="adjustment_type"/>
+                    <field name="insurance_join_date"/>
+                    <field name="date_back_to_work"/>
+                    <field name="insurance_status"/>
+<!--                    <field name="state"/>-->
+                </list>
+            </field>
+        </record>
+
+        <record id="view_sv_social_insurance_search" model="ir.ui.view">
+            <field name="name">sv.social.insurance.search</field>
+            <field name="model">sv.social.insurance</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="employee_id" string="Nhân viên"/>
+                    <field name="employee_code" string="Mã nhân viên"/>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="sv_social_insurance_act_window" model="ir.actions.act_window">
+            <field name="name">Tăng/ giảm/ điều chỉnh BHXH</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sv.social.insurance</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_sv_social_insurance_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_close_all_social_insurance" model="ir.actions.server">
+            <field name="name">Đóng phiếu đã chọn</field>
+            <field name="model_id" ref="sv_hr_custom.model_sv_social_insurance"/>
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="sv_hr_custom.model_sv_social_insurance"/>
+            <field name="binding_type">action</field>
+            <field name="code">records.close_all()</field>
+        </record>
+
+    </data>
+</odoo>

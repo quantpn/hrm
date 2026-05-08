@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="company_union_view_tree" model="ir.ui.view">
+        <field name="name">company_union_view_tree</field>
+        <field name="model">company.union</field>
+        <field name="arch" type="xml">
+            <list string="Công đoàn" create="true" editable="top">
+                <field name="name" placeholder="Input Company Union Name"/>
+                <field name="value_allowance"/>
+                <field name="department_ids" widget="many2many_tags"/>
+                <field name="job_position_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="company_union_action" model="ir.actions.act_window">
+        <field name="name">Company Union</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">company.union</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="hr_job_position_menu"
+              parent="hr_payroll.menu_hr_salary_configuration"
+              action="company_union_action"/>
+</odoo>

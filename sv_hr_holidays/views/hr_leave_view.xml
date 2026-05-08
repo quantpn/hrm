@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_leave_tree_view_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.tree.view.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='duration_display']" position="after">
+                <field name="leave_hours" optional="show"/>
+                <field name="real_number_work" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="refuse_reason"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags"
+                       options="{'color_field': 'color'}"/>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="groups">hr_holidays.group_hr_holidays_responsible</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="groups">hr_holidays.group_hr_holidays_responsible</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_form_view_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.form.view.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='state']" position="replace">
+                <field name="state" widget="statusbar"/>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_reset_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='col_left']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tz_mismatch']" position="before">
+                <group colspan="2">
+                    <group>
+                        <field name="type" invisible="1" readonly="1"/>
+                        <field name="employee_code"/>
+                        <field name="employee_id" readonly="state=='validate'"/>
+                        <field name="division_id"/>
+                        <field name="department_id" readonly="1"/>
+                        <field name="group_id"/>
+                        <field name="job_id"/>
+                        <field name="resource_calendar_id" required="1" string="Ca làm việc" readonly="state not in ('confirm', 'validate1')"/>
+<!--                        <field name="allocation_remaining"/>-->
+                        <field name="remaining_days_display"/>
+                    </group>
+                    <group name="col_left">
+                            <field name="employee_id" invisible="1" readonly="1" force_save="1"/>
+                            <field name="employee_company_id" invisible="1"/>
+                            <field name="type" readonly="1" invisible="0"/>
+                            <field name="holiday_status_id" force_save="1"
+                                domain="[ ('type', '=', type),
+                                    '|',
+                                        ('requires_allocation', '=', 'no'),
+                                        '&amp;',
+                                            ('has_valid_allocation', '=', True),
+                                            '|',
+                                                ('allows_negative', '=', True),
+                                                '&amp;',
+                                                    ('virtual_remaining_leaves', '&gt;', 0),
+                                                    ('allows_negative', '=', False),
+                                ]"
+                                context="{'employee_id': employee_id, 'default_date_from': date_from, 'default_date_to': date_to}"
+                                options="{'no_create': True, 'no_open': True, 'request_type': 'leave'}"
+                                readonly="state in ['cancel', 'refuse', 'validate']"/>
+                            <field name="date_from" invisible="1"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="request_date_from" invisible="1"/>
+                            <field name="request_date_to" invisible="1"/>
+                            <!-- half day or custom hours: only show one date -->
+                            <label for="request_date_from" invisible="not request_unit_half and not request_unit_hours" string="Ngày" />
+                            <label for="request_date_from" invisible="request_unit_half or request_unit_hours" string="Ngày" />
+                            <div class="o_row" invisible="not request_unit_half and not request_unit_hours">
+                                <field name="request_date_from" class="oe_inline" string="Date" readonly="state not in ('confirm', 'validate1')" />
+                                <field name="request_date_from_period" invisible="not request_unit_half" required="request_unit_half"
+                                       readonly="state not in ('confirm', 'validate1')"/>
+                            </div>
+                            <!-- full days: show date start/end with daterange -->
+                            <div class="o_row" invisible="request_unit_half or request_unit_hours">
+                                <field
+                                    name="request_date_from"
+                                    widget="daterange"
+                                    readonly="state not in ('confirm', 'validate1')"
+                                    required="not date_from or not date_to"
+                                    options="{'end_date_field': 'request_date_to'}"/>
+                                <field name="request_date_to" invisible="1" />
+                            </div>
+                            <label for="request_unit_half" string="" invisible="leave_type_request_unit == 'day'"/>
+                            <div class="o_row o_row_readonly oe_edit_only" style="margin-left: -2px;" invisible="leave_type_request_unit == 'day'">
+                                <field name="request_unit_half" class="oe_inline" invisible="leave_type_request_unit == 'day'" readonly="state not in ('confirm', 'validate1')" />
+                                <label for="request_unit_half" invisible="leave_type_request_unit == 'day'" />
+                                <field name="request_unit_hours" invisible="leave_type_request_unit != 'hour'" readonly="state not in ('confirm', 'validate1')" class="ms-5" />
+                                <label for="request_unit_hours" invisible="leave_type_request_unit != 'hour'" />
+                            </div>
+                            <label for="request_hour_from" string="" invisible="not request_unit_hours"/>
+                            <div class="o_row o_row_readonly" invisible="not request_unit_hours">
+                                <label for="request_hour_from" string="From" />
+                                <field name="request_hour_from" invisible="not request_unit_hours" readonly="state == 'validate'" required="request_unit_hours" widget="float_time_selection" placeholder="00:00"/>
+                                <label for="request_hour_to" string="To" />
+                                <field name="request_hour_to" invisible="not request_unit_hours" readonly="state == 'validate'" required="request_unit_hours" widget="float_time_selection"/>
+                            </div>
+                            <field name="number_of_days" invisible="1"/>
+                            <field name="number_of_hours" invisible="1"/>
+                            <field name="duration_display" readonly="1" invisible="0"/>
+                            <field name="is_nb_leave"  invisible="1"/>
+                            <field name="leave_hours" force_save="1" invisible="not is_nb_leave" readonly="state=='validate'" required="1"/>
+                            <field name="real_number_work" force_save="1" readonly="1" required="1"/>
+                        </group>
+                </group>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Tiến trình duyệt" name="x_approval_progress_ids">
+                        <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_form_manager_inherit_hide_employee" model="ir.ui.view">
+        <field name="name">hr.leave.form.manager.inherit.hide.employee</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//sheet" position="inside">-->
+<!--                <notebook>-->
+<!--                    <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">-->
+<!--                        <field string="Tiến trình phê duyệt" name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">-->
+<!--                            <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">-->
+<!--                                <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>-->
+<!--                                <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>-->
+<!--                                <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>-->
+<!--                                <field name="approve_user_id" readonly="1"/>-->
+<!--                                <field name="description"/>-->
+<!--                                <field name="progress_check" readonly="1"/>-->
+<!--                                <field name="progress_status" column_invisible="1"/>-->
+<!--                            </list>-->
+<!--                        </field>-->
+<!--                    </page>-->
+<!--                </notebook>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='employee_id' and contains(@widget, 'many2one_avatar_user')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="replace">
+                <field name="state" widget="statusbar"/>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_reset_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_reset_confirm']" position="after">
+                <button string="Hủy bỏ" name="set_to_cancel" type="object" invisible="state not in ('confirm')" class="btn btn-secondary"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_list_custom" model="ir.ui.view">
+        <field name="name">hr_leave_view_list_custom</field>
+        <field name="model">hr.leave</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_code" optional="show"/>
+                <field name="employee_id" widget="many2one_avatar_employee" readonly="state in ['cancel', 'refuse', 'validate', 'validate1']" />
+                <field name="department_id" optional="show"/>
+                <field name="group_id" optional="show"/>
+                <field name="job_id" optional="hide"/>
+                <field name="holiday_status_id"/>
+                <field name="name" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="duration_display" optional="hide"/>
+                <field name="leave_hours" optional="show"/>
+                <field name="number_work" optional="show"/>
+                <field name="state"/>
+                <field name="refuse_reason" optional="show"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags" optional="show"
+                       options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_hr_leave_view_search_minimal" model="ir.ui.view">
+        <field name="name">hr.leave.search.custom.minimal</field>
+        <field name="model">hr.leave</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm đơn nghỉ">
+                <field name="employee_id"/>
+                <field name="holiday_status_id"/>
+<!--                <filter string="Đã phê duyệt" name="approved" domain="[('state', '=', 'validate')]"/>-->
+                <separator/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Loại" name="group_type" context="{'group_by':'holiday_status_id'}"/>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_leave_action_my_custom" model="ir.actions.act_window">
+        <field name="name">Đơn xin nghỉ (Phép, Bù, KL, CĐ)</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">list,form,kanban,activity</field>
+        <field name="context">{"search_default_group_date_from": True}</field>
+        <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_manager"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('sv_hr_holidays.hr_leave_view_list_custom')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('hr_holidays.hr_leave_view_form')}),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('hr_holidays.hr_leave_view_kanban_my')})]"/>
+        <field name="domain">[ ('type', '=', 'leave')]</field>
+    </record>
+
+    <record id="hr_leave_view_form_custome" model="ir.ui.view">
+        <field name="name">hr.leave.view.form.custome</field>
+        <field name="model">hr.leave</field>
+        <field name="priority">36</field>
+        <field name="arch" type="xml">
+            <form class="o_hr_leave_form">
+            <field name="can_reset" invisible="1"/>
+            <field name="can_approve" invisible="1"/>
+            <field name="can_cancel" invisible="1"/>
+            <field name="has_mandatory_day" invisible="1"/>
+            <field name="code" invisible="1"/>
+            <header>
+<!--                <button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not can_approve or state != 'confirm'"/>-->
+<!--                <button string="Validate" name="action_validate" invisible="state != 'validate1'" type="object" groups="hr_holidays.group_hr_holidays_user" class="oe_highlight"/>-->
+<!--                <button string="Refuse" name="action_refuse" type="object" invisible="not can_approve or state not in ('confirm', 'validate1', 'validate')"/>-->
+<!--                <button string="Cancel" name="action_cancel" type="object" invisible="state == 'cancel' or not can_cancel" />-->
+<!--                <button string="Reset" name="action_reset_confirm" type="object"-->
+<!--                        invisible="not can_reset or state not in ['cancel', 'refuse']"/>-->
+<!--                <button string="Tính lại tất cả trường" name="action_recompute_fields" type="object"/>-->
+                <field name="state" widget="statusbar" statusbar_visible="confirm,validate,cancel"/>
+            </header>
+            <sheet>
+                <field name="tz_mismatch" invisible="1"/>
+                <field name="leave_type_request_unit" invisible="1"/>
+                <group colspan="2">
+                    <group>
+                        <field name="employee_code"/>
+                        <field name="employee_id" readonly="state=='validate'"/>
+                        <field name="division_id"/>
+                        <field name="department_id" readonly="1"/>
+                        <field name="group_id"/>
+                        <field name="job_id"/>
+                        <field name="level_id"/>
+                        <field name="allocation_hours_remaining" readonly="state=='validate'" invisible="1"/>
+                        <field name="number_work_hours" readonly="state=='validate'" invisible="1"/>
+                        <field name="reject_reason" readonly="1"/>
+<!--                        <field name="hours_leave_allocation" readonly="state=='validate'"/>-->
+<!--                        <field name="hours_salary_allocation" readonly="state=='validate'"/>-->
+                    </group>
+                    <group name="col_left">
+                            <field name="employee_id" invisible="1" readonly="1" force_save="1"/>
+                            <field name="employee_company_id" invisible="1"/>
+                            <field name="type" readonly="1" invisible="0" force_save="1"/>
+                            <field name="holiday_status_id" force_save="1" string="Loại tăng ca"
+                                domain="[('type', '=', type)]"
+                                context="{'employee_id': employee_id, 'default_date_from': date_from, 'default_date_to': date_to}"
+                                options="{'no_create': True, 'no_open': True, 'request_type': 'leave'}"
+                                readonly="state in ['cancel', 'refuse', 'validate', 'validate1']"/>
+                            <field name="overtime_type" readonly="state=='validate'"/>
+                            <field name="resource_calendar_id" readonly="state=='validate'" string="Ca làm việc"/>
+                            <field name="day_type"/>
+                            <field name="allocation" readonly="state=='validate'"/>
+                            <field name="coefficient" readonly="state=='validate'" invisible="0"/>
+                            <field name="number_minutes"/>
+                            <field name="date_from" invisible="1"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="request_date_from" invisible="1"/>
+                            <field name="request_date_to" invisible="1"/>
+                            <!-- half day or custom hours: only show one date -->
+                            <label for="request_date_from" invisible="not request_unit_half and not request_unit_hours" string="Ngày" />
+                            <label for="request_date_from" invisible="request_unit_half or request_unit_hours" string="Ngày" />
+                            <div class="o_row" invisible="not request_unit_half and not request_unit_hours">
+                                <field name="request_date_from" class="oe_inline" string="Date" readonly="state != 'confirm'" />
+                                <field name="request_date_from_period" invisible="not request_unit_half" required="request_unit_half" readonly="state != 'confirm'"/>
+                            </div>
+                            <!-- full days: show date start/end with daterange -->
+                            <div class="o_row" invisible="request_unit_half or request_unit_hours">
+                                <field
+                                    name="request_date_from"
+                                    widget="daterange"
+                                    readonly="state != 'confirm'"
+                                    required="not date_from or not date_to"
+                                    options="{'end_date_field': 'request_date_to'}"/>
+                                <field name="request_date_to" invisible="1" />
+                            </div>
+                            <label for="request_unit_half" string="" invisible="leave_type_request_unit == 'day'"/>
+                            <div class="o_row o_row_readonly oe_edit_only" style="margin-left: -2px;" invisible="leave_type_request_unit == 'day'">
+                                <field name="request_unit_half" class="oe_inline" invisible="1" readonly="state != 'confirm'" />
+                                <label for="request_unit_half" invisible="1" />
+                                <field name="request_unit_hours" invisible="leave_type_request_unit != 'hour'" readonly="state != 'confirm'" class="ms-5" />
+                                <label for="request_unit_hours" invisible="leave_type_request_unit != 'hour'" />
+                            </div>
+                            <label for="request_hour_from" string="" invisible="not request_unit_hours"/>
+                            <div class="o_row o_row_readonly" invisible="not request_unit_hours">
+                                <label for="request_hour_from" string="Từ" />
+                                <field name="request_hour_from" invisible="not request_unit_hours" readonly="state == 'validate'" required="request_unit_hours" widget="float_time_selection" placeholder="00:00"/>
+                                <label for="request_hour_to" string="Tới" />
+                                <field name="request_hour_to" invisible="not request_unit_hours" readonly="state == 'validate'" required="request_unit_hours" widget="float_time_selection"/>
+                            </div>
+                            <field name="number_of_days" invisible="1"/>
+                            <field name="number_of_hours" invisible="1"/>
+                            <field name="duration_display" readonly="1"/>
+                            <field name="hours_of_break" readonly="state=='validate'"/>
+                            <field name="hours_overtime" />
+                        </group>
+                </group>
+                <group>
+                    <field name="name" readonly="state != 'confirm'" widget="text" required="1" string="Lý do" placeholder="Thêm lý do ..." />
+                    <field name="user_id" invisible="1" />
+                    <field name="leave_type_support_document" invisible="1" />
+                    <label for="supported_attachment_ids" string="Tệp đính kèm" invisible="not leave_type_support_document or state not in ('confirm', 'validate1')" />
+                    <field name="supported_attachment_ids" widget="many2many_binary" nolabel="1" invisible="not leave_type_support_document or state not in ('confirm', 'validate1')" />
+                    <field name="att_file" widget="many2many_binary"/>
+                </group>
+                <notebook>
+                    <page string="Tiến trình duyệt" name="x_approval_progress_ids">
+                        <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                    </page>
+                </notebook>
+            </sheet>
+            <div class="o_attachment_preview"/>
+            <chatter reload_on_post="True" reload_on_attachment="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_leave_tree_view_overtime" model="ir.ui.view">
+        <field name="name">hr.leave.tree.view</field>
+        <field name="model">hr.leave</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="holiday_status_id"/>
+                <field name="overtime_type"/>
+                <field name="allocation_hours_remaining"/>
+                <field name="coefficient"/>
+                <field name="number_work_hours"/>
+                <field name="state"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags" optional="show" options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_leave_overtime" model="ir.actions.act_window">
+        <field name="name">Đề xuất tăng ca</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('hr_leave_tree_view_overtime')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr_leave_view_form_custome')})]"/>
+        <field name="target">current</field>
+        <field name="domain">[('type', '=', 'overtime')]</field>
+        <field name="context">{'default_type': 'overtime', 'default_request_unit_hours': True}</field>
+    </record>
+
+    <record id="action_recompute_leaves_fields" model="ir.actions.server">
+        <field name="name">Tính lại tất cả trường</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_recompute_fields()
+        </field>
+    </record>
+
+    <record id="hr_holidays.hr_leave_menu_my" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="hr_holidays.menu_open_department_leave_approve" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <menuitem
+        id="hr_holidays_off_custome_configuration"
+        action="hr_leave_action_my_custom"
+        name="Đơn xin nghỉ (Phép, Bù, KL, CĐ)"
+        parent="hr_holidays.menu_hr_holidays_my_leaves"
+        sequence="1"/>
+
+
+    <menuitem
+        id="hr_holidays_off_custome_configuration_approve"
+        action="hr_leave_action_my_custom"
+        name="Duyệt ngày nghỉ"
+        parent="hr_holidays.menu_hr_holidays_management"
+        sequence="1"/>
+
+    <menuitem
+        id="hr_holidays_overtime_configuration"
+        action="action_hr_leave_overtime"
+        name="Đề xuất tăng ca"
+        parent="hr_holidays.menu_hr_holidays_my_leaves"
+        sequence="2"/>
+
+
+</odoo>

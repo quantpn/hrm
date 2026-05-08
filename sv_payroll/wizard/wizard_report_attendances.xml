@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="wizard_report_attendances" model="ir.ui.view">
+        <field name="name">name</field>
+        <field name="model">wizard.report.attendances</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <h3 class="text-center">Report Attendances</h3>
+                    </header>
+                    <group>
+                        <group>
+                            <field name="filter_date" widget="month"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Print" name="print_report" type="object" class="btn-primary" data-hotkey="q"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wizard_report_attendances_action" model="ir.actions.act_window">
+        <field name="name">Report Attendances by Month</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.report.attendances</field>
+        <field name="target">inline</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="wizard_report_attendances"/>
+        <field name="target">new</field>
+    </record>
+
+<!--    <menuitem id="menu_wizard_report_attendances"-->
+<!--              name="Report Attendances by Month"-->
+<!--              parent="hr_attendance.menu_hr_attendance_reporting"-->
+<!--              action="wizard_report_attendances_action"-->
+<!--              sequence="11"/>-->
+
+    <record id="wizard_report_attendances_payroll_action" model="ir.actions.report">
+        <field name="name">Action Attendances Payroll</field>
+        <field name="model">wizard.report.attendances</field>
+        <field name="report_name">Attendances Report</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">xls</field>
+        <field name="module">sv_payroll</field>
+        <field name="py3o_template_fallback">report/report_attendance_payroll.ods</field>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

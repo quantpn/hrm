@@ -1,0 +1,135 @@
+<odoo>
+    <record id="view_contract_extension_tree" model="ir.ui.view">
+        <field name="name">contract.extension.tree</field>
+        <field name="model">contract.extension</field>
+        <field name="arch" type="xml">
+            <list string="Đánh giá gia hạn hợp đồng">
+                <field name="name"/>
+                <field name="employee_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="division_id" optional="show"/>
+                <field name="result"/>
+                <field name="state"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags"
+                       options="{'color_field': 'color'}"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contract_extension_form" model="ir.ui.view">
+        <field name="name">contract.extension.form</field>
+        <field name="model">contract.extension</field>
+        <field name="arch" type="xml">
+            <form string="Đánh giá gia hạn hợp đồng">
+                <header>
+                    <button name="cancel" string="Hủy phiếu" type="object" invisible="state in ('approved', 'cancel')" class="btn btn-secondary " />
+                    <button name="draft" string="Đưa về dự thảo" type="object" invisible="state in ('draft', 'approved', 'cancel')" class="btn-secondary" />
+                    <button name="send_mail" string="Gửi Email" type="object" invisible="state in ('done', 'cancel')" class="oe_highlight" />
+                    <button name="action_create_contract" string="Tạo hợp đồng" type="object" invisible="state != 'approved'" class="oe_highlight" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="True"/>
+                        <field name="employee_token" readonly="True" invisible="True"/>
+                        <field name="manager_token" readonly="True" invisible="True"/>
+                    </group>
+                    <group string="Đánh giá gia hạn hợp đồng">
+                        <group >
+                            <field name="employee_code"/>
+                            <field name="employee_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="job_id"/>
+                            <field name="division_id"/>
+                            <field name="department_id"/>
+                            <field name="group_id"/>
+                            <field name="parent_id"/>
+                            <field name="contract_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="start_date"/>
+                            <field name="contract_date"/>
+                        </group>
+                        <group >
+                            <field name="create_date" string="Ngày tạo phiếu"/>
+                            <field name="date_start" />
+                            <field name="time_contract" readonly="state in ['approved', 'cancel']"/>
+                            <field name="date_end" />
+                            <field name="content" readonly="state in ['approved', 'cancel']"/>
+                            <field name="result" readonly="state in ['approved', 'cancel']"/>
+                            <field name="reject_reason" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Đánh giá của bộ phận" readonly="state in ['done', 'cancel']">
+                            <group>
+                                <group>
+                                    <field name="format_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="employee_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="manager_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                                <group>
+                                    <field name="employee_email"/>
+                                    <field name="manager_email" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Đánh giá của phòng HCNS">
+                            <group string="Đánh giá của phòng HCNS">
+                                <field name="hr_comment" readonly="state in ['approved', 'cancel']"/>
+                                <field name="hr_note" readonly="state in ['approved', 'cancel']"/>
+                            </group>
+
+                            <group >
+                                 <group string="Kết luận">
+                                    <field name="sign_contract" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="end_contract" readonly="state in ['approved', 'cancel']"/>
+                                 </group>
+
+                            </group>
+                        </page>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_contract_extension_search" model="ir.ui.view">
+        <field name="name">contract.extension.search</field>
+        <field name="model">contract.extension</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="employee_code" string="Mã nhân viên"/>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_contract_extension" model="ir.actions.act_window">
+        <field name="name">Đánh giá gia hạn hợp đồng</field>
+        <field name="res_model">contract.extension</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_contract_extension_search"/>
+    </record>
+
+
+
+</odoo>

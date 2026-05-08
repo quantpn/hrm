@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+sv_hr_holidays.access_hr_leave_reason.access_hr_leave_reason,sv_hr_holidays.model_hr_leave_reason,sv_hr_holidays.model_hr_leave_reason,base.group_user,1,1,1,1
+access_model_hr_compensatory_rest,model_hr_compensatory_rest,model_hr_compensatory_rest,base.group_user,1,1,1,1
+access_model_hr_leave_clear_wizard,model_hr_leave_clear_wizard,model_hr_leave_clear_wizard,base.group_user,1,1,1,1
+access_model_hr_leave_clear_wizard_line,model_hr_leave_clear_wizard_line,model_hr_leave_clear_wizard_line,base.group_user,1,1,1,1

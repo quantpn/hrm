@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_view_company_form_inherit" model="ir.ui.view">
+        <field name="name">hr_view_company_form_inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_info']/group/group[1]" position="inside">
+                <field name="code"/>
+                <field name="banner_ids" widget="many2many_binary"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

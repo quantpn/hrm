@@ -1,0 +1,25 @@
+<odoo>
+    <record id="view_contract_appendix_wizard_form" model="ir.ui.view">
+        <field name="name">contract.appendix.wizard.form</field>
+        <field name="model">contract.appendix</field>
+        <field name="arch" type="xml">
+            <form string="Chọn loại phụ lục hợp đồng">
+                <group>
+                    <field name="staff_transfer_id" readonly="1" invisible="1"/>
+                    <field name="type" invisible="1"/>
+                    <field name="appendix_type" invisible="type !='adjust_salary'"/>
+                    <field name="template_type" invisible="type !='adjust'"/>
+                </group>
+                <footer>
+                    <button name="action_print"
+                            string="In"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Đóng"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

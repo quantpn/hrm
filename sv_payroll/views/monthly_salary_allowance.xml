@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_monthly_salary_allowance_tree" model="ir.ui.view">
+        <field name="name">monthly.salary.allowance.tree</field>
+        <field name="model">monthly.salary.allowance</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách Bảng lương import phụ cấp">
+                <field name="name"/>
+                <field name="month"/>
+                <field name="year" widget="char"/>
+                <field name="area_category_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_monthly_salary_allowance_form" model="ir.ui.view">
+        <field name="name">monthly.salary.allowance.form</field>
+        <field name="model">monthly.salary.allowance</field>
+        <field name="arch" type="xml">
+            <form string="Bảng lương import phụ cấp">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="month"/>
+                        </group>
+                        <group>
+                            <field name="year" widget="char"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="allowed_area_ids" invisible="1"/>
+                            <field name="area_category_id" domain="[('id', 'in', allowed_area_ids)]" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết lương">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="employee_code"/>
+                                    <field name="old_employee_code"/>
+                                    <field name="employee_id" domain="[('area_category_id', '=', parent.area_category_id) ]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="job_id"/>
+                                    <field name="group_id"/>
+                                    <field name="department_id"/>
+                                    <field name="division_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="other_one_allowance"/>
+                                    <field name="other_two_allowance"/>
+                                    <field name="other_three_allowance"/>
+                                    <field name="night_shift_allowance"/>
+                                    <field name="cashier_allowance"/>
+                                    <field name="special_allowance"/>
+                                    <field name="computer_allowance"/>
+                                    <field name="concurrent_allowance"/>
+                                    <field name="opening_support_allowance"/>
+                                    <field name="opening_allowance"/>
+                                    <field name="inventory_allowance"/>
+                                    <field name="tet_allowance"/>
+                                    <field name="other_four_allowance"/>
+                                    <field name="other_five_allowance"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_monthly_salary_allowance_search" model="ir.ui.view">
+        <field name="name">monthly.salary.allowance.search</field>
+        <field name="model">monthly.salary.allowance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="area_category_id" operator="child_of"/>
+                <field name="year" widget="char"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Khu vực" name="group_by_area" context="{'group_by':'area_category_id'}"/>
+                    <filter string="Năm" name="group_by_year" context="{'group_by':'year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_monthly_salary_allowance" model="ir.actions.act_window">
+        <field name="name">Bảng lương import phụ cấp</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">monthly.salary.allowance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_monthly_salary_allowance_search"/>
+        <field name="domain">[('type', '=', 'business')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_monthly_salary_allowance_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_monthly_salary_allowance_form')})
+        ]"/>
+        <field name="context">{
+            'default_type': 'business',
+        }</field>
+    </record>
+
+    <!--    NVVP-->
+    <record id="view_monthly_salary_allowance_office_form2" model="ir.ui.view">
+        <field name="name">monthly.salary.allowance.form</field>
+        <field name="model">monthly.salary.allowance</field>
+        <field name="arch" type="xml">
+            <form string="Bảng lương import phụ cấp">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="month"/>
+                        </group>
+                        <group>
+                            <field name="year" widget="char"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="allowed_area_ids" invisible="1"/>
+                            <field name="area_category_id" domain="[('id', 'in', allowed_area_ids)]" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết lương">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="employee_code"/>
+                                    <field name="old_employee_code"/>
+                                    <field name="employee_id" domain="[('area_category_id', '=', parent.area_category_id) ]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="job_id"/>
+                                    <field name="group_id"/>
+                                    <field name="department_id"/>
+                                    <field name="division_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="night_shift_allowance"/>
+                                    <field name="inventory_allowance"/>
+                                    <field name="opening_support_allowance"/>
+                                    <field name="computer_allowance"/>
+                                    <field name="tools_allowance"/>
+                                    <field name="concurrent_allowance"/>
+                                    <field name="special_allowance"/>
+                                    <field name="other_four_allowance"/>
+                                    <field name="other_five_allowance"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_monthly_salary_allowance_office" model="ir.actions.act_window">
+        <field name="name">Bảng lương import phụ cấp (Văn Phòng)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">monthly.salary.allowance</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'office')]</field>
+        <field name="search_view_id" ref="view_monthly_salary_allowance_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_monthly_salary_allowance_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_monthly_salary_allowance_office_form2')}) ]"/>
+        <field name="context">{
+            'default_type': 'office'}
+        </field>
+    </record>
+
+    <!--    NV Kho-->
+    <record id="view_monthly_salary_allowance_inventory_form2" model="ir.ui.view">
+        <field name="name">monthly.salary.allowance.form</field>
+        <field name="model">monthly.salary.allowance</field>
+        <field name="arch" type="xml">
+            <form string="Bảng lương import phụ cấp">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="month"/>
+                        </group>
+                        <group>
+                            <field name="year" widget="char"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="allowed_area_ids" invisible="1"/>
+                            <field name="area_category_id" domain="[('id', 'in', allowed_area_ids)]" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết lương">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="employee_code"/>
+                                    <field name="old_employee_code"/>
+                                    <field name="employee_id" domain="[('area_category_id', '=', parent.area_category_id) ]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="job_id"/>
+                                    <field name="group_id"/>
+                                    <field name="department_id"/>
+                                    <field name="division_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="night_shift_allowance"/>
+                                    <field name="accommodation_allowance"/>
+                                    <field name="road_allowance"/>
+                                    <field name="computer_allowance"/>
+                                    <field name="tools_allowance"/>
+                                    <field name="concurrent_allowance"/>
+                                    <field name="seasonal_allowance"/>
+                                    <field name="other_one_allowance"/>
+                                    <field name="other_two_allowance"/>
+                                    <field name="other_three_allowance"/>
+                                    <field name="route_allowance"/>
+                                    <field name="overroad_allowance"/>
+                                    <field name="other_four_allowance"/>
+                                    <field name="other_five_allowance"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_monthly_salary_allowance_inventory" model="ir.actions.act_window">
+        <field name="name">Bảng lương import phụ cấp (Kho)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">monthly.salary.allowance</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'inventory')]</field>
+        <field name="search_view_id" ref="view_monthly_salary_allowance_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_monthly_salary_allowance_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_monthly_salary_allowance_inventory_form2')}) ]"/>
+        <field name="context">{
+            'default_type': 'inventory'}
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_employee_performance_rank_tree" model="ir.ui.view">
+        <field name="name">employee.performance.rank.tree</field>
+        <field name="model">employee.performance.rank</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="area_category_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW - KPI Complete Rate -->
+    <record id="view_employee_performance_rank_office_form" model="ir.ui.view">
+        <field name="name">employee.performance.rank.form</field>
+        <field name="model">employee.performance.rank</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="allowed_area_ids" invisible="1"/>
+                            <field name="area_category_id" domain="[('id', 'in', allowed_area_ids)]" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết thưởng hiệu suất nhân viên">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="employee_code"/>
+                                    <field name="employee_id" domain="[('area_category_id', '=', parent.area_category_id) ]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="job_id"/>
+                                    <field name="department_id" />
+                                    <field name="division_id"/>
+                                    <field name="rank_code"/>
+                                    <field name="rank_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="percentage" widget="percentage"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_performance_rank_search" model="ir.ui.view">
+        <field name="name">employee.performance.rank.search</field>
+        <field name="model">employee.performance.rank</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="area_category_id" operator="child_of"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Khu vực" name="group_by_area" context="{'group_by':'area_category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_employee_performance_rank_office" model="ir.actions.act_window">
+        <field name="name">Bảng thưởng hiệu suất nhân viên (Văn Phòng)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.performance.rank</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'office')]</field>
+        <field name="search_view_id" ref="view_employee_performance_rank_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_employee_performance_rank_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_employee_performance_rank_office_form')}) ]"/>
+        <field name="context">{
+            'default_type': 'office'}
+        </field>
+    </record>
+
+</odoo>

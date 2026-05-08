@@ -1,0 +1,1257 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sv_hr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-03-04 04:47+0000\n"
+"PO-Revision-Date: 2025-03-04 12:05+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.5\n"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "1 Month (High school + Intermediate)"
+msgstr "Loại 1 tháng (THPT + Trung Cấp)"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "2 Months (College or higher)"
+msgstr "Loại 2 tháng (Cao đẳng trở lên)"
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_employee__send_user
+msgid ""
+"Account holder name, in case it is different than the name of the Account "
+"Holder"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_needaction
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_needaction
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__name
+msgid "Property Name/CCDC"
+msgstr "Tên tài sản/CCDC"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__serial
+msgid "Serial number"
+msgstr "Số serial"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__model
+msgid "Model"
+msgstr "Mẫu"
+
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_exception_decoration
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_exception_decoration
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_state
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_state
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_type_icon
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_type_icon
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__address_custom
+msgid "Address Details"
+msgstr "Địa chỉ chi tiết"
+
+#. module: sv_hr
+#: model:ir.actions.act_window,name:sv_hr.hr_allowance_action
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__allowance_id
+#: model:ir.ui.menu,name:sv_hr.hr_allowance_menu
+msgid "Allowance"
+msgstr "Phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_allowance_line_employees
+msgid "Allowance line employees"
+msgstr "Chi tiết phụ cấp cho nhân viên"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__amount
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__amount
+msgid "Amount"
+msgstr "Giá trị"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__name
+msgid "Name"
+msgstr "Tên phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_department__allowance_ids
+msgid "Allowances"
+msgstr "Phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__allowance_line_ids
+msgid "Allowances line"
+msgstr "Chi tiết phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_allowance_line_contracts
+msgid "Allowance line contracts"
+msgstr "Chi tiết phụ cấp cho hợp đồng của nhân viên"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_contracts__amount
+msgid "Amount"
+msgstr "Giá trị"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_contracts__name
+msgid "Name"
+msgstr "Tên phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__allowance_line_ids
+msgid "Allowances line"
+msgstr "Chi tiết phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__code
+msgid "Asset Code/CCDC"
+msgstr "Mã tài sản/CCDC"
+
+
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_asset_view_form
+msgid "Asset and tools"
+msgstr "Tài sản và CCDC"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__assets_count
+msgid "Assets Count"
+msgstr "SL tài sản"
+
+#. module: sv_hr
+#. odoo-python
+#: code:addons/sv_hr/models/hr_employee.py:0
+#: model:ir.actions.act_window,name:sv_hr.action_asset_selection
+#: model:ir.actions.act_window,name:sv_hr.hr_asset_action
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__hr_asset_ids
+#: model:ir.ui.menu,name:sv_hr.hr_asset_add_id
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_asset_view_tree
+msgid "Assets and Tools"
+msgstr "Tài sản và CCDC"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Assets and tools"
+msgstr "Tài sản và CCDC"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_asset
+msgid "Assets, Tools"
+msgstr "Tài sản và CCDC"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_attachment_count
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_attachment_count
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__bank_id
+msgid "Bank Name"
+msgstr "Tên ngân hàng"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__birthday_month
+msgid "Birthday Month"
+msgstr "Tháng sinh"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__area_selection
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Branch"
+msgstr "Chi nhánh"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_recruitment_batch__state__cancel
+msgid "Cancel"
+msgstr "Thoát"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__area_selection__3
+msgid "Central"
+msgstr "Trung"
+
+#. module: sv_hr
+#: model:ir.actions.act_window,name:sv_hr.hr_change_shift_action
+#: model:ir.model,name:sv_hr.model_hr_change_shift
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_change_shift_view_tree
+msgid "Change work shifts"
+msgstr "Đổi ca làm việc"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_recruitment_batch__state__close
+msgid "Close"
+msgstr "Đóng"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__college
+msgid "College"
+msgstr "Cao đẳng"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "College degree"
+msgstr "Bằng cao đẳng"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__connected
+msgid "College, University"
+msgstr "Cao đẳng, Đại học"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__color
+msgid "Color"
+msgstr "Màu"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_base_document_layout
+msgid "Company Document Layout"
+msgstr "Bố cục tài liệu công ty"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__profile_employee__full
+msgid "Complete"
+msgstr "Đầy đủ"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Complete documents"
+msgstr ""
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Contract"
+msgstr "Hợp đồng"
+
+#. module: sv_hr
+#: model_terms:ir.actions.act_window,help:sv_hr.action_hr_recruitment_batch
+msgid "Create a new recruitment batch to manage your recruitment process."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__create_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__create_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__create_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__create_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__create_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__create_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__create_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__create_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__create_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__create_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__create_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__create_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__date_now
+msgid "Current Date"
+msgstr "Ngày hiện tại"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__date
+msgid "Date"
+msgstr "Ngày"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__date_end
+msgid "Date end"
+msgstr "Ngày kết thúc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__date_start
+msgid "Date start"
+msgstr "Ngày bắt đầu"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__certificate_employee
+msgid "Degree"
+msgstr "Bằng cấp"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_department
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__department_id
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_department__code
+msgid "Department Code"
+msgstr "Mã phòng ban"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__department_ids
+msgid "Departments"
+msgstr "Phòng ban"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__tax_1
+msgid "Dependent Tax ID 1"
+msgstr "MST người phụ thuộc 1"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__tax_2
+msgid "Dependent Tax ID 2"
+msgstr "MST người phụ thuộc 2"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__tax_3
+msgid "Dependent Tax ID 3"
+msgstr "MST người phụ thuộc 3"
+
+#. module: sv_hr
+#. odoo-python
+#: code:addons/sv_hr/models/hr_employee.py:0
+msgid "{} year {} month"
+msgstr "{} năm {} tháng"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__description
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__description
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__display_name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__display_name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__display_name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__display_name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__display_name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__display_name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__domain_allowance_id
+msgid "Domain Allowance"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_recruitment_batch__state__draft
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_employee
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__employee_id
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_asset_view_search
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__name
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__employee_code
+msgid "Employee Code"
+msgstr "Mã nhân viên"
+
+#. module: sv_hr
+#: model:ir.actions.act_window,name:sv_hr.employee_group_action
+#: model:ir.model,name:sv_hr.model_employee_group
+msgid "Employee Group"
+msgstr "Nhóm nhân viên"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__profile_employee
+msgid "Employee Profile"
+msgstr "Trạng thái hồ sơ"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__tax_employee
+msgid "Employee Tax"
+msgstr "Mã số thuế cá nhân"
+
+#. module: sv_hr
+#: model:ir.model.constraint,message:sv_hr.constraint_hr_employee_uniq_code_employee
+msgid "Employee code must be unique!"
+msgstr "Mã nhân viên phải là duy nhất"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__employee_id
+msgid "Employeee"
+msgstr "Nhân viên"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__insurance_participation_period
+msgid "Insurance Participation Period"
+msgstr "Tham gia bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__insurance_start
+msgid "Insurance Start Date"
+msgstr "Ngày bắt đầu đóng bảo hiểm"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__insurance_salary
+msgid "Insurance Salary"
+msgstr "Lương bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__pay_insurance
+msgid "Insurance Payment"
+msgstr "Bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__end_date_1
+msgid "End Date 1"
+msgstr "Ngày kết thúc 1"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__end_date_2
+msgid "End Date 2"
+msgstr "Ngày kết thúc 2"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__end_date_3
+msgid "End Date 3"
+msgstr "Ngày kết thúc 3"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__facebook
+msgid "Facebook"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_follower_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_follower_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_partner_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_partner_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__activity_type_icon
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__activity_type_icon
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__group_id
+#: model:ir.ui.menu,name:sv_hr.employee_group_menuitem
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Group"
+msgstr "Nhóm"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__group_name
+msgid "Group Name"
+msgstr "Tên nhóm"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_allowance
+msgid "HR Allowance"
+msgstr "Phụ cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__has_message
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__has_message
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__high
+msgid "High School"
+msgstr "Phổ thông"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "High school diploma"
+msgstr "Bằng phổ thông"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__id
+msgid "ID"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_exception_icon
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_exception_icon
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__activity_exception_icon
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__activity_exception_icon
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__message_needaction
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__message_needaction
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__message_has_error
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__message_has_sms_error
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__message_has_error
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__message_has_sms_error
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__message_has_error
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__profile_employee__lacking
+msgid "Incomplete"
+msgstr "Chưa đủ"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Incomplete documents"
+msgstr "Thiếu hồ sơ"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__pay_insurance
+msgid "Insurance Payment"
+msgstr "Bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__intermediate
+msgid "Intermediate"
+msgstr "Trung cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__junior
+msgid "Junior High School"
+msgstr "THCS"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__master
+msgid "Master"
+msgstr "Thạc sỹ"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Intermediate degree"
+msgstr "Bằng trung cấp"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_is_follower
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_is_follower
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__date_provide
+msgid "Issued Date"
+msgstr "Ngày cấp CCCD"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__area_provide
+msgid "Issued Place"
+msgstr "Nơi cấp CCCD"
+
+#. module: hr
+#: model:ir.actions.act_window,name:hr.hr_work_location_action
+#: model:ir.ui.menu,name:hr.menu_hr_work_location_tree
+#: model:ir.model.fields,field_description:hr.field_hr_work_location__name
+msgid "Work Locations"
+msgstr "Địa điểm làm việc"
+
+#. module: hr_contract
+#: model:ir.model.fields,field_description:hr_contract.field_hr_contract__job_id
+msgid "Job Position"
+msgstr "Chức danh"
+
+
+#. module: hr
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__address_id
+#: model:ir.model.fields,field_description:hr.field_hr_work_location__address_id
+msgid "Work Address"
+msgstr "Đối tác"
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_job_position
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__job_position_id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__position_ids
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__job_id
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_job_position_view_tree
+msgid "Job Position"
+msgstr "Chức danh"
+
+#. module: hr
+#: model:ir.model.fields,field_description:hr.field_hr_employee__job_id
+msgid "Job Position"
+msgstr "Chức danh"
+
+#. module: sv_hr
+#: model:ir.actions.act_window,name:sv_hr.hr_job_position_action
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__position_ids
+#: model:ir.ui.menu,name:sv_hr.hr_job_position_menu
+msgid "Job Positions"
+msgstr "Vị trí công việc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__write_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__write_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__write_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__write_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__write_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__write_uid
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__write_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance__write_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_allowance_line_employees__write_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__write_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__write_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__write_date
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__legal_emp_id
+msgid "Legal Representative"
+msgstr "Người đại diện theo pháp luật"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__job_position_id
+msgid "Job Position"
+msgstr "Chức danh người đại diện"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__address_head_office
+msgid "Address Details"
+msgstr "Địa chỉ trụ sở chính"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__representative_office_address
+msgid "Representative office address"
+msgstr "Địa chỉ văn phòng đại diện"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__first_registration_time
+msgid "First registration time"
+msgstr "Thời gian đăng ký đầu tiên"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__last_time_registration
+msgid "The last time of registration"
+msgstr "Thời gian đăng ký gần nhất"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__owner_id
+msgid "Owners"
+msgstr "Người sở hữu"
+
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__areas
+msgid "Branch"
+msgstr "Chi Nhánh"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__res_company__areas__3
+msgid "Central"
+msgstr "Trung"
+
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__res_company__areas__1
+msgid "North"
+msgstr "Bắc"
+
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__res_company__areas__2
+msgid "South"
+msgstr "Nam"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__work_status__maternity_leave
+msgid "Maternity Leave"
+msgstr "Tạm dừng (TS)"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__maternity_leave_end
+msgid "Maternity Leave End Date"
+msgstr "Ngày kết thúc nghỉ thai sản"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__maternity_leave_start
+msgid "Maternity Leave Start Date"
+msgstr "Ngày bắt đầu nghỉ thai sản"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_has_error
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_has_error
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__model
+msgid "Model"
+msgstr ""
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Month of birth"
+msgstr "Tháng sinh"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__my_activity_date_deadline
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__my_activity_date_deadline
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__name
+msgid "Name Position"
+msgstr "Vị trí"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__position_code
+msgid "Position Code"
+msgstr "Mã vị trí"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_date_deadline
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_date_deadline
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_summary
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_summary
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_type_id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_type_id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__official_employee_card__no
+msgid "No"
+msgstr "Không"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__area_selection__1
+msgid "North"
+msgstr "Bắc"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__pay_insurance__1
+msgid "Not Paid"
+msgstr "Chưa đóng"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_employee_group__note
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__note
+msgid "Note"
+msgstr "Ghi chú"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_needaction_counter
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_needaction_counter
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__total_working_days
+msgid "Number of Working Days to Date"
+msgstr "Số ngày làm việc"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Number of dependents"
+msgstr "Số người phụ thuộc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_has_error_counter
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_has_error_counter
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__message_needaction_counter
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__message_needaction_counter
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__message_has_error_counter
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__message_has_error_counter
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: sv_hr
+#: model_terms:ir.actions.act_window,help:sv_hr.action_hr_recruitment_batch
+msgid ""
+"Odoo helps you easily track all activities related to a recruitment "
+"batch, such as job positions,\n"
+"                applicants, and interviews."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__official_contract_date
+msgid "Official Contract Date"
+msgstr "Ngày tiếp nhận chính thức"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__official_employee_card
+msgid "Official Employee Card"
+msgstr "Thẻ nhân viên chính thức"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__official_month
+msgid "Official Time in Months"
+msgstr "Số tháng làm việc chính thức"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__official_year
+msgid "Official Time in Years"
+msgstr "Số năm làm việc chính thức"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Official employee"
+msgstr "Nhân viên chính thức"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__old_employee_code
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Old Employee Code"
+msgstr "Mã nhân viên cũ"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_tree_inherit_add
+msgid "Old Employee code"
+msgstr "Mã nhân viên cũ"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__onboard_time
+msgid "Onboarding Date"
+msgstr "Ngày bắt đầu làm việc"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_recruitment_batch__state__open
+msgid "Open"
+msgstr "Mở"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__other
+msgid "Other"
+msgstr "Khác"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Other degree"
+msgstr "Bằng cấp khác"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__pay_insurance__2
+msgid "Paid"
+msgstr "Đã đóng"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Paid insurance"
+msgstr "Đã đóng bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__address_now
+msgid "Permanent Address"
+msgstr "Địa chỉ hiện tại"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Title"
+msgstr "Chức danh"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__position_1
+msgid "Position 1"
+msgstr "Vị trí 1"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__position_2
+msgid "Position 2"
+msgstr "Vị trí 2"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__position_3
+msgid "Position 3"
+msgstr "Vị trí 3"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__address_private
+msgid "Private Address"
+msgstr "Địa chỉ nhà riêng"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__name
+msgid "Property Name/CCDC"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__qty
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__rating_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__rating_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model,name:sv_hr.model_hr_recruitment_batch
+msgid "Recruitment Batch"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__job_id
+msgid "Recruitment Job"
+msgstr "Chức vụ"
+
+#. module: sv_hr
+#: model:ir.actions.act_window,name:sv_hr.action_hr_recruitment_batch
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_recruitment_batch_tree
+msgid "Recruitment Session"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__name
+msgid "Recruitment session"
+msgstr ""
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Related Information"
+msgstr "Thông tin liên quan"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__timeoff_remaining
+msgid "Remaining Leave from Last Year"
+msgstr "Số ngày nghỉ phép còn lại"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_base_document_layout__report_header_image
+#: model:ir.model.fields,field_description:sv_hr.field_res_company__report_header_image
+msgid "Report Header"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__quit_time
+msgid "Resignation Date"
+msgstr "Ngày nghỉ việc"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__work_status__quited
+msgid "Resigned"
+msgstr "Đã nghỉ việc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__activity_user_id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__activity_user_id
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__activity_user_id
+msgid "Responsible User"
+msgstr "Người chịu trách nhiệm"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Retired"
+msgstr "Đã nghỉ việc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__message_has_sms_error
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__message_has_sms_error
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__send_user
+msgid "Sender Name"
+msgstr "Chủ tài khoản"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__serial
+msgid "Serial number"
+msgstr ""
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Social insurance number"
+msgstr "Mã số bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__area_selection__2
+msgid "South"
+msgstr "Nam"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__start_date_1
+msgid "Start Date 1"
+msgstr "Ngày bắt đầu 1"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__start_date_2
+msgid "Start Date 2"
+msgstr "Ngày bắt đầu 2"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__start_date_3
+msgid "Start Date 3"
+msgstr "Ngày bắt đầu 3"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__activity_state
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__activity_state
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__parent_id
+msgid "Superior Position"
+msgstr "Vị trí cha"
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__activity_exception_decoration
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__activity_exception_decoration
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__uom_id
+msgid "Unit of measure"
+msgstr "Đơn vị tính"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__certificate_employee__university
+msgid "University"
+msgstr "Đại học"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "University degree"
+msgstr "Bằng đại học"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Unpaid insurance"
+msgstr "Chưa đóng bảo hiểm"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__employee_id
+msgid "User pick"
+msgstr "Người nhận"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__value
+msgid "Value"
+msgstr "Giá trị"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_asset__website_message_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__website_message_ids
+#: model:ir.model.fields,field_description:sv_hr.field_hr_recruitment_batch__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,help:sv_hr.field_hr_asset__website_message_ids
+#: model:ir.model.fields,help:sv_hr.field_hr_change_shift__website_message_ids
+#: model:ir.model.fields,help:sv_hr.field_hr_recruitment_batch__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_employee__work_status
+msgid "Work Status"
+msgstr "Trạng thái làm việc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_change_shift__shift_id
+msgid "Work shifts"
+msgstr "Ca làm việc"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_department__bom
+msgid "Workforce Planning"
+msgstr "Kế hoạch nhân sự"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__work_status__working
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_filter_inherit
+msgid "Working"
+msgstr "Đang làm việc"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_employee__official_employee_card__yes
+msgid "Yes"
+msgstr "Có"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.hr_allowance_view_form
+msgid "hr_allowance_form"
+msgstr ""
+
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Asset and Tools"
+msgstr "Tài sản và Công cụ"
+
+#. module: sv_hr
+#: model_terms:ir.ui.view,arch_db:sv_hr.view_employee_form_inherit
+msgid "Allowances"
+msgstr "Phụ cấp"
+
+#. module: sv_hr
+#: model:ir.ui.menu,name:sv_hr.menu_config_salary
+msgid "Salary"
+msgstr "Bảng lương"
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_department__contract_template
+msgid "Contract Template"
+msgstr "Mẫu hợp đồng"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_department__contract_template__office
+msgid "Office"
+msgstr "Văn phòng"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_department__contract_template__purchase
+msgid "Purchase"
+msgstr "Mua hàng"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_department__contract_template__stock
+msgid "Stock"
+msgstr "Kho"
+
+#. module: sv_hr
+#: model:ir.model.fields.selection,name:sv_hr.selection__hr_department__contract_template__business
+msgid "Business"
+msgstr "Kinh doanh"
+
+#. module: base
+#. odoo-python
+#: code:addons/base/models/ir_ui_view.py:0
+msgid "- field “%(name)s” is accessible for groups: %(field_groups)s"
+msgstr "- trường “%(name)s” có thể truy cập được cho các nhóm: %(field_groups)s "
+
+#. module: sv_hr
+#: model:ir.model.fields,field_description:sv_hr.field_hr_job_position__employee_work_type
+msgid "Employee work type"
+msgstr "Loại nhân viên"

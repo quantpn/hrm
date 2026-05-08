@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_department_filter_inherit" model="ir.ui.view">
+       <field name="name">view_department_filter_inherit</field>
+       <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_filter"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="code" string="Mã phòng" />
+                </xpath>
+            </data>
+       </field>
+    </record>
+
+    <record id="view_department_tree_add" model="ir.ui.view">
+        <field name="name">list</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="before">
+                <field name="bom"/>
+                <field name="code" required="1"/>
+                <field name="contract_template"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_department_form_add" model="ir.ui.view">
+        <field name="name">form</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="replace">
+                <group>
+                    <group string="Thông tin phòng ban">
+                        <field name="name" invisible="1"/> <!-- Remove in master -->
+                        <field name="manager_id" widget="many2one_avatar_employee"/>
+                        <field name="manager_code"/>
+                        <field name="parent_id"/>
+                        <field name="code" required="1"/>
+                        <field name="child_ids" invisible="1"/>
+                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                        <field name="division_id" domain="[['company_id', '=', company_id]]"/>
+                        <field name="color" widget="color_picker" string="Color"/>
+                    </group>
+
+                    <group>
+                        <div>
+                        <widget name="department_groups_widget"/>
+                    </div>
+                    </group>
+                    <group string="Định biên">
+                        <field name="planned_headcount"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_department_list_view" model="ir.ui.view">
+        <field name="name">hr.department.list.view</field>
+        <field name="model">hr.department</field>
+        <field name="arch" type="xml">
+            <list string="Companies" multi_edit="1">
+                <field name="code"/>
+                <field name="name" string="Tên phòng ban"/>
+                <field name="manager_code"/>
+                <field name="manager_id" string="Quản lý phòng ban" widget="many2one_avatar_employee"/>
+                <field name="company_id"/>
+                <field name="division_id"/>
+                <field name="planned_headcount"/>
+                <field name="total_employee" string="Số lượng nhân sự"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_department_list_action" model="ir.actions.act_window">
+        <field name="name">Danh mục phòng ban</field>
+        <field name="res_model">hr.department</field>
+        <field name="domain">[("has_read_access", "=", True)]</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_department_filter_inherit"/>
+        <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_department_list_view')}),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('hr.hr_department_view_kanban')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_department_form_add')})
+            ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new department
+            </p><p>
+                Structure Employees per department and have an overview of e.g.
+                expenses, timesheets, time off, recruitment, etc.
+            </p>
+        </field>
+    </record>
+
+</odoo>

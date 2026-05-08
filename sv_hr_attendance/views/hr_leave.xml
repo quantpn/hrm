@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<!--    <record id="hr_leave_view_form_custome_inherit" model="ir.ui.view">-->
+<!--        <field name="name">hr.leave.view.inherit</field>-->
+<!--        <field name="model">hr.leave</field>-->
+<!--        <field name="inherit_id" ref="sv_hr_holidays.hr_leave_view_form_custome"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='day_type']" position="after">-->
+<!--                <field name="attendance_id" invisible="0"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record id="hr_leave_form_view_inherit_attendance" model="ir.ui.view">
+        <field name="name">hr.leave.form.view.inherit.attendance</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="sv_hr_holidays.hr_leave_form_view_inherit"/>
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='real_number_work']" position="before">
+                <field name="attendance_id" invisible="0"/>
+                <field name="compensation_work_normal"/>
+            </xpath>
+            <xpath expr="//field[@name='real_number_work']" position="after">
+                <field name="number_work"/>
+                <field name="reject_reason" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_tree_view_inherit_attendance" model="ir.ui.view">
+        <field name="name">hr.leave.tree.view.inherit.attendance</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="sv_hr_holidays.hr_leave_tree_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='real_number_work']" position="after">
+                <field name="number_work" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_approval_set_to_draft" model="ir.actions.server">
+        <field name="name">Đưa về dự thảo</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code">
+            records.set_all_to_draft()
+        </field>
+    </record>
+
+    <record id="hr_leave_admin_approval_submit" model="ir.actions.server">
+        <field name="name">Trình duyệt tất cả</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="binding_type">action</field>
+        <field name="code">records.admin_approval_submit()</field>
+    </record>
+
+</odoo>

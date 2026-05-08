@@ -1,0 +1,47 @@
+<odoo>
+    <record id="hr_overtime_request_view_form" model="ir.ui.view">
+        <field name="name">hr_overtime_request_view_form</field>
+        <field name="model">hr.overtime.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button string="Approve" name="action_approve" itype="object" class="oe_highlight"/>
+                    <button string="Refuse" name="action_refuse" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="approve,refuse"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="employee_code"/>
+                            <field name="department_id"/>
+                            <field name="job_position_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_overtime_request_view_list" model="ir.ui.view">
+        <field name="name">hr_overtime_request_view_list</field>
+        <field name="model">hr.overtime.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="employee_code"/>
+                <field name="department_id"/>
+                <field name="job_position_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="reason"/>
+                <field name="refuse_reason"/>
+            </list>
+        </field>
+    </record>
+</odoo>

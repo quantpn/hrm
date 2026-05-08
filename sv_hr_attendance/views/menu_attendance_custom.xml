@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<!--    <menuitem name="Change Working Shift"-->
+<!--              id="hr_change_shift_add_id"-->
+<!--              parent="hr_attendance.menu_hr_attendance_root"-->
+<!--              action="sv_hr.hr_change_shift_action"-->
+<!--              sequence="5"/>-->
+
+    <menuitem name="Attendance Explanation"
+              id="hr_attendance_explanation"
+              parent="hr_attendance.menu_hr_attendance_root"
+              action="sv_hr_attendance.hr_attendance_explanation_action"
+              sequence="5"/>
+    <menuitem id="hr_route_allowance" name="Route Allowance" parent="hr_attendance.menu_hr_attendance_root"
+              action="sv_hr_attendance.action_hr_route_allowance_list_view" sequence="5"/>
+
+<!--    <menuitem id="area_category_menu" name="Danh mục Khu vực" parent="hr_attendance.menu_hr_attendance_root"-->
+<!--              action="sv_hr.area_category_act_window" sequence="5"/>-->
+
+    <menuitem id="menu_shift_assignment_sheet" name="Bảng phân ca chi nhánh"
+                  parent="hr_attendance.menu_hr_attendance_root" action="sv_hr_custom.action_shift_assignment_sheet"/>
+    <menuitem id="menu_action_driver_attendance" name="Chấm công lái xe"
+                  parent="hr_attendance.menu_hr_attendance_root" action="action_driver_attendance"/>
+
+    <record id="hr_attendance.menu_action_open_form" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

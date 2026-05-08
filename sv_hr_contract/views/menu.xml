@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem name="Hợp đồng" id="menu_contract_categ" parent="hr.menu_hr_root" sequence="3"
+                          action="sv_hr_contract.action_hr_contract"/>
+
+</odoo>

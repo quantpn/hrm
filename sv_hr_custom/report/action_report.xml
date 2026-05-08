@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="print_reward_discipline_action" model="ir.actions.report">
+            <field name="name">TB vi phạm</field>
+            <field name="model">reward.discipline</field>
+            <field name="report_name">TB vi phạm</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_custom</field>
+            <field name="py3o_template_fallback">report/tb_vi_pham.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="model_reward_discipline"/>
+            <field name="print_report_name">'TB vi phạm_' + object.name</field>
+        </record>
+
+        <record id="print_end_contract_action" model="ir.actions.report">
+            <field name="name">Chấm dứt hợp đồng</field>
+            <field name="model">resignation.letter</field>
+            <field name="report_name">Chấm dứt hợp đồng</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_custom</field>
+            <field name="py3o_template_fallback">report/end_contract.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="model_resignation_letter"/>
+            <field name="print_report_name">'Chấm dứt hợp đồng ' + object.employee_id.name </field>
+        </record>
+
+        <record id="print_adjust_salary_action" model="ir.actions.report">
+            <field name="name">Điều chỉnh lương</field>
+            <field name="model">staff.transfer</field>
+            <field name="report_name">Điều chỉnh lương</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_custom</field>
+            <field name="py3o_template_fallback">report/adjust_salary.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="model_staff_transfer"/>
+            <field name="print_report_name">'Điều chỉnh lương_' + object.name</field>
+        </record>
+
+        <record id="print_assignment_action" model="ir.actions.report">
+            <field name="name">Phân công công việc</field>
+            <field name="model">staff.transfer</field>
+            <field name="report_name">Phân công công việc</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_custom</field>
+            <field name="py3o_template_fallback">report/assignment.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="model_staff_transfer"/>
+            <field name="print_report_name">'Phân công công việc_' + object.name</field>
+        </record>
+    </data>
+</odoo>

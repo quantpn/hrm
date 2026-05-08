@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem id="menu_bhxh" name="Bảo hiểm" parent="sv_hr.menu_employee_management_config" sequence="5"/>
+    <menuitem id="menu_hospital_category" name="Danh mục bệnh viện" parent="menu_bhxh" action="action_hospital_category"
+              sequence="1"/>
+    <menuitem id="menu_childbirth_condition" name="Điều kiện sinh con" parent="menu_bhxh"
+              action="action_childbirth_condition" sequence="2"/>
+    <menuitem id="menu_beneficiary_group" name="Nhóm hưởng" parent="menu_bhxh" action="action_beneficiary_group"
+              sequence="3"/>
+    <menuitem id="menu_hospital_type" name="Tuyến bệnh viện" parent="menu_bhxh" action="action_hospital_type"
+              sequence="6"/>
+    <menuitem id="menu_action_disease_type" name="Mã bệnh" parent="menu_bhxh" action="action_disease_type"
+              sequence="7"/>
+    <menuitem id="menu_action_surrogacy_config" name="Mang thai hộ" parent="menu_bhxh" action="action_surrogacy_config"
+              sequence="8"/>
+    <menuitem id="menu_action_family_planning" name="Kế hoạch hóa GĐ" parent="menu_bhxh" action="action_family_planning"
+              sequence="10"/>
+    <menuitem id="menu_social_insurance_plan" name="Phương án bảo hiểm xã hội" parent="menu_bhxh"
+              action="social_insurance_plan_act_window" sequence="12"/>
+
+    <menuitem id="menu_action_staffing_plan" name="Định biên khối kinh doanh" parent="sv_hr.menu_staff_plan"
+              action="action_staffing_plan" sequence="1"/>
+    <menuitem id="menu_action_staffing_plan_office" name="Định biên văn phòng" parent="sv_hr.menu_staff_plan"
+              action="action_staffing_plan_office" sequence="2"/>
+
+    <menuitem
+            id="hr_menu_working_process"
+            name="Quá trình làm việc"
+            parent="hr.menu_hr_root"
+            sequence="94"/>
+
+    <menuitem id="staff_transfer_appoint" name="Bổ nhiệm" parent="sv_hr.menu_hcns_categ"
+              action="action_staff_transfer_appoint" sequence="1"/>
+    <menuitem id="staff_transfer_concurrent" name="Kiêm nhiệm" parent="sv_hr.menu_hcns_categ"
+              action="action_staff_transfer_concurrent" sequence="3"/>
+    <menuitem id="staff_transfer_adjust_salary" name="Điều chỉnh lương" parent="sv_hr.menu_hcns_categ"
+              action="action_staff_transfer_adjust_salary"
+              sequence="6"/>
+    <menuitem id="staff_transfer_assignment" name="Phân công công việc" parent="sv_hr.menu_hcns_categ"
+              action="action_staff_transfer_assignment"
+              sequence="7"/>
+    <menuitem id="staff_transfer_adjust" name="Điều chuyển" parent="sv_hr.menu_hcns_categ"
+              action="action_staff_transfer_adjust"
+              sequence="9"/>
+    <menuitem id="staff_transfer_released" name="Miễn nhiệm" parent="sv_hr.menu_hcns_categ"
+              action="action_staff_transfer_released"
+              sequence="11"/>
+
+
+    <menuitem id="menu_action_reward_discipline" name="Khen thưởng/Kỷ luật" parent="sv_hr.menu_employee_management"
+              action="action_reward_discipline" sequence="7"/>
+    <menuitem id="menu_action_welfare_management" name="Quản lý chế độ phúc lợi" parent="sv_hr.menu_employee_management"
+              action="action_welfare_management" sequence="8"/>
+
+    <menuitem name="Tăng/ giảm/ điều chỉnh BHXH" id="sv_social_insurance_menu"
+              parent="sv_hr.menu_social_insurance_categ" action="sv_social_insurance_act_window" sequence="1"/>
+    <menuitem name="Chế độ BHXH" id="social_insurance_mode_menu" parent="sv_hr.menu_social_insurance_categ"
+              action="social_insurance_mode_act_window" sequence="2"/>
+    <menuitem name="Thông tin tờ rời" id="sv_social_insurance_attachment_menu"
+              parent="sv_hr.menu_social_insurance_categ" action="sv_social_insurance_attachment_act_window"
+              sequence="3"/>
+
+    <menuitem id="menu_action_contract_extension" name="Đánh giá gia hạn hợp đồng"
+              parent="sv_hr.menu_employee_rate_categ" action="action_contract_extension" sequence="1"/>
+    <menuitem id="menu_action_probationary_assessment" name="Đánh giá thử việc (VP)"
+              parent="sv_hr.menu_employee_rate_categ" action="action_probationary_assessment" sequence="3"/>
+    <menuitem id="menu_action_probationary_management" name="Đánh giá thử việc QLCN khối kinh doanh"
+              parent="sv_hr.menu_employee_rate_categ" action="action_probationary_management" sequence="5"/>
+    <menuitem id="menu_action_challenge_employee" name="Đánh giá thử thách CBNV" parent="sv_hr.menu_employee_rate_categ"
+              action="action_challenge_employee" sequence="7"/>
+    <menuitem id="menu_action_challenge_management" name="Đánh giá thử thách QLCN"
+              parent="sv_hr.menu_employee_rate_categ" action="action_challenge_management" sequence="9"/>
+
+    <menuitem id="menu_action_resignation_letter" name="Quản lý nghỉ việc" parent="sv_hr.menu_employee_management"
+              action="action_resignation_letter" sequence="12"/>
+
+    <menuitem id="menu_employee_manager_reports" name="Báo cáo" parent="sv_hr.menu_employee_management"
+              sequence="14"/>
+
+    <menuitem name="Cách thức khen thưởng/kỷ luật" id="type_reward_discipline_menu" parent="sv_hr.menu_config_employee"
+              sequence="1"
+              action="type_reward_discipline_act_window"/>
+    <menuitem name="Cách chia khen thưởng/kỷ luật" id="reward_discipline_devide_act_window_menu" parent="sv_hr.menu_config_employee"
+              sequence="1"
+              action="reward_discipline_divide_act_window"/>
+
+    <menuitem name="Tên chế độ phúc lợi" id="action_welfare_category_menu"
+              parent="sv_hr.menu_employee_management_config" sequence="8"
+              action="action_welfare_category"/>
+
+
+</odoo>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="savini_employee_group_view_form" model="ir.ui.view">
+            <field name="name">savini_employee_group_view_form</field>
+            <field name="model">sv.employee.group</field>
+            <field name="arch" type="xml">
+                <form string="Nhóm">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" invisible="not id">
+                            <button class="oe_stat_button" name="action_employee_from_group" type="object" icon="fa-users">
+                                <field string="Nhân viên" name="total_employee" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Tên nhóm"/>
+                            </h1>
+                        </div>
+                        <group string="Thông tin nhóm">
+                            <group>
+                                <field name="group_code"/>
+                                <field name="manager_id"/>
+                                <field name="manager_code"/>
+                                <field name="superior_management_id"/>
+                                <field name="company_id"/>
+                                <field name="division_id" domain="[['company_id', '=', company_id]]"/>
+                                <field name="department_id" domain="[['division_id', '=', division_id]]"/>
+                                <field name="area_id" />
+                                <field name="color" widget="color_picker" string="Màu sắc"/>
+                            </group>
+                            <group>
+                                <field name="is_business"/>
+                                <field name="required_shift"/>
+                                <field name="latitude"/>
+                                <field name="longitude"/>
+                                <field name="distance_tolerance"/>
+                                <field name="address" invisible="not is_business"/>
+                                <field name="state_id" invisible="not is_business"/>
+                                <field name="insurance_area_id"/>
+                                <field name="phone_num" invisible="not is_business"/>
+                                <field name="classify" invisible="not is_business"/>
+                                <field name="total_branch_area" invisible="not is_business"/>
+                                <field name="display_area" invisible="not is_business"/>
+                                <field name="warehouse_area" invisible="not is_business"/>
+                                <field name="floor" invisible="not is_business"/>
+                                <field name="front" invisible="not is_business"/>
+                                <field name="usable_area" invisible="not is_business"/>
+                                <field name="first_area" invisible="not is_business"/>
+                                <field name="target" invisible="not is_business"/>
+                                <field name="real" invisible="not is_business"/>
+                            </group>
+                        </group>
+                        <group string="Định biên">
+                            <field name="planned_headcount"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="savini_employee_group_tree" model="ir.ui.view">
+            <field name="name">savini_employee_group_tree</field>
+            <field name="model">sv.employee.group</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="group_code"/>
+                    <field name="name"/>
+                    <field name="manager_code"/>
+                    <field name="manager_id" string="Quản lý nhóm"/>
+                    <field name="company_id"/>
+                    <field name="division_id"/>
+                    <field name="department_id"/>
+                    <field name="planned_headcount"/>
+                    <field name="total_employee" string="Số lượng nhân sự"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="savini_employee_group_filter" model="ir.ui.view">
+           <field name="name">savini_employee_group_filter</field>
+           <field name="model">sv.employee.group</field>
+            <field name="arch" type="xml">
+                <search string="Nhóm">
+                    <field name="name" string="Tên Nhóm" filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="group_code" string="Mã Nhóm" filter_domain="[('group_code', 'ilike', self)]"/>
+                    <field name="manager_id" />
+                    <separator/>
+                    <filter string="Đã lưu trữ" name="archived" domain="[('active', '=', False)]"/>
+<!--                    <group expand="0">-->
+<!--                        <filter name="group_division" domain="[]" context="{'group_by': 'division_id'}"/>-->
+<!--                        <filter name="manager_id"  domain="[]" context="{'group_by': 'manager_id'}"/>-->
+<!--                        <filter name="group_department" domain="[]" context="{'group_by': 'department_id'}"/>-->
+<!--                    </group>-->
+                </search>
+           </field>
+        </record>
+
+        <record id="sv_employee_group_action" model="ir.actions.act_window">
+            <field name="name">Nhóm/ chi nhánh</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sv.employee.group</field>
+            <field name="view_mode">form,list</field>
+            <field name="search_view_id" ref="savini_employee_group_filter"/>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('savini_employee_group_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('savini_employee_group_view_form')})
+            ]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="north_official_contract_action" model="ir.actions.report">
+            <field name="name">Official Contract</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">North Official Contract</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/north_official_contract.odt</field>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'HĐLĐ_' + object.employee_id.employee_code + '_' + object.employee_id.name</field>
+        </record>
+
+        <record id="north_official_contract_purchase_office_action" model="ir.actions.report">
+            <field name="name">Official Contract</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Official Contract Purchase-Office</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/north_official_contract_purchase_office.odt</field>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'HĐLĐ_' + object.employee_id.employee_code + '_' + object.employee_id.name</field>
+        </record>
+
+        <record id="south_official_contract_action" model="ir.actions.report">
+            <field name="name">Official Contract</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">South Official Contract</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/south_official_contract.odt</field>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'HĐLĐ_' + object.employee_id.employee_code + '_' + object.employee_id.name</field>
+        </record>
+
+        <record id="south_official_contract_purchase_office_action" model="ir.actions.report">
+            <field name="name">Official Contract</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">South Official Contract Purchase-Official</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/south_official_contract_purchase_office.odt</field>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'HĐLĐ_' + object.employee_id.employee_code + '_' + object.employee_id.name</field>
+        </record>
+
+        <record id="south_trial_contract_action" model="ir.actions.report">
+            <field name="name">Trial Contract</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Trial Contract</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/trail_contract_testnet.odt</field>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'HĐTN_' + object.employee_id.employee_code + '_' + object.employee_id.name</field>
+        </record>
+
+        <record id="north_trial_contract_action" model="ir.actions.report">
+            <field name="name">North Trial Contract</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">North Trial Contract</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/north_trail_contract.odt</field>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'HĐTN_' + object.employee_id.employee_code + '_' + object.employee_id.name</field>
+        </record>
+
+        <record id="print_service_contract_action" model="ir.actions.report">
+            <field name="name">SVN.BM01_Hợp đồng dịch vụ (KD)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">SVN.BM01_Hợp đồng dịch vụ (KD)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/bm01.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'SVN.BM01_HĐDV(KD)_' + object.name</field>
+        </record>
+
+        <record id="print_contract_action_bm02" model="ir.actions.report">
+            <field name="name">SVN.BM02_Hợp đồng thử việc</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">SVN.BM02_Hợp đồng thử việc</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/bm02.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'SVN.BM02_HĐTV_' + object.employee_id.name </field>
+        </record>
+
+        <record id="print_contract_action_bm03" model="ir.actions.report">
+            <field name="name">SVN.BM03_HĐLĐ Xác định thời hạn</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">SVN.BM03_HĐLĐ Xác định thời hạn</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/bm03.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'SVN.BM03_HĐLĐ_' + object.employee_id.name </field>
+        </record>
+
+         <record id="print_service_contract_action_bm04" model="ir.actions.report">
+            <field name="name">SVN.BM04_Hợp đồng dịch vụ (VP,Kho)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">SVN.BM04_Hợp đồng dịch vụ (VP,Kho)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/bm04.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'SVN.BM04_HĐDV(VP)_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_bm05" model="ir.actions.report">
+            <field name="name">SVN.BM05_HĐLĐ (Nghỉ hưu)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">SVN.BM05_HĐLĐ (Nghỉ hưu)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/bm05.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'SVN.BM05_HĐLĐ_' + object.name</field>
+        </record>
+
+        <record id="print_contract_action_bm06" model="ir.actions.report">
+            <field name="name">SVN.BM06_HĐLĐ Không xác định thời hạn</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">SVN.BM06_HĐLĐ Không xác định thời hạn</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/bm06.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'SVN.BM06_HĐLĐ' + object.employee_id.name </field>
+        </record>
+
+        <record id="print_service_contract_action_pt_bm01" model="ir.actions.report">
+            <field name="name">Phương Thúy.BM01_Hợp đồng dịch vụ (KD)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Phương Thúy.BM01_Hợp đồng dịch vụ (KD)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/pt_bm01.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'PT.BM01_HĐDV_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_pt_bm02" model="ir.actions.report">
+            <field name="name">Phương Thúy.BM02_Hợp đồng thử việc</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Phương Thúy.BM02_Hợp đồng thử việc</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/pt_bm02.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'PT.BM02_HĐTV_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_pt_bm03" model="ir.actions.report">
+            <field name="name">Phương Thúy.BM03_HĐLĐ</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Phương Thúy.BM03_HĐLĐ</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/pt_bm03.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'PT.BM03_HĐLĐ_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_pt_bm04" model="ir.actions.report">
+            <field name="name">Phương Thúy.BM04_Hợp đồng dịch vụ (VP,Kho)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Phương Thúy.BM04_Hợp đồng dịch vụ (VP,Kho)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/pt_bm04.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'PT.BM04_HĐDV_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_vc_bm01" model="ir.actions.report">
+            <field name="name">Văn Cường.BM01_Hợp đồng dịch vụ (KD)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Văn Cường.BM01_Hợp đồng dịch vụ (KD)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/vc_bm01.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'VC.BM01_HĐDV_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_vc_bm02" model="ir.actions.report">
+            <field name="name">Văn Cường.BM02_Hợp đồng thử việc</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Văn Cường.BM02_Hợp đồng thử việc</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/vc_bm02.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'VC.BM02_HĐTV_' + object.name</field>
+        </record>
+
+         <record id="print_service_contract_action_vc_bm03" model="ir.actions.report">
+            <field name="name">Văn Cường.BM03_HĐLĐ</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Văn Cường.BM03_HĐLĐ</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/vc_bm03.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'VC.BM03_HĐLĐ_' + object.name</field>
+        </record>
+
+        <record id="print_service_contract_action_vc_bm04" model="ir.actions.report">
+            <field name="name">Văn Cường.BM04_Hợp đồng dịch vụ (VP,Kho)</field>
+            <field name="model">hr.contract</field>
+            <field name="report_name">Văn Cường.BM04_Hợp đồng dịch vụ (VP,Kho)</field>
+            <field name="report_type">py3o</field>
+            <field name="py3o_filetype">docx</field>
+            <field name="module">sv_hr_contract</field>
+            <field name="py3o_template_fallback">report/vc_bm04.odt</field>
+            <field name="binding_type">report</field>
+            <field name="binding_model_id" ref="hr.model_hr_version"/>
+            <field name="print_report_name">'VC.BM04_HĐDV_' + object.name</field>
+        </record>
+
+    </data>
+</odoo>

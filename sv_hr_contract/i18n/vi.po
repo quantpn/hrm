@@ -1,0 +1,2219 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sv_hr_contract
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-14 08:25+0000\n"
+"PO-Revision-Date: 2025-04-14 08:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sv_hr_contract
+#: model:ir.actions.report,print_report_name:sv_hr_contract.action_report_official_contract
+msgid ""
+"'Hợp đồng chính thức anh/chị - %s - %s' % (object.partner_id.name or '',\n"
+"                object.name)\n"
+"            "
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.actions.report,print_report_name:sv_hr_contract.action_report_trial_contract
+msgid ""
+"'Hợp đồng thử việc anh/chị - %s - %s' % (object.partner_id.name or '',\n"
+"                object.name)\n"
+"            "
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "(Ký tên, đóng dấu)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "(Ký, ghi rõ họ tên)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "- Buổi chiều: Từ 13h00 đến 17h00"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "- Buổi sáng: Từ 8h00 đến 12h00"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"- Căn cứ Bộ luật Lao động năm 2019 số 45/2019/QH14 hiệu lực thi hành kể từ ngày\n"
+"                                        01/01/2021 và thay thế Bộ luật Lao động năm 2012.;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "- Căn cứ nhu cầu và khả năng của các bên"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "- Căn cứ Điều lệ và Nội quy, Quy chế của Công ty"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "...... Tháng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "/ month"
+msgstr "/ tháng"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "/ workday"
+msgstr "/ ngày"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "0105950400"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "1. Phương tiện đi lại làm việc: Theo quy định của Công ty"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "1.1 Loại HĐLĐ:Hợp đồng chính thức"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"1.2 Thời hạn HĐLĐ: 12 tháng và tự động gia hạn đến khi có văn bản thông báo\n"
+"                                            thay\n"
+"                                            thế, quyết định cho thôi việc, đơn xin nghỉ việc."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "1.4 Bộ phận công tác:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"1.5 Nhiệm vụ/công việc: Theo sự phân công của cấp quản lý và Ban lãnh đạo\n"
+"                                            Công ty.\n"
+"                                            Dựa theo thực tế tình hình hoạt động, kinh doanh của Công ty, công việc phải\n"
+"                                            làm có\n"
+"                                            thể được điều chỉnh dựa theo các quy chế, quyết định của Công ty hoặc phân\n"
+"                                            công công\n"
+"                                            việc của Cấp quản lý/cấp trên trực tiếp cho Người lao động. Khi đó, các văn\n"
+"                                            bản phân\n"
+"                                            công công việc/phiếu giao việc/KPI/Email hoặc bất cứ hình thức giao việc nào\n"
+"                                            khác\n"
+"                                            được cấp quản lý/cấp trên trực tiếp và Người lao động xác nhận sẽ được coi\n"
+"                                            là nhiệm\n"
+"                                            vụ, công việc phải làm của Người lao động và là một phần không tách rời của\n"
+"                                            Hợp đồng\n"
+"                                            lao động này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"2. Mức lương cơ bản là: Mức lương theo thang bảng lương hiện hành tại\n"
+"                                                từng\n"
+"                                                thời\n"
+"                                                điểm.\n"
+"                                                Mức hiện\n"
+"                                                hành là: 5.310.000 đồng/tháng.\n"
+"                                                <br>Mức lương này đã bao gồm các khoản trích nộp bảo hiểm (BHXH, BHYT,\n"
+"                                                    BHTN,\n"
+"                                                    BHTNLĐ\n"
+"                                                    –\n"
+"                                                    BNN) theo quy định của Nhà nước\n"
+"                                                </br>"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "2.1 Thời gian làm việc:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "2.1 Thời gian tập nghề trong ngày:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"2.2 Do tính chất công việc, nhu cầu kinh doanh hay nhu cầu của tổ chức/bộ\n"
+"                                            phận,\n"
+"                                            Công ty\n"
+"                                            có thể cho áp dụng thời gian làm việc linh hoạt. Trong trường hợp Người lao\n"
+"                                            động\n"
+"                                            được áp\n"
+"                                            dụng thời gian làm việc linh hoạt, thì Người lao động có thể không tuân thủ\n"
+"                                            lịch\n"
+"                                            làm\n"
+"                                            việc cố định bình thường mà thực hiện theo lịch làm việc linh hoạt, nhưng\n"
+"                                            vẫn\n"
+"                                            phải đảm\n"
+"                                            bảo đủ số giờ làm việc theo quy định."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"2.2 Thời gian nghỉ: Theo quy định của Công ty ban hành theo từng thời kỳ."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"2.3 Công cụ dụng cụ phục vụ việc tập nghề: Học viên được cấp phát, sử dụng\n"
+"                                            các trang bị, dụng cụ làm việc do Công ty trang bị theo yêu cầu công việc\n"
+"                                            (Thẻ học viên, đồng phục, tài liệu đào tạo, tài khoản phần mềm …)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"2.4 Học viên được đảm bảo an toàn và vệ sinh lao động tại nơi làm việc theo\n"
+"                                        chính sách của Công ty phù hợp với các quy định pháp luật hiện hành.\n"
+"                                        Nội dung tập nghề: quy định tại Phụ lục 01"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "3. Phương thức trả lương: Tiền mặt hoặc chuyển khoản"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "3.1 Nghĩa vụ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "3.1 Quyền lợi:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "3.2 Nghĩa vụ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "3.2 Quyền lợi"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "3.3 Trách nhiệm"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "4. Chế độ nâng lương: Theo chính sách đãi ngộ của công ty"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "4.1 Nghĩa vụ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "4.1 Nghĩa vụ:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "4.2 Quyền hạn"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "4.2 Quyền hạn:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "5. Trang bị bảo hộ lao động: Công ty cấp phát đồng phục"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"5.1    Những nội dung về công việc không ghi trong hợp đồng này thì áp dụng quy\n"
+"                                            định\n"
+"                                            của\n"
+"                                            nội quy lao động của công ty và quy định của pháp luật lao động hiện hành."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"5.1 Hợp đồng này có thể được gia hạn theo toàn quyền quyết định của Công ty."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"5.2    Hợp đồng đào tạo này làm thành hai (02) bản có giá trị như nhau, mỗi Bên\n"
+"                                            giữ\n"
+"                                            01\n"
+"                                            bản gốc."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"5.2 Hợp đồng này sẽ chấm dứt trong các trường hợp theo quy định của Luật Lao\n"
+"                                            động."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"5.3    Bất kỳ sự điều chỉnh, bổ sung nào đối với Hợp đồng này phải được lập\n"
+"                                            thành\n"
+"                                            Phụ\n"
+"                                            lục Hợp đồng, được hai Bên ký kết. Phụ lục Hợp đồng là một phần không thể\n"
+"                                            tách\n"
+"                                            rời\n"
+"                                            Hợp đồng này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"5.3 Người lao động chỉ được quyền chấm dứt Hợp đồng trước thời hạn theo các\n"
+"                                            trường\n"
+"                                            hợp được Bộ luật Lao động cho phép và phải hoàn thành nghĩa vụ báo trước cho\n"
+"                                            Công ty ít nhất 30 ngày trước khi chấm dứt Hợp đồng Lao động đối với hợp\n"
+"                                            đồng xác định thời hạn và 45 ngày đối với Hợp đồng không xác định\n"
+"                                            thời hạn. Thông báo chấm dứt của Người lao động phải được lập thành văn\n"
+"                                            bản\n"
+"                                            gửi bằng thư bảo đảm hoặc chuyển trực tiếp đến Phòng Nhân sự - trụ sở chính\n"
+"                                            của\n"
+"                                            Công ty tại địa điểm đã được đăng ký."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"5.4    Hợp đồng được ký tại Hà Nội và có hiệu lực theo điều I của hợp đồng\n"
+"                                            này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"5.4 Người lao động phải hoàn thành thủ tục nghỉ việc và bàn giao công việc,\n"
+"                                            tài\n"
+"                                            sản\n"
+"                                            liên quan trước thời gian chấm dứt hợp đồng."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"6. Chế độ nghỉ ngơi : theo chế độ hiện hành của Nhà nuớc và Quy định về\n"
+"                                                chế\n"
+"                                                độ\n"
+"                                                nghỉ\n"
+"                                                ngơi của công ty:\n"
+"                                                <br>\n"
+"                                                    - Nghỉ hàng tuần: 1 ngày (Chủ nhật trong tuần).\n"
+"                                                </br>\n"
+"                                                <br>\n"
+"                                                    - Nghỉ hàng năm: Những nhân viên được ký Hợp đồng chính thức và có\n"
+"                                                    thâm\n"
+"                                                    niên\n"
+"                                                    công\n"
+"                                                    tác\n"
+"                                                    12 tháng thì sẽ được nghỉ phép năm có hưởng lương (01 ngày phép/01\n"
+"                                                    tháng, 12\n"
+"                                                    ngày\n"
+"                                                    phép/01 năm). Nhân viên có thâm niên làm việc dưới 12 tháng thì thời\n"
+"                                                    gian\n"
+"                                                    nghỉ\n"
+"                                                    hằng năm\n"
+"                                                    được tính theo tỷ lệ tương ứng với số thời gian làm việc.\n"
+"                                                </br>\n"
+"                                                <br>\n"
+"                                                    - Nghỉ ngày Lễ: Các ngày nghỉ Lễ pháp định. Các ngày nghỉ lễ nếu\n"
+"                                                    trùng\n"
+"                                                    với\n"
+"                                                    ngày\n"
+"                                                    Chủ nhật\n"
+"                                                    thì sẽ được nghỉ bù vào ngày trước hoặc ngày kế tiếp tùy theo tình\n"
+"                                                    hình\n"
+"                                                    cụ\n"
+"                                                    thể\n"
+"                                                    mà Ban lãnh\n"
+"                                                    đạo Công ty sẽ chỉ đạo trực tiếp.\n"
+"                                                </br>"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"6.1 Bất kỳ thay đổi nào của Hợp đồng lao động này đều phải được hai Bên\n"
+"                                            thống\n"
+"                                            nhất\n"
+"                                            bằng văn bản. Trong thời gian thoả thuận, các Bên cam kết tuân thủ các quy\n"
+"                                            định\n"
+"                                            trong Hợp đồng và các Phụ lục đã ký kết."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"6.2 Người lao động đọc kỹ, hiểu rõ và cam kết thực hiện các điều khoản và\n"
+"                                            quy\n"
+"                                            định\n"
+"                                            ghi tại Hợp đồng lao động."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"7. Chế độ bảo hiểm\n"
+"                                                <br>\n"
+"                                                    Loại hình bảo hiểm: BHXH - BHYT - BHTN - BHTNLĐ – BNN\n"
+"                                                </br>\n"
+"                                                <br>\n"
+"                                                    - Mức đóng bảo hiểm: Mức đóng được tính dựa trên mức lương theo\n"
+"                                                    HĐLĐ.\n"
+"                                                </br>"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"7.1 Hợp đồng này sẽ được điều chỉnh hoặc giải thích theo quy định của pháp\n"
+"                                            luật\n"
+"                                            Việt\n"
+"                                            Nam. Mọi tranh chấp phát sinh từ hoặc liên quan đến Hợp đồng này mà các bên\n"
+"                                            không thể tự thỏa thuận được sẽ được đưa ra Cơ quan nhà nước có thẩm quyền\n"
+"                                            của\n"
+"                                            Việt Nam giải quyết theo quy định của pháp luật Việt Nam."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"7.2 Những vấn đề pháp lý có liên quan đến mối quan hệ lao động nhưng không\n"
+"                                            được\n"
+"                                            ghi\n"
+"                                            trong Hợp đồng này sẽ được áp dụng theo quy định của Thoả ước lao động tập\n"
+"                                            thể\n"
+"                                            (nếu có), Nội quy lao động và theo quy định của Bộ luật lao động của nước\n"
+"                                            Cộng\n"
+"                                            hoà xã hội chủ nghĩa Việt Nam, được sửa đổi, bổ sung tại từng thời điểm."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"7.3 Hợp đồng này thay thế tất cả các thỏa thuận bằng lời nói và bằng văn bản\n"
+"                                            trước\n"
+"                                            đây của các bên liên quan đến đối tượng nào của Hợp đồng này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"7.4 Các phụ lục của Hợp đồng lao động là một phần không tách rời Hợp đồng\n"
+"                                            lao\n"
+"                                            động\n"
+"                                            này, và cùng với Hợp đồng lao động này tạo thành toàn bộ thỏa thuận giữa các\n"
+"                                            Bên. Việc dẫn chiếu tới phụ lục của Hợp đồng lao động, cũng là dẫn chiếu tới\n"
+"                                            Hợp\n"
+"                                            đồng lao động này. Nội dung của các phụ lục Hợp đồng lao động cũng có giá\n"
+"                                            trị\n"
+"                                            như nội dung của bản Hợp đồng lao động này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"7.5 Hợp đồng lao động này được lập thành 02 (hai) bản chính bằng tiếng Việt,\n"
+"                                            có\n"
+"                                            giá\n"
+"                                            trị pháp lý ngang nhau. Mỗi bên giữ 01 (một) bản chính. Khi các bên ký kết\n"
+"                                            phụ\n"
+"                                            lục cho Hợp đồng này thì phụ lục Hợp đồng này sẽ tạo thành một Bộ phận không\n"
+"                                            thể\n"
+"                                            tách rời của Hợp đồng này và nội dung của phụ lục Hợp đồng cũng có giá trị\n"
+"                                            như\n"
+"                                            các nội dung của Hợp đồng này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"8. Chế độ đào tạo: Tham gia các khóa đào tạo bắt buộc của Công ty.\n"
+"                                                Trường\n"
+"                                                hợp\n"
+"                                                được\n"
+"                                                tham\n"
+"                                                gia\n"
+"                                                các khóa đào tạo đặc biệt sẽ ký Thỏa thuận đào tạo riêng."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"9. Các chế độ đãi ngộ: được hưởng các chế độ theo qui định ban hành\n"
+"                                                trong\n"
+"                                                chính\n"
+"                                                sách\n"
+"                                                đãi ngộ\n"
+"                                                của công ty."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:mail.template,body_html:sv_hr_contract.mail_template_expiry_reminder
+msgid ""
+"<p>Dear\n"
+"                    <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.employee_id.name or ''\"/>\n"
+"                </p>\n"
+"                <p>Hợp đồng của bạn sẽ hết hạn vào\n"
+"                    <span style=\"font-size: 20px; font-weight: italic;\" t-out=\"object.date_end or ''\"/>\n"
+"                    Vui lòng kiểm tra và gia hạn hợp đồng!\n"
+"                </p>\n"
+"                <p>Bộ phận Nhân sự</p>\n"
+"                <p>Trân trọng.</p>\n"
+"            "
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:mail.template,body_html:sv_hr_contract.email_template_work_contract
+msgid ""
+"<p>Xin chào <t t-out=\"object.employee_id.name or ''\"/>,</p>\n"
+"                    <p>Đính kèm là hợp đồng lao động của bạn.</p>\n"
+"                    <p>Trân trọng,</p>\n"
+"                    <p>Phòng Nhân sự</p>\n"
+"            "
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contact_official_draft_view_form
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "<span>Days</span>"
+msgstr ""
+
+#. module: sv_hr_contract
+#. odoo-python
+#: code:addons/sv_hr_contract/models/company_union.py:0
+msgid ""
+"A Company Union with overlapping Departments or Job Positions already "
+"exists. Please ensure there are no conflicts before creating this record."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "A. Đào tạo Tổng quan"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_needaction
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_exception_decoration
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_state
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_type_icon
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__addendum_id
+msgid "Addendum"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__addendum_line_ids
+msgid "Addendum Lines"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__name
+msgid "Addendum Number"
+msgstr ""
+
+#. module: sv_hr_contract
+#. odoo-python
+#: code:addons/sv_hr_contract/models/contract_addendum.py:0
+msgid "Addendum-%s-%s-%s"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_attachment_count
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__attendance_allowance
+msgid "Attendance Allowance"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "B. Kỹ năng, Quy trình, Kiến thức chuyên môn"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__branch
+msgid "Branch"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Bên sử dụng lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Bên tập nghề"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum__branch__3
+msgid "Central Region"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_type__code_contract_type__official
+msgid "Chính thức"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Chúng tôi gồm:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_type__code_contract_type__stuff
+msgid "Chưa phân loại"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Chức danh"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Chức danh chuyên môn (vị trí công tác):"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Chức vụ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.actions.act_window,name:sv_hr_contract.company_union_action
+#: model:ir.model,name:sv_hr_contract.model_company_union
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__company_union_id
+#: model:ir.ui.menu,name:sv_hr_contract.hr_job_position_menu
+msgid "Company Union"
+msgstr "Công đoàn công ty"
+
+#. module: sv_hr_contract
+#: model:ir.model,name:sv_hr_contract.model_contact_official_draft
+msgid "Contact Official Draft"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__contract_id
+msgid "Contract"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model,name:sv_hr_contract.model_hr_contract_addendum
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__contract_addendum_id
+#: model:ir.ui.menu,name:sv_hr_contract.hr_contract_addendum_menu
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contract_addendum_view_form
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contract_addendum_view_tree
+msgid "Contract Addendum"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.actions.act_window,name:sv_hr_contract.contract_addendum_action
+msgid "Contract Addendum Action"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model,name:sv_hr_contract.model_hr_contract_addendum_line
+msgid "Contract Addendum Line"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contract_addendum_view_form
+msgid "Contract Addendum Lines"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_search_inherit_custom
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "Contract Expiration Date"
+msgstr "Hợp đồng hết hạn"
+
+#. module: sv_hr_contract
+#: model:mail.template,subject:sv_hr_contract.mail_template_expiry_reminder
+msgid "Contract Expiry Reminder"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__name
+msgid "Contract Reference"
+msgstr "Mã hợp đồng"
+
+
+#. module: hr_contract
+#: model:ir.model.fields,field_description:hr_contract.field_hr_contract__contract_type_id
+#: model:ir.model.fields,field_description:hr_contract.field_hr_contract_history__contract_type_id
+msgid "Contract Type"
+msgstr "Loại Hợp đồng"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__contract_warning
+msgid "Contract expiry soon"
+msgstr "Hợp đồng sắp hết hạn"
+
+#. module: sv_hr_contract
+#: model:mail.template,name:sv_hr_contract.mail_template_expiry_reminder
+msgid "Contract: Expiry Reminder"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "Create Official Contract"
+msgstr "Tạo hợp đồng mới"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__create_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__create_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__create_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__create_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__create_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__create_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__create_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__create_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "CÔNG TY CỔ PHẦN THƯƠNG MẠI Savani"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Công ty bị khuyết bất kỳ vị trí nào tại trụ sở hoặc chi nhánh\n"
+"                                                        của\n"
+"                                                        mình\n"
+"                                                        và Người lao động được điều động về giữ vị trí tương tứng trong\n"
+"                                                        khoảng\n"
+"                                                        thời gian Công ty đang trong quá trình tuyển dụng mới cho vị trí\n"
+"                                                        đó;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Công ty và Người lao động (gọi chung là “Các bên” và gọi riêng là “Bên”) thỏa\n"
+"                                    thuận\n"
+"                                    ký\n"
+"                                    kết Hợp đồng lao động này (“Hợp đồng”) và cam kết thực hiện những điều khoản\n"
+"                                    sau:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.company_union_view_tree
+msgid "Công đoàn"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__warning_contract
+msgid "Cảnh báo hết hạn hợp đồng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contact_official_draft_view_form
+msgid "Cảnh báo hợp đồng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Cấp ngày"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__department_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__department_id
+msgid "Department"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__display_name
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__display_name
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__display_name
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__display_name
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Do tính chất công việc, nhu cầu kinh doanh hay nhu cầu của tổ chức/bộ\n"
+"                                                phận, Công ty có thể cho áp dụng thời gian làm việc linh hoạt. Những học\n"
+"                                                viên được áp dụng thời gian làm việc linh hoạt có thể không tuân thủ\n"
+"                                                lịch làm việc cố định bình thường mà tập nghề theo ca kíp, nhưng vẫn\n"
+"                                                phải đảm bảo đủ số giờ làm việc theo quy định."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "Download"
+msgstr "Tải xuống"
+
+#. module: sv_hr_contract
+#. odoo-python
+#: code:addons/sv_hr_contract/models/hr_contract.py:0
+msgid "Email sent successfully to %s"
+msgstr "Gửi email thành công đến %s"
+
+#. module: sv_hr_contract
+#: model:ir.model,name:sv_hr_contract.model_hr_contract
+msgid "Employee Contract"
+msgstr "Hợp đồng lao động"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract__wage
+msgid "Employee's monthly gross wage."
+msgstr "Lương gộp hàng tháng của nhân viên."
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_follower_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_partner_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__activity_type_icon
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contract_addendum_view_form
+msgid "From"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.send_work_contract_view_form
+msgid "Gửi Mail"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "HCNS"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__has_message
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Hôm nay, ngày"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Học viên"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "HỢP ĐỒNG LAO ĐỘNG"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "HỢP ĐỒNG TẬP NGHỀ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:mail.template,subject:sv_hr_contract.email_template_work_contract
+msgid "Hợp đồng lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Hợp đồng này được lập và ký kết tại văn Phòng của Công ty vào ngày như đề cập ở\n"
+"                                    trên\n"
+"                                    và có hiệu lực kể từ ngày ........ tháng ...... năm 2025/."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Hợp đồng tập nghề này được lập tại Công ty cổ phần thương mại Savani, "
+"ngày"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contact_official_draft_view_form
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.send_work_contract_view_form
+msgid "Hủy"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__id
+msgid "ID"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "IT"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_exception_icon
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__activity_exception_icon
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__message_needaction
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__message_has_error
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__message_has_sms_error
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__message_has_error
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__income_and_welfare
+msgid "Income and Welfare"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.company_union_view_tree
+msgid "Input Company Union Name"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__insurance_salary
+msgid "Insurance Salary"
+msgstr "Lương bảo hiểm"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_is_follower
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__job_position_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__job_position_id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__job_position_id
+msgid "Job Position"
+msgstr "Vị trí"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kho"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__kind_of_income
+msgid "Kind of Income"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kinh Doanh"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kiến thức báo cáo, phân tích, quản trị, chiến lược"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kiến thức phần mềm, xử lý, phân tích"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kiến thức sản phẩm"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kiến thức từng mặt hàng, sản phẩm, quy cách"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kiến thức đào tạo, đánh giá, khả năng đánh giá và tìm hiểu"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kiến thức, phân chia sản phẩm, nguyên tắc sắp xếp hàng hóa trong kho"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Kĩ năng giao tiếp khi bán hàng,Tình huống phát sinh và cách thức xử\n"
+"                                                lý."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kế toán"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__date_end
+msgid "Kết thúc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kỹ năng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Kỹ năng Bán hàng, Kỹ năng giao tiếp tại sàn và điện thoại, Các kỹ năng\n"
+"                                                mềm\n"
+"                                                khác\n"
+"                                                (viết và gửi email, truyền đạt thông tin trong nội bộ và ra ngoài)...\n"
+"                                                Tình\n"
+"                                                huống\n"
+"                                                phát sinh và cách thức xử lý."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Kỹ năng bán hàng, giao tiếp, xử lý tình huống"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__write_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__write_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__write_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__write_uid
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__write_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__write_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__write_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__write_date
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Lô 1-1, Đường M14, Cụm 1, KCN Tân Bình mở rộng, Phường\n"
+"                                            Bình\n"
+"                                            Hưng, Quận Bình Tân,\n"
+"                                            TP. HCM"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Lô 1-1, Đường M14, Cụm 1, Khu công nghiệp Tân Bình mở rộng,\n"
+"                                            Phường Bình Hưng, Quận Bình Tân, TP. HCM"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Lô 1-1, Đường M14, Cụm 1, Khu công nghiệp Tân Bình mở rộng, Phường\n"
+"                                                    Bình Hưng, Quận Bình Tân, TP. HCM"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.contact_official_draft_view_form
+msgid "Lưu"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "MKT"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__meal_support
+msgid "Meal Support"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_has_error
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__kind_of_income__monthly_income
+msgid "Monthly Income"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Mua hàng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__my_activity_date_deadline
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_type__code_contract_type
+msgid "Mã loại hợp đồng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Mã số thuế"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "NGUYỄN QUỐC HẢI"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_calendar_event_id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_date_deadline
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_summary
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_type_id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Nghiên cứu thông tin, lập kế hoạch, tổ chức và kiểm soát"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__date_start
+msgid "Ngày bắt đầu"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Người lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Người sử dụng lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__employee_id
+msgid "Nhân viên"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__staff_in_charge_ids
+msgid "Nhân viên phụ trách"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Nhằm đảm bảo hoạt động kinh doanh của Công ty như hoạt động kho\n"
+"                                                        vận,\n"
+"                                                        các\n"
+"                                                        hoạt động của Phòng bổ trợ như kế toán, nhân sự, mua hàng, công\n"
+"                                                        nghệ\n"
+"                                                        thông tin, quản lý dự án; hoặc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum__branch__1
+msgid "Northern Region"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum_line__note
+msgid "Note"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_needaction_counter
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_has_error_counter
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__message_needaction_counter
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__message_has_error_counter
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Nơi cấp"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Nội dung"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Nội quy lao động, chính sách và chế độ/KPI và lương,Check list công\n"
+"                                                việc."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.actions.report,name:sv_hr_contract.action_report_official_contract
+#: model:ir.actions.report,name:sv_hr_contract.official_contract_action
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__official_contract
+msgid "Official Contract"
+msgstr "Hợp đồng chính thức"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__other_bonus
+msgid "Other Bonus"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__kind_of_income__other_income
+msgid "Other Income"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "PHỤ LỤC 01: NỘI DUNG TẬP NGHỀ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__kpi_salary
+msgid "Performance-based Salary (KPIs)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__staff_in_charge_ids
+msgid "Person in charge"
+msgstr "Người phụ trách"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Phó Tổng Giám đốc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Phần mềm"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Phối hợp nội bộ."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Quy trình"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Quy trình bán hàng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Quy trình chuyên môn: Quy trình liên quan trực tiếp đến vị trí công việc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__rating_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__relocation_support
+msgid "Relocation Support (B1)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__responsibility_allowance
+msgid "Responsibility Allowance"
+msgstr "Lương trách nhiệm"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__parking_ticket
+msgid "Parking Ticket"
+msgstr "Vé xe"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__fuel_allowance
+msgid "Fuel Allowance"
+msgstr "Xăng xe"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__activity_user_id
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__message_has_sms_error
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__commission_bonus
+msgid "Sales Commission/Bonus (B2)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Sau khi hoàn thành chương trình tập nghề, người tập nghề cam kết làm việc cho\n"
+"                                        Công ty với thời hạn tối thiểu là 01 năm, tính từ ngày chính thức ký Hợp đồng\n"
+"                                        lao động."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Sau đây gọi là Bên sử dụng lao động hoặc Công ty."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Sau đây gọi là Bên tập nghề hoặc Học viên."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Sau đây gọi là “Bên A” hoặc “Công ty\""
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Sau đây gọi là “Bên B” hoặc “Người lao động”"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "Send Mail"
+msgstr "Gửi email"
+
+#. module: sv_hr_contract
+#: model:ir.model,name:sv_hr_contract.model_send_work_contract
+msgid "Send Work Contract"
+msgstr ""
+
+#. module: sv_hr_contract
+#. odoo-python
+#: code:addons/sv_hr_contract/models/hr_contract.py:0
+msgid "Sender not found"
+msgstr "Không tìm thấy người gửi"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__shift_meal_allowance
+msgid "Shift Meal Allowance"
+msgstr "Hỗ trợ ăn ca"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Sinh ngày"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__social_insurance_salary
+msgid "Social Insurance Salary"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum__branch__2
+msgid "Southern Region"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_addendum_line__income_and_welfare__special_support
+msgid "Special Support (B3)"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__activity_state
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Số CCCD"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Số CCCD"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_contact_official_draft__contract_number
+msgid "Số hợp đồng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Số điện thoại"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Số:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Sổ tay CBNV"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Sử dụng phần mềm: lý thuyết"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Sử dụng phần mềm: thực hành"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "TP.HCM, ngày ... tháng ... năm 2025"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Thay đổi cơ cấu Phòng/ban; tái cấu trúc, sát nhập Phòng ban…"
+msgstr ""
+
+#. module: sv_hr_contract
+#. odoo-python
+#: code:addons/sv_hr_contract/models/hr_contract.py:0
+msgid "The email doesn't exist"
+msgstr "Email không tồn tại"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Thoả thuận ký kết hợp đồng tập nghề và cam kết thực hiện đúng những điều khoản sau\n"
+"                                    đây:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Thời gian"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Thời gian làm việc:Thời gian làm việc căn cứ theo tính chất công việc cụ thể\n"
+"                                            của\n"
+"                                            từ ca\n"
+"                                            làm việc và từng bộ phận cụ thể."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields.selection,name:sv_hr_contract.selection__hr_contract_type__code_contract_type__trial
+msgid "Thử việc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"Thực tập tại bộ phận : Thực hiện các công việc hàng ngày: vận dụng tất\n"
+"                                                cả\n"
+"                                                các quy trình, quy định, hướng dẫn vào công việc thực tế."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Training on Job"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.actions.report,name:sv_hr_contract.action_report_trial_contract
+#: model:ir.actions.report,name:sv_hr_contract.trial_contract_action
+msgid "Trial Contract"
+msgstr "Hợp đồng thử việc"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Trường hợp bất kỳ hợp đồng dịch vụ hoặc mua bán nào giữa Công ty\n"
+"                                                        và\n"
+"                                                        khách hàng của Công ty thay đổi các điều khoản về thời gian và\n"
+"                                                        địa\n"
+"                                                        điểm\n"
+"                                                        thực hiện những hợp đồng này, quy mô của Hợp đồng dẫn đến việc\n"
+"                                                        Công\n"
+"                                                        ty\n"
+"                                                        phải điều chỉnh nhân sự cho phù hợp với tình hình"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__activity_exception_decoration
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__file_name
+msgid "Tên tệp"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Tương đương"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Tại Công ty Cổ phần Thương mại Savani"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_send_work_contract__upload_file
+msgid "Tải tệp"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Tổng quan về công ty: Triết lý, sứ mệnh, tầm nhìn…"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Từ ngày .................. đến ngày ..................."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__union_fee
+msgid "Union Fee"
+msgstr "Phí công đoàn"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__value_allowance
+msgid "Value Allowance"
+msgstr "Giá trị phụ cấp"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Và một bên là:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Vị trí tập nghề"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__wage
+msgid "Wage"
+msgstr "Lương cơ bản"
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "Warning Expiry Date"
+msgstr "Cảnh báo ngày hết hạn"
+
+#. module: sv_hr_contract
+#: model:mail.template,description:sv_hr_contract.mail_template_expiry_reminder
+msgid "Warning about upcoming contract expiration date."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract__contract_expiration
+msgid "Warning contract expiration"
+msgstr "Cảnh báo hết hạn hợp đồng"
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,field_description:sv_hr_contract.field_company_union__website_message_ids
+#: model:ir.model.fields,field_description:sv_hr_contract.field_hr_contract_addendum__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:ir.model.fields,help:sv_hr_contract.field_company_union__website_message_ids
+#: model:ir.model.fields,help:sv_hr_contract.field_hr_contract_addendum__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model:mail.template,name:sv_hr_contract.email_template_work_contract
+msgid "Work Contract Email"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"a) Cung cấp đầy đủ những điều kiện cần thiết đã cam kết trong hợp đồng để học\n"
+"                                        viên\n"
+"                                        tham gia tập nghề và thực hiện công việc thực tế đạt hiệu quả.\n"
+"                                        b) Thanh toán đầy đủ, đúng hạn các chế độ và quyền lợi của học viên đã cam kết\n"
+"                                        trong\n"
+"                                        hợp đồng tập nghề và quy định của công ty.\n"
+"                                        c) Tuyển dụng và ký hợp đồng lao động chính thức ngay sau khi học viên kết thúc\n"
+"                                        hợp\n"
+"                                        đồng tập nghề và có kết quả đánh giá đạt yêu cầu."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"a) Có quyền điều động Học viên thực hiện công việc theo yêu cầu của vị trí trên\n"
+"                                        cơ\n"
+"                                        sở đúng quy định trong Nội quy lao động của công ty và phù hợp với quy định của\n"
+"                                        pháp\n"
+"                                        luật lao động hiện hành.\n"
+"                                        b) Có quyền tạm ngừng việc, thay đổi, chấm dứt hợp đồng tập nghề và áp dụng các\n"
+"                                        biện\n"
+"                                        pháp kỷ luật theo quy định của pháp luật và Nội quy lao động của công ty trong\n"
+"                                        các\n"
+"                                        trường hợp Học viên có hành vi vi phạm nội quy lao động của Công ty, vi phạm\n"
+"                                        pháp\n"
+"                                        luật.\n"
+"                                        c) Có quyền yêu cầu Học viên bồi thường cho các thiệt hại vật chất phát sinh từ\n"
+"                                        hành\n"
+"                                        vi gây hư hại tài sản, thiết bị, công cụ dụng cụ mà Công ty đã cấp phát, hoặc tố\n"
+"                                        giác/khởi kiện để bảo vệ quyền lợi cho mình nếu người học viên vi phạm pháp luật\n"
+"                                        hay\n"
+"                                        các điều khoản của hợp đồng này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"a) Học viên được Công ty hướng dẫn tập nghề miễn phí.\n"
+"                                        b) Được Công ty tuyển dụng và ký hợp đồng lao động chính thức sau khi hết thời\n"
+"                                        gian tập nghề và được đánh giá đạt yêu cầu.\n"
+"                                        c) Được Công ty hỗ trợ thu nhập hàng tháng theo kết quả công việc thực hiện\n"
+"                                        trong thời gian tập nghề, chi tiết như sau:\n"
+"                                        d) Mức thu nhập cơ bản là: 5.310.000 đ/tháng (Năm triệu ba trăm mười ngàn đồng\n"
+"                                        chẵn./tháng)\n"
+"                                        e) Phương thức thanh toán tiền hỗ trợ thu nhập hàng tháng: Tiền mặt hoặc chuyển\n"
+"                                        khoản\n"
+"                                        f) Trang bị bảo hộ lao động: Theo quy định của công ty theo từng vị trí làm\n"
+"                                        việc.\n"
+"                                        g) Các chế độ đãi ngộ khác: Theo vị trí được quy định trong chính sách đãi ngộ\n"
+"                                        của công ty."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"a) Thực hiện công việc với sự tận tâm, tận lực và mẫn cán, đảm bảo hoàn\n"
+"                                                thành\n"
+"                                                công\n"
+"                                                việc\n"
+"                                                đúng hạn với hiệu quả cao nhất theo sự phân công, điều hành của Cấp trên\n"
+"                                                trực\n"
+"                                                tiếp\n"
+"                                                và/hoặc Ban Giám đốc trong Công ty;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid ""
+"a) Thực hiện đúng và hoàn thành mọi công việc được tập nghề.\n"
+"                                        b) Khi thực hiện các công việc, chịu sự điều hành của Ban lãnh đạo và cán bộ\n"
+"                                        quản lý trực tiếp.\n"
+"                                        c) Chấp hành và thực hiện đúng các quy định đã cam kết, tuân thủ các cam kết đã\n"
+"                                        kí với công ty và các quy định có liên quan khác của công ty."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"a) Thực hiện đầy đủ những điều kiện cần thiết đã cam kết trong Hợp\n"
+"                                                    đồng\n"
+"                                                    lao\n"
+"                                                    động để\n"
+"                                                    người lao động đạt hiệu quả công việc cao. Bảo đảm việc làm cho\n"
+"                                                    người\n"
+"                                                    lao\n"
+"                                                    động\n"
+"                                                    theo\n"
+"                                                    Hợp đồng đã ký."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"a) Điều hành người lao động hoàn thành công việc theo Hợp đồng phụ lục\n"
+"                                                Hợp\n"
+"                                                đồng\n"
+"                                                (nếu\n"
+"                                                có) phù hợp với Nội quy lao động và các quy định của pháp luật (bố trí,\n"
+"                                                điều\n"
+"                                                chuyển\n"
+"                                                công việc cho người lao động theo đúng chức năng chuyên môn)."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"b) Hoàn thành công việc được Cấp trên trực tiếp/Ban Giám đốc Công ty\n"
+"                                                giao,\n"
+"                                                tuân\n"
+"                                                thủ\n"
+"                                                theo Hợp đồng này và tất cả các phụ lục, sửa đổi, bổ sung Hợp đồng này\n"
+"                                                (nếu\n"
+"                                                có);"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"b) Khi gặp các khó khăn đột xuất do thiên tai, hỏa hoạn, dịch bệnh, áp\n"
+"                                                dụng\n"
+"                                                các\n"
+"                                                biện\n"
+"                                                pháp ngăn ngừa và khắc phục các tai nạn lao động và bệnh nghề nghiệp, sự\n"
+"                                                cố\n"
+"                                                điện,\n"
+"                                                nước hoặc do nhu cầu sản xuất và kinh doanh, Công ty sẽ tạm thời chuyển\n"
+"                                                Người\n"
+"                                                lao\n"
+"                                                động sang một công việc khác so với Hợp đồng lao động bằng việc thông\n"
+"                                                báo\n"
+"                                                trước\n"
+"                                                cho\n"
+"                                                Người lao động ít nhất 03 ngày làm việc. Trong đó. Nhu cầu sản xuất và\n"
+"                                                kinh\n"
+"                                                doanh\n"
+"                                                được hiểu là một trong các trường hợp sau:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"b) Thanh toán đầy đủ, đúng thời hạn các chế độ và quyền lợi cho\n"
+"                                                    người\n"
+"                                                    lao\n"
+"                                                    động\n"
+"                                                    theo\n"
+"                                                    Hợp\n"
+"                                                    đồng lao động."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "bởi và giữa các bên:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"c) Chấp hành nghiêm túc nội quy lao động, các quy chế, quy định, chính\n"
+"                                                sách, kỷ\n"
+"                                                luật\n"
+"                                                lao động và các quy định an toàn lao động, phòng chống cháy nổ, vệ sịnh\n"
+"                                                môi\n"
+"                                                trường\n"
+"                                                do Công ty ban hành tại từng thời điểm;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"c) Có quyền chuyển tạm thời lao động, ngừng việc, thay đổi, tạm thời\n"
+"                                                chấm\n"
+"                                                dứt\n"
+"                                                Hợp\n"
+"                                                đồng lao động và áp dụng các biện pháp kỷ luật Người lao động trên cơ sở\n"
+"                                                các\n"
+"                                                Quy\n"
+"                                                định của Pháp luật, Nội quy, Quy chế của Công ty, Hợp đồng lao động và\n"
+"                                                phụ\n"
+"                                                lục\n"
+"                                                của Hợp đồng lao động;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"d) Thực hiện công việc đúng Quy trình, Quy định, yêu cầu làm việc đã\n"
+"                                                được\n"
+"                                                Công\n"
+"                                                ty\n"
+"                                                đào\n"
+"                                                tạo và/ hoặc công bố;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"d) Tạm hoãn, chấm dứt Hợp đồng, kỷ luật người lao động theo đúng quy\n"
+"                                                định\n"
+"                                                của\n"
+"                                                Pháp\n"
+"                                                luật, và nội quy lao động của Công ty."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"e) Có quyền đòi bồi thường, khiếu nại với cơ quan liên đới để bảo vệ\n"
+"                                                quyền\n"
+"                                                lợi\n"
+"                                                của\n"
+"                                                mình nếu người lao động vi phạm Pháp luật hay các điều khoản của hợp\n"
+"                                                đồng\n"
+"                                                này."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"e) Tham dự đầy đủ, nhiệt tình các buổi huấn luyện, đào tạo, hội thảo do\n"
+"                                                Bộ\n"
+"                                                phận\n"
+"                                                hoặc\n"
+"                                                Công ty tổ chức;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"f) Thực hiện đúng cam kết trong Hợp đồng lao động và các thỏa thuận bằng\n"
+"                                                văn\n"
+"                                                bản\n"
+"                                                khác\n"
+"                                                với Công ty;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"g) Người lao động có nghĩa vụ trả thuế thu nhập cá nhân phát sinh từ\n"
+"                                                tiền\n"
+"                                                lương\n"
+"                                                và\n"
+"                                                các\n"
+"                                                khoản có tính chất tiền lương bằng tiền hoặc không bằng tiền của Người\n"
+"                                                lao\n"
+"                                                động\n"
+"                                                do\n"
+"                                                Công ty thanh h) toán theo quy định của Luật thuế thu nhập cá nhân hiện\n"
+"                                                hành\n"
+"                                                của\n"
+"                                                Việt Nam. Công ty sẽ khấu trừ thuế thu nhập cá nhân trên các khoản thu\n"
+"                                                nhập\n"
+"                                                này\n"
+"                                                của\n"
+"                                                Người lao động để trả cho cơ quan thuế trước khi thanh toán cho Người\n"
+"                                                lao\n"
+"                                                động;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"i) Bảo vệ tài sản của Công ty và tài sản được Công ty giao cho Người lao\n"
+"                                                động\n"
+"                                                kiểm\n"
+"                                                soát, quản lý, sử dụng (bao gồm và không giới hạn: máy móc, thiết bị, đồ\n"
+"                                                dùng,\n"
+"                                                tài\n"
+"                                                liệu điện tử, văn bản…). Nếu làm mất, hoặc làm hư hỏng tài sản thì phải\n"
+"                                                chịu\n"
+"                                                trách\n"
+"                                                nhiệm bồi thường. Trong quá trình làm việc nếu Người lao động có các\n"
+"                                                hành vi\n"
+"                                                dẫn\n"
+"                                                đến\n"
+"                                                việc gây thiệt hại đến uy tín, tài sản của Công ty và các tài sản khác\n"
+"                                                mà\n"
+"                                                Công\n"
+"                                                ty\n"
+"                                                giao thì Người lao động phải có trách nhiệm bồi thường cho những thiệt\n"
+"                                                hại\n"
+"                                                do\n"
+"                                                mình\n"
+"                                                gây ra;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"j) Bảo mật thông tin, bí mật công nghệ, bí mật kinh doanh của Công ty.\n"
+"                                                Trong\n"
+"                                                trường\n"
+"                                                hợp\n"
+"                                                Người lao động vi phạm quy định về Bảo mật thông tin, bí mật kinh doanh,\n"
+"                                                bí\n"
+"                                                mật\n"
+"                                                công\n"
+"                                                nghệ, xâm phạm quyền sở hữu trí tuệ, hoặc có hành vi gây thiệt hại\n"
+"                                                nghiêm\n"
+"                                                trọng\n"
+"                                                hoặc\n"
+"                                                đe dọa gây thiệt hại nghiêm trọng về tài sản, lợi ích của Công ty, Người\n"
+"                                                lao\n"
+"                                                động có\n"
+"                                                thể bị xử lý kỷ luật theo quy định của Nội quy lao động. Ngoài ra, nếu\n"
+"                                                hành\n"
+"                                                vi\n"
+"                                                vi\n"
+"                                                phạm đó gây thiệt hại vật chất cho Công ty, Người lao động còn có nghĩa\n"
+"                                                vụ\n"
+"                                                bồi\n"
+"                                                thường thiệt hại cho Công ty theo quy định của pháp luật;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"k) Trả lại Công ty các thiết bị, dụng cụ, tài liệu, dữ liệu và các tài\n"
+"                                                sản\n"
+"                                                khác\n"
+"                                                của\n"
+"                                                Công ty khi chấm dứt Hợp đồng Lao động;"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"l) Người lao động đồng ý, cam đoan và cam kết rằng Người lao động không\n"
+"                                                sở\n"
+"                                                hữu,\n"
+"                                                quản lý\n"
+"                                                hoặc làm việc, dù gián tiếp hay trực tiếp, cho bất kỳ bên thứ ba nào\n"
+"                                                hoặc\n"
+"                                                thực\n"
+"                                                hiện\n"
+"                                                bất kỳ công việc gì mâu thuẫn lợi ích với Công ty; và Thực hiện các\n"
+"                                                nghĩa vụ\n"
+"                                                khác\n"
+"                                                theo Hợp đồng này, phụ lục sửa đổi, bổ sung Hợp đồng này (nếu có), quy\n"
+"                                                chế,\n"
+"                                                quy\n"
+"                                                định\n"
+"                                                của Công ty và quy định của Pháp luật."
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "năm"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "tháng"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Ông NGUYỄN QUỐC HẢI"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "ĐIỀU 1: THỜI HẠN VÀ VỊ TRÍ TẬP NGHỀ:"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "ĐIỀU 3: QUYỀN LỢI, NGHĨA VỤ VÀ TRÁCH NHIỆM CỦA HỌC VIÊN"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "ĐIỀU 4: NGHĨA VỤ VÀ QUYỀN HẠN CỦA NGƯỜI SỬ DỤNG LAO ĐỘNG"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "ĐIỀU 5: ĐIỀU KHOẢN CHUNG"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 1:Điều khoản chung"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 2: Chế độ làm việc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 3:Nghĩa vụ và quyền lợi của người lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 4: Nghĩa vụ và quyền hạn của người sử dụng lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 5: Gia hạn và Chấm dứt Hợp đồng Lao động"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 6: Những thỏa thuận khác"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Điều 7:Điều khoản thi hành"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Đào tạo văn hóa"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Đại diện"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Đại diện công ty"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid "Địa chỉ"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Địa chỉ thường trú"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Địa điểm Tập nghề"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Địa điểm làm việc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+msgid ""
+"Địa điểm làm việc: Lô 1-1, Đường M14, Cụm 1, Khu công nghiệp Tân Bình mở\n"
+"                                            rộng,\n"
+"                                            Phường Bình Hưng, Quận Bình Tân, TP. HCM"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.official_contract_word_template
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.trial_contract_word_template
+msgid "Độc lập - Tự do - Hạnh phúc"
+msgstr ""
+
+#. module: sv_hr_contract
+#: model_terms:ir.ui.view,arch_db:sv_hr_contract.hr_contract_view_form_inherit
+msgid "Allowances"
+msgstr "Phụ cấp"
+
+#. module: hr_contract
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract__state__open
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract_history__state__open
+msgid "Running"
+msgstr "HĐ đang hiệu lực"
+
+#. module: hr_contract
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract__state__draft
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract_history__state__draft
+msgid "New"
+msgstr "HĐ chờ phê duyệt"
+
+#. module: hr_contract
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract__state__close
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract_history__state__close
+#: model:mail.message.subtype,name:hr_contract.mt_contract_close
+msgid "Expired"
+msgstr "HĐ hết hiệu lực"
+
+
+#. module: hr_contract
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract__state__cancel
+#: model:ir.model.fields.selection,name:hr_contract.selection__hr_contract_history__state__cancel
+msgid "Cancelled"
+msgstr "HĐ nhân sự nghỉ việc"

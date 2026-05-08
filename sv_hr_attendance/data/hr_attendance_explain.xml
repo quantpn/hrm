@@ -1,0 +1,12 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_hr_attendance_explanation" model="ir.sequence">
+            <field name="name">Attendance Explanation</field>
+            <field name="code">hr.attendance.explanation</field>
+            <field name="prefix">GTC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

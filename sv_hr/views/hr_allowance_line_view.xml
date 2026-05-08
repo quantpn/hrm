@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <record id="hr_allowance_line_view_tree" model="ir.ui.view">
+        <field name="name">hr_allowance_line_view_tree</field>
+        <field name="model">hr.allowance.line</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

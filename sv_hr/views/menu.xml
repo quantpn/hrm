@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="menu_organizational_management" name="Quản lý tổ chức" sequence="2" web_icon="sv_hr,static/description/icon.png"/>
+        <menuitem id="menu_organizational_structure" name="Cơ cấu tổ chức" parent="menu_organizational_management" sequence="1"/>
+            <menuitem name="Công ty" id="company_menu" parent="menu_organizational_structure" sequence="1" action="base.action_res_company_form"/>
+            <menuitem name="Danh mục Khối" id="hr_division_menu" parent="menu_organizational_structure" sequence="3" action="hr_division_act_window"/>
+            <menuitem id="menu_hr_department_cus" name="Danh mục Phòng ban/ Khu vực" action="hr_department_list_action" parent="menu_organizational_structure" sequence="5" />
+            <menuitem id="branch_group_menuitem" name="Danh mục Nhóm/ Chi nhánh" parent="menu_organizational_structure" sequence="6" action="sv_employee_group_action"/>
+            <menuitem id="area_category_menuitem" name="Danh mục Khu vực" parent="menu_organizational_structure" sequence="7" action="area_category_act_window"/>
+            <menuitem id="job_position_menuitem" name="Danh mục Chức danh" parent="menu_organizational_structure" sequence="9" action="hr_job_act_custome"/>
+            <menuitem id="job_title_menuitem" name="Danh mục Chức vụ" parent="menu_organizational_structure" sequence="10" action="hr_job_title_act"/>
+
+        <menuitem id="menu_organizational_chart" name="Sơ đồ tổ chức" parent="menu_organizational_management" sequence="3"/>
+
+        <menuitem id="menu_work_infor" name="Thông tin làm việc" parent="menu_organizational_management" sequence="5"/>
+            <menuitem name="Danh mục Ca làm việc" id="resource_calendar_menu" parent="menu_work_infor" sequence="1"
+                      action="resource.action_resource_calendar_form"/>
+            <menuitem name="Danh mục Loại nghỉ phép" id="holiday_status_menu" parent="menu_work_infor" sequence="3"
+                      action="hr_holidays.open_view_holiday_status"/>
+            <menuitem name="Danh mục Lý do nghỉ việc" id="departure_reason_menu" parent="menu_work_infor" sequence="5"
+                      action="hr.hr_departure_reason_action"/>
+
+        <menuitem id="menu_staff_plan" name="Quản lý định biên" parent="menu_organizational_management" sequence="7"/>
+
+
+        <menuitem id="menu_organizational_config" name="Cấu hình" parent="menu_organizational_management" sequence="9"/>
+            <menuitem id="menu_geography" name="Địa lý hành chính" parent="menu_organizational_config" sequence="1"/>
+                <menuitem name="Quốc gia" id="org_country_menu" parent="menu_geography" sequence="1"
+                          action="base.action_country"/>
+                <menuitem name="Tỉnh thành" id="org_state_menu" parent="menu_geography" sequence="2"
+                          action="base.action_country_state"/>
+                <menuitem name="Quận/Huyện" id="res_country_district_menuitem" parent="menu_geography"
+                          sequence="3" action="sv_hr_contacts.res_country_district_act_window"/>
+                <menuitem name="Xã/Phường" id="res_country_ward_menuitem" parent="menu_geography"
+                          sequence="5" action="sv_hr_contacts.res_country_ward_act_window"/>
+
+            <menuitem id="menu_bank_account" name="Tài khoản ngân hàng" parent="menu_organizational_config" sequence="3"/>
+                <menuitem name="Ngân hàng" id="menu_bank_account_cate" parent="menu_bank_account" sequence="1"
+                          action="base.action_res_bank_form"/>
+                <menuitem name="Tài khoản ngân hàng" id="menu_res_partner_bank_account" parent="menu_bank_account" sequence="3"
+                          action="base.action_res_partner_bank_account_form"/>
+            <menuitem id="menu_level" name="Danh mục cấp bậc" parent="menu_organizational_config" sequence="4"/>
+                 <menuitem name="Danh mục Cấp bậc" id="sv_level_job_menu" parent="menu_level" sequence="8" action="sv_level_job_act_window"/>
+
+
+    <menuitem id="menu_employee_management" name="Quản lý nhân sự" sequence="3" web_icon="hr,static/description/icon.png"/>
+        <menuitem name="Danh mục Nhân viên" id="menu_employee_categ" parent="menu_employee_management" sequence="1"
+                          action="sv_hr.open_view_employee_list_custom"/>
+
+        <menuitem name="Tờ trình nhân sự" id="menu_hcns_categ" parent="menu_employee_management" sequence="5"/>
+
+        <menuitem name="Bảo hiểm" id="menu_social_insurance_categ" groups="base.group_system" parent="menu_employee_management" sequence="9"/>
+
+        <menuitem name="Đánh giá nhân sự" id="menu_employee_rate_categ" parent="menu_employee_management" sequence="11"/>
+
+        <menuitem id="menu_employee_management_config" name="Cấu hình" parent="menu_employee_management" sequence="15"/>
+            <menuitem name="Cài đặt" id="menu_config_settings_emp" parent="menu_employee_management_config" sequence="1"
+                          action="hr.hr_config_settings_action"/>
+            <menuitem name="Nhân viên" id="menu_config_employee" parent="menu_employee_management_config" sequence="3"/>
+                <menuitem name="Tài sản và CCDC" id="hr_asset_tools_menu" parent="sv_hr.menu_config_employee" sequence="2"
+                  action="hr_asset_action"/>
+                <menuitem name="Loại kỹ năng" id="hr_skill_type_menu" parent="menu_config_employee" sequence="3"
+                  action="hr_skills.hr_skill_type_action"/>
+                <menuitem name="Thẻ" id="hr_tag_menu" parent="menu_config_employee" sequence="5"
+                  action="hr.open_view_categ_form"/>
+                <menuitem name="Loại hợp đồng" id="hr_contract_type_menu" parent="menu_config_employee" sequence="7"
+                  action="hr.hr_contract_type_action"/>
+            <menuitem name="Danh mục dân tộc" id="menu_ethnicity_category_action" parent="menu_employee_management_config" sequence="5" action="ethnicity_category_action"/>
+            <menuitem name="Danh mục hộ kinh doanh" id="menu_household_category_action" parent="menu_employee_management_config" sequence="6" action="household_category_action"/>
+            <menuitem name="Vùng đóng bhxh" id="menu_social_insurance_area" parent="menu_employee_management_config" sequence="8" action="social_insurance_area_action"/>
+
+
+
+</odoo>

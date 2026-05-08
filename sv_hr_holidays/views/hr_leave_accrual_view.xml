@@ -1,0 +1,102 @@
+<odoo>
+    <record id="hr_accrual_level_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr_accrual_level_view_form_inherit</field>
+        <field name="model">hr.leave.accrual.level</field>
+        <field name="inherit_id" ref="hr_holidays.hr_accrual_level_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='milestone']//field[@name='start_type']" position="attributes">
+                <attribute name="class">ms-1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='milestone']//field[@name='start_count']" position="attributes">
+                <attribute name="style">width: 4rem</attribute>
+            </xpath>
+            <xpath expr="//group[@name='accrue']//field[@name='added_value_type']" position="attributes">
+                <attribute name="style">width: 5.5rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='hourly']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 6.5rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='daily']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 6.5rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='weekly']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 6.5rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='monthly']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 6.5rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='yearly']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 6.5rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='bimonthly']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 9rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='bimonthly']//field[@name='first_day_display']" position="attributes">
+                <attribute name="class">me-1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='biyearly']//field[@name='frequency']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 9rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='biyearly']//field[@name='first_month_day_display']" position="attributes">
+                <attribute name="class">me-1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='biyearly']//field[@name='first_month']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 5.4rem</attribute>
+            </xpath>
+            <xpath expr="//div[@name='biyearly']//field[@name='second_month_day_display']" position="attributes">
+                <attribute name="class">me-1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='biyearly']//field[@name='second_month']" position="attributes">
+                <attribute name="class">me-1</attribute>
+                <attribute name="style">width: 5.4rem</attribute>
+            </xpath>
+            <xpath expr="//group[@name='maximum_leave']//field[@name='added_value_type']" position="attributes">
+                <attribute name="class">ms-1 ps-3</attribute>
+            </xpath>
+            <xpath expr="//group[@name='milestone']//field[@name='added_value_type' and @nolabel='1']"
+                   position="attributes">
+                <attribute name="class">ms-1 ps-3</attribute>
+            </xpath>
+            <xpath expr="//group[@name='milestone']//span//field[@name='added_value_type']" position="attributes">
+                <attribute name="class">ms-1 ps-3</attribute>
+            </xpath>
+            <xpath expr="//group[@name='milestone']//field[@name='accrual_validity_type']" position="attributes">
+                <attribute name="class">ms-1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='yearly']" position="after">
+                <div name="5yearly" invisible="frequency != '5yearly'">
+                    <field name="frequency" style="width: 9rem"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@class='col-lg-2 d-flex' and .//field[@name='accrual_validity']]" position="after">
+                <div class="o_td_label" invisible="not accrual_validity">
+                    <label for="warning_of_accrual_validity" string="Cảnh báo hiệu lực tích luỹ"/>
+                </div>
+                <div class="col-lg-2 d-flex" invisible="not accrual_validity">
+                    <div>
+                        <field name="warning_of_accrual_validity" style="width: 9.35rem"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_accrual_plan_form_inherit_code" model="ir.ui.view">
+        <field name="name">hr.accrual.plan.form.inherit.code</field>
+        <field name="model">hr.leave.accrual.plan</field>
+        <field name="inherit_id" ref="hr_holidays.hr_accrual_plan_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="code"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

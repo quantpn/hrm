@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="probationary_assessment_email_template" model="mail.template">
+        <field name="name">Đánh giá hợp đồng thử việc - Gửi nhân viên</field>
+        <field name="model_id" ref="sv_hr_custom.model_probationary_assessment"/>
+        <field name="subject">Đánh giá hợp đồng thử việc {{ ctx.get('employee_name', '') }} – {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.employee_id.work_email or '' }}</field>
+<!--        <field name="email_to">{{ ctx.get('email_to', '') }}</field>-->
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị <t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/> –
+                <t t-out="ctx.get('department', '')"/>
+            </p>
+
+            <p>Phòng Hành chính Nhân sự xin thông báo: <b>Hợp đồng thử việc của Anh/Chị
+               sẽ kết thúc vào ngày <t t-out="ctx.get('date_end', '')"/></b>.</p>
+
+            <p>Đính kèm email này là <b>Biểu mẫu kế hoạch và đánh giá thử việc</b>
+               (đã được Phòng Tuyển dụng gửi kèm ngày đầu nhận việc).
+               Anh/Chị vui lòng hoàn thiện biểu mẫu và gửi lại cho Bộ phận C&amp;B <b>trong vòng 01 ngày</b>
+               kể từ ngày nhận được thông báo này.</p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="probationary_assessment_email_template_manager" model="mail.template">
+        <field name="name">Đánh giá thử việc (VP) - Gửi quản lý</field>
+        <field name="model_id" ref="sv_hr_custom.model_probationary_assessment"/>
+        <field name="subject">Đánh giá thử việc (VP) {{ ctx.get('employee_name', '') }} – {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.parent_id.work_email or ctx.get('email_to', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị</p>
+
+            <p>Nhân sự <b><t t-out="ctx.get('employee_name', '')"/> – <t t-out="ctx.get('job_title', '')"/></b>
+            đã hoàn thành phần tự đánh giá kết quả Hợp đồng thử việc, hợp đồng hiện tại sẽ hết hạn ngày
+            <b><t t-out="ctx.get('date_end', '')"/></b>.</p>
+
+            <p>Anh/Chị vui lòng hoàn thiện phần nhận xét của Trưởng bộ phận trong biểu mẫu đính kèm,
+            sau đó gửi lại Bộ phận C&amp;B <b>trong vòng 02 ngày</b> kể từ ngày nhận được thông báo này để hoàn thiện thủ tục.</p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="contract_extension_email_template" model="mail.template">
+        <field name="name">Đánh giá gia hạn Hợp đồng Lao động - Gửi nhân viên</field>
+        <field name="model_id" ref="sv_hr_custom.model_contract_extension"/>
+        <field name="subject">Đánh giá gia hạn Hợp đồng Lao động {{ ctx.get('employee_name', '') }} - {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.employee_id.work_email or '' }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p>Kính gửi: Anh/Chị <t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/> –
+                <t t-out="ctx.get('department', '')"/>
+            </p>
+
+            <p>Phòng Hành chính Nhân sự xin thông báo, <b>Hợp đồng Lao động hiện tại của Anh/Chị
+               sẽ hết hạn ngày <t t-out="ctx.get('contract_end_date', '')"/></b>.</p>
+
+            <p>Đính kèm email này là <b>Biểu mẫu đánh giá gia hạn Hợp đồng Lao động</b>.
+               Anh/Chị vui lòng hoàn thiện biểu mẫu và gửi lại cho Bộ phận C&amp;B <b>trong vòng 02 ngày</b>
+               kể từ ngày nhận được thông báo này để hoàn thiện thủ tục.</p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="contract_extension_email_template_manager" model="mail.template">
+        <field name="name">Đánh giá gia hạn Hợp đồng Lao động - Gửi quản lý</field>
+        <field name="model_id" ref="sv_hr_custom.model_contract_extension"/>
+        <field name="subject">Đánh giá gia hạn Hợp đồng Lao động {{ ctx.get('employee_name', '') }} - {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+<!--        <field name="email_to">{{ ctx.get('email_to', '') }}</field>-->
+        <field name="email_to">{{ object.manager_email or object.parent_id.work_email}}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p>Kính gửi: Anh/Chị</p>
+
+            <p>Nhân sự <b><t t-out="ctx.get('employee_name', '')"/> – <t t-out="ctx.get('job_title', '')"/></b>
+            đã hoàn thành phần tự đánh giá gia hạn Hợp đồng Lao động, hợp đồng hiện tại sẽ hết hạn ngày
+            <b><t t-out="ctx.get('contract_end_date', '')"/></b>.</p>
+
+            <p>Anh/Chị vui lòng hoàn thiện phần nhận xét của Trưởng bộ phận trong biểu mẫu đính kèm,
+            sau đó gửi lại Bộ phận C&amp;B <b>trong vòng 03 ngày </b> kể từ ngày nhận được thông báo này.</p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="probationary_management_email_template" model="mail.template">
+        <field name="name">Đánh giá thử việc QLCN khối kinh doanh - Gửi nhân viên</field>
+        <field name="model_id" ref="sv_hr_custom.model_probationary_management"/>
+        <field name="subject">Đánh giá hợp đồng thử việc {{ ctx.get('employee_name', '') }} – {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.employee_id.work_email or '' }}</field>
+<!--        <field name="email_to">{{ ctx.get('email_to', '') }}</field>-->
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị <t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/> –
+                <t t-out="ctx.get('department', '')"/>
+            </p>
+
+            <p>Phòng Hành chính Nhân sự xin thông báo: <b>Hợp đồng thử việc của Anh/Chị
+               sẽ kết thúc vào ngày <t t-out="ctx.get('date_end', '')"/></b>.</p>
+
+            <p>Đính kèm email này là <b>Biểu mẫu kế hoạch và đánh giá thử việc</b>
+               (đã được Phòng Tuyển dụng gửi kèm ngày đầu nhận việc).
+               Anh/Chị vui lòng hoàn thiện biểu mẫu và gửi lại cho Bộ phận C&amp;B <b>trong vòng 01 ngày</b>
+               kể từ ngày nhận được thông báo này.</p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="probationary_management_email_template_manager" model="mail.template">
+        <field name="name">Đánh giá thử việc QLCN khối kinh doanh - Gửi quản lý</field>
+        <field name="model_id" ref="sv_hr_custom.model_probationary_management"/>
+        <field name="subject">Đánh giá hợp đồng thử việc {{ ctx.get('employee_name', '') }} – {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.parent_id.work_email or ctx.get('email_to', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị</p>
+
+            <p>Nhân sự <b><t t-out="ctx.get('employee_name', '')"/> – <t t-out="ctx.get('job_title', '')"/></b>
+            đã hoàn thành phần tự đánh giá kết quả Hợp đồng thử việc, hợp đồng hiện tại sẽ hết hạn ngày
+            <b><t t-out="ctx.get('date_end', '')"/></b>.</p>
+
+            <p>Anh/Chị vui lòng hoàn thiện phần nhận xét của Trưởng bộ phận trong biểu mẫu đính kèm,
+            sau đó gửi lại Bộ phận C&amp;B <b>trong vòng 02 ngày</b> kể từ ngày nhận được thông báo này để hoàn thiện thủ tục.</p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+
+    <record id="challenge_employee_email_template" model="mail.template">
+        <field name="name">Đánh giá thử thách CBNV - Gửi nhân viên</field>
+        <field name="model_id" ref="sv_hr_custom.model_challenge_employee"/>
+        <field name="subject">Đánh giá thử thách CBNV {{ ctx.get('employee_name', '') }} – {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.employee_id.work_email or ctx.get('email_to', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị <t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/> –
+                <t t-out="ctx.get('department', '')"/>
+            </p>
+
+            <p>Phòng Hành chính Nhân sự xin thông báo:
+                <b>Thời gian thử thách của Anh/Chị sẽ kết thúc vào ngày
+                <t t-out="ctx.get('end_date', '')"/></b>.
+            </p>
+
+            <p>Đính kèm email này là <b>Biểu mẫu kế hoạch và đánh giá thử thách</b>
+                (đã được gửi khi bắt đầu giai đoạn thử thách).
+                Anh/Chị vui lòng hoàn thiện biểu mẫu và gửi lại cho Bộ phận C&amp;B
+                <b>trong vòng 02 ngày</b> kể từ ngày nhận được thông báo này.
+            </p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="challenge_employee_email_template_manager" model="mail.template">
+        <field name="name">Đánh giá thử thách CBNV - Gửi quản lý</field>
+        <field name="model_id" ref="sv_hr_custom.model_challenge_employee"/>
+        <field name="subject">Đánh giá thử thách CBNV {{ ctx.get('employee_name', '') }} – {{ ctx.get('job_title', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.parent_id.work_email or ctx.get('manager_email', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị</p>
+
+            <p>Nhân sự <b><t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/></b>
+                đã hoàn thành phần tự đánh giá thử thách, thời gian thử thách sẽ kết thúc ngày
+                <b><t t-out="ctx.get('end_date', '')"/></b>.
+            </p>
+
+            <p>Anh/Chị vui lòng hoàn thiện phần nhận xét của Trưởng bộ phận trong biểu mẫu đính kèm,
+                sau đó gửi lại Bộ phận C&amp;B <b>trong vòng 03 ngày</b> kể từ ngày nhận được thông báo này để hoàn thiện thủ tục.
+            </p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="challenge_management_email_template" model="mail.template">
+        <field name="name">Đánh giá thử thách QLCN - Gửi nhân viên</field>
+        <field name="model_id" ref="sv_hr_custom.model_challenge_management"/>
+        <field name="subject">Đánh giá thử thách QLCN {{ ctx.get('employee_name', '') }} – {{ ctx.get('employee_code', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.employee_id.work_email or ctx.get('email_to', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị <t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/> –
+                <t t-out="ctx.get('department', '')"/>
+            </p>
+
+            <p>Phòng Hành chính Nhân sự xin thông báo:
+                <b>Thời gian thử thách của Anh/Chị sẽ kết thúc vào ngày
+                <t t-out="ctx.get('end_date', '')"/></b>.
+            </p>
+
+            <p>Đính kèm email này là <b>Biểu mẫu kế hoạch và đánh giá thử thách</b>
+                (đã được gửi khi bắt đầu giai đoạn thử thách).
+                Anh/Chị vui lòng hoàn thiện biểu mẫu và gửi lại cho Bộ phận C&amp;B
+                <b>trong vòng 02 ngày</b> kể từ ngày nhận được thông báo này.
+            </p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p>Mọi thắc mắc, vui lòng liên hệ Bộ phận C&amp;B để được hỗ trợ.</p>
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="challenge_management_email_template_manager" model="mail.template">
+        <field name="name">Đánh giá thử thách QLCN - Gửi quản lý</field>
+        <field name="model_id" ref="sv_hr_custom.model_challenge_management"/>
+        <field name="subject">Đánh giá thử thách QLCN {{ ctx.get('employee_name', '') }} – {{ ctx.get('job_title', '') }}</field>
+        <field name="email_from"></field>
+        <field name="email_to">{{ object.parent_id.work_email or ctx.get('manager_email', '') }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html"><![CDATA[
+            <p><b>Kính gửi:</b> Anh/Chị</p>
+
+            <p>Nhân sự <b><t t-out="ctx.get('employee_name', '')"/> –
+                <t t-out="ctx.get('job_title', '')"/></b>
+                đã hoàn thành phần tự đánh giá thử thách, thời gian thử thách sẽ kết thúc ngày
+                <b><t t-out="ctx.get('end_date', '')"/></b>.
+            </p>
+
+            <p>Anh/Chị vui lòng hoàn thiện phần nhận xét của Trưởng bộ phận trong biểu mẫu đính kèm,
+                sau đó gửi lại Bộ phận C&amp;B <b>trong vòng 03 ngày</b> kể từ ngày nhận được thông báo này để hoàn thiện thủ tục.
+            </p>
+
+            <p><b>Upload file đánh giá qua link:</b>
+                <a t-att-href="ctx.get('upload_link', '#')">
+                    <t t-out="ctx.get('upload_link', '#')"/>
+                </a>
+            </p>
+
+            <p><b>Trân trọng!<br/>Phòng Hành chính Nhân sự</b></p>
+        ]]></field>
+    </record>
+
+    <record id="resignation_letter_email_template" model="mail.template">
+        <field name="name">Thư thông báo nghỉ việc</field>
+        <field name="model_id" ref="sv_hr_custom.model_resignation_letter"/>
+        <field name="subject">Thư thông báo nhân viên {{ object.employee_id.name }} nghỉ việc</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html">
+            <![CDATA[
+                <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
+                    <h2 style="color: #D9534F;">📌 Thông báo nhân sự nghỉ việc</h2>
+
+                    <p>Kính gửi các bộ phận liên quan,</p>
+
+                    <p>Nhân viên <strong><t t-out="object.employee_id.name"/></strong></strong>, mã nhân viên <strong><t t-out="object.employee_code"/></strong>, thuộc bộ phận <strong><t t-out="object.department_id.name"/></strong> sẽ chính thức <strong>nghỉ việc từ ngày <t t-out="object.day_off"/></strong>.</p>
+
+                    <h3 style="margin-top: 20px;">🔄 Thông tin bàn giao</h3>
+                    <ul>
+                        <li><strong>Nhân viên: <t t-out="object.receiver.name"/></strong> Tiếp nhận bàn giao công việc.</li>
+                        <li><strong>Phòng IT:</strong> Ngắt các tài khoản hệ thống, email công ty và thu hồi thiết bị (nếu có).</li>
+                        <li><strong>Phòng Kế toán:</strong> Chốt công, tính lương còn lại và thực hiện báo giảm BHXH theo quy định.</li>
+                    </ul>
+
+                    <p>Vui lòng phối hợp và hoàn tất các thủ tục liên quan trước ngày nghỉ chính thức.</p>
+
+                    <br/>
+                    <p>Trân trọng,</p>
+                    <p><strong>Phòng Nhân sự</strong></p>
+                </div>
+            ]]>
+        </field>
+    </record>
+
+</odoo>

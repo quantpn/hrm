@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hr.DivisionDepartments">
+        <div class="o_hr_department_tree p-3">
+            <t t-if="state.departments_of_division">
+                <div class="row fw-bold text-uppercase small mb-2 pb-1">
+                    <div class="col-4">Sơ đồ tổ chức</div>
+                    <div class="col-4 text-center">Định biên</div>
+                    <div class="col-4 text-center">Nhân sự</div>
+                </div>
+                <div class="row align-items-center mb-0" style="min-height: 40px;">
+                    <div class="col-4 d-flex align-items-center">
+                        <div t-attf-style="background-color: #{colors[state.departments_of_division.self.color]}; width: 40px; height: 40px;"
+                             class="rounded-circle me-2 border">
+                        </div>
+                        <strong class="me-auto text-uppercase">
+                            <t t-esc="state.departments_of_division.self.name"/>
+                        </strong>
+                    </div>
+                    <div class="col-4 d-flex justify-content-center align-items-center">
+                        <span class="badge rounded-pill px-2">-</span>
+                    </div>
+                    <div class="col-4 d-flex justify-content-center align-items-center">
+                        <a role="button" class="badge border rounded-pill px-2 cursor-pointer"
+                           title="Xem nhân viên"
+                           t-on-click.prevent="() => this.openDivisionEmployees(state.departments_of_division.self.id)">
+                            <t t-esc="state.departments_of_division.self.employees"/>
+                        </a>
+                    </div>
+                </div>
+
+
+                <t t-if="state.departments_of_division.departments.length">
+                    <div class="o_treeConnector">
+                        <t t-foreach="state.departments_of_division.departments" t-as="department" t-key="department.id">
+                            <div class="o_treeEntry">
+                                <div class="row align-items-center mb-0">
+                                    <div class="col-4 d-flex align-items-center">
+                                        <div t-attf-style="background-color: #{colors[department.color]}; width: 30px; height: 30px;"
+                                             class="rounded-circle me-2 border mb-3">
+                                        </div>
+                                        <span>
+                                            <t t-esc="department.name"/>
+                                        </span>
+                                    </div>
+                                    <div class="col-4 d-flex justify-content-center">
+                                        <span class="badge border rounded-pill px-2">
+                                            <t t-esc="department.planned_headcount"/>
+                                        </span>
+                                    </div>
+                                    <div class="col-4 d-flex justify-content-center">
+                                        <a role="button" class="badge border rounded-pill px-2 cursor-pointer"
+                                           title="Xem nhân viên"
+                                           t-on-click.prevent="() => this.openDepartmentEmployees(department.id)">
+                                            <t t-esc="department.employees"/>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <t t-if="!state.departments_of_division.departments.length">
+                    <div class="text-muted">Không có phòng ban nào thuộc khối này.</div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

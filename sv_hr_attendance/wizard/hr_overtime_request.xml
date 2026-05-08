@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_overtime_refuse_reason_view_form" model="ir.ui.view">
+        <field name="name">hr.overtime.refuse.reason.view.form</field>
+        <field name="model">hr.overtime.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="refuse_reason"/>
+                </group>
+                <footer>
+                    <button string="Lưu" type="object" name="action_add_refuse_reason" class="btn-primary"/>
+                    <button string="Hủy bỏ" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

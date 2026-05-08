@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_shift_assignment_tree" model="ir.ui.view">
+        <field name="name">shift.assignment.sheet.tree</field>
+        <field name="model">shift.assignment.sheet</field>
+        <field name="arch" type="xml">
+            <list create="1">
+                <field name="name"/>
+                <field name="year" widget="char"/>
+                <field name="month"/>
+                <field name="group_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shift_assignment_sheet_form" model="ir.ui.view">
+        <field name="name">shift.assignment.sheet.form</field>
+        <field name="model">shift.assignment.sheet</field>
+        <field name="arch" type="xml">
+            <form string="Bảng phân ca">
+                <header>
+                    <button name="recompute_employees" string="Tính lại bảng phân ca" type="object" class="oe_highlight"/>
+                    <button name="recompute_plan" string="Tính lại định biên" type="object" class="btn-secondary"/>
+                    <button name="action_open_lines" type="object" string="Chi tiết phân ca" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="month" class="month-field" required="1"/>
+                            <field name="year" class="year-field" required="1" widget="char"/>
+                        </group>
+                        <group>
+                            <field name="not_edit" invisible="1"/>
+                            <field name="group_id" readonly="not_edit" required="1"/>
+                            <field name="days_in_month" readonly="1"/>
+                            <field name="write_uid" string="Người sửa cuối" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết">
+                            <field name="line_ids" readonly="0" >
+                                <list editable="bottom" create="0" class="shift-assignment-list">
+                                    <field name="employee_code"/>
+                                    <field name="employee_id" domain="[('group_id', '=', parent.group_id)]" readonly="1" force_save="1"/>
+                                    <field name="job_id"/>
+                                    <field name="off_days" force_save="1"/>
+                                    <field name="number_work" force_save="1"/>
+                                    <field name="day_1" class="day-col day-1" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_2" class="day-col day-2" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_3" class="day-col day-3" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_4" class="day-col day-4" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_5" class="day-col day-5" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_6" class="day-col day-6" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_7" class="day-col day-7" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_8" class="day-col day-8" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_9" class="day-col day-9" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_10" class="day-col day-10" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_11" class="day-col day-11" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_12" class="day-col day-12" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_13" class="day-col day-13" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_14" class="day-col day-14" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_15" class="day-col day-15" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_16" class="day-col day-16" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_17" class="day-col day-17" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_18" class="day-col day-18" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_19" class="day-col day-19" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_20" class="day-col day-20" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_21" class="day-col day-21" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_22" class="day-col day-22" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_23" class="day-col day-23" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_24" class="day-col day-24" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_25" class="day-col day-25" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_26" class="day-col day-26" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_27" class="day-col day-27" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_28" class="day-col day-28" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_29" class="day-col day-29" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_30" class="day-col day-30" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <field name="day_31" class="day-col day-31" domain="[('applicable_job_ids', 'in', job_id)]"/>
+                                    <button name="action_show_history" icon="fa-expand" type="object" string="Xem lịch sử" title="Xem lịch sử thay đổi của nhân viên này"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="total_work" readonly="1" />
+                                    <field name="work_month" readonly="1" />
+                                    <field name="work_current" readonly="1" />
+                                    <field name="percentage_month" widget="percentage" readonly="1"/>
+                                    <field name="percentage_current" widget="percentage" readonly="1"/>
+                                </group>
+
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_shift_assignment_sheet" model="ir.actions.act_window">
+        <field name="name">Bảng phân ca chi nhánh</field>
+        <field name="res_model">shift.assignment.sheet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_recompute_employees" model="ir.actions.server">
+        <field name="name">Tính lại bảng phân ca</field>
+        <field name="model_id" ref="sv_hr_custom.model_shift_assignment_sheet"/>
+        <field name="binding_model_id" ref="sv_hr_custom.model_shift_assignment_sheet"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.recompute_employees()
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,508 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sv_hr_attendance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-07-10 09:24+0000\n"
+"PO-Revision-Date: 2025-07-10 09:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__actual_resource_calendar_id
+msgid "Actual Calendar Resource"
+msgstr "Ca làm việc (thực tế)"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__actual_check_in
+msgid "Actual Check-In"
+msgstr "Check-in (thực tế)"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__actual_check_out
+msgid "Actual Check-Out"
+msgstr "Check-out (thực tế)"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__x_approval_progress_ids
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_work_explanation_form
+msgid "Approval Progress"
+msgstr "Tiến trình phê duyệt"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_overtime_request__state__approve
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.hr_overtime_request_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model,name:sv_hr_attendance.model_approval_progress
+msgid "Approve Progress"
+msgstr "Tiến trình phê duyệt"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__approved
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#. module: sv_hr_attendance
+#: model:ir.model,name:sv_hr_attendance.model_hr_attendance
+msgid "Attendance"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_approval_progress__attendance_explain_id
+msgid "Attendance Explain"
+msgstr "Giải trình công"
+
+#. module: sv_hr_attendance
+#: model:ir.model,name:sv_hr_attendance.model_hr_attendance_explanation
+#: model:ir.ui.menu,name:sv_hr_attendance.hr_attendance_explanation
+msgid "Attendance Explanation"
+msgstr "Giải trình công"
+
+#. module: sv_hr_attendance
+#: model:ir.actions.act_window,name:sv_hr_attendance.hr_attendance_explanation_action
+msgid "Attendance Explanations"
+msgstr "Giải trình công"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__cancel
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_work_explanation_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: sv_hr_attendance
+#. odoo-python
+#: code:addons/sv_hr_attendance/models/hr_attendance.py:0
+msgid ""
+"Cannot create new attendance record for %(empl_name)s, the employee was "
+"already checked in on %(datetime)s"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.ui.menu,name:sv_hr_attendance.hr_change_shift_add_id
+msgid "Change Working Shift"
+msgstr "Đổi ca làm việc"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__hr_change_shift_id
+msgid "Change shift"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__create_uid
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__create_uid
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__create_date
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__create_date
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__explanation_date
+msgid "Date to Explain"
+msgstr "Ngày giải trình"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__dayofweek
+msgid "Day of Week"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__department_id
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__department_id
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__display_name
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__display_name
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__division_id
+msgid "Division"
+msgstr "Khối"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__draft
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_work_explanation_form
+msgid "Draft"
+msgstr "Dự thảo"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__explanation_reason__early_leave
+msgid "Early Leave"
+msgstr "Về sớm"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__employee_id
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__employee_code
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__employee_code
+msgid "Employee Code"
+msgstr "Mã nhân viên"
+
+#. module: sv_hr_attendance
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_work_explanation_form
+msgid "Employee Information"
+msgstr "Thông tin nhân viên"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__employee_id
+msgid "Employee Name"
+msgstr "Tên nhân viên"
+
+#. module: sv_hr_attendance
+#: model:ir.model,name:sv_hr_attendance.model_hr_overtime_request
+msgid "Employee Overtime Request"
+msgstr ""
+
+#. module: sv_hr_attendance
+#. odoo-python
+#: code:addons/sv_hr_attendance/models/hr_overtime_request.py:0
+msgid "End date must be after or equal to start date."
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__evidence_attachment
+msgid "Evidence Attachment"
+msgstr "Bằng chứng giải trình công"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__explained_resource_calendar_id
+msgid "Explained Calendar Resource"
+msgstr "Ca làm việc (giải trình)"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__explained_check_in
+msgid "Explained Check-In"
+msgstr "Check-in (giải trình)"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__explained_check_out
+msgid "Explained Check-Out"
+msgstr "Check-out (giải trình)"
+
+#. module: sv_hr_attendance
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_work_explanation_form
+msgid "Explanation Details"
+msgstr "Bằng chứng đính kèm"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__explanation_reason
+msgid "Explanation Reason"
+msgstr "Loại giải trình"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__exp_name
+msgid "Explanation Title"
+msgstr "Lý do giải trình"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__evidence_filename
+msgid "Filename"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__4
+msgid "Friday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__date_from
+msgid "From"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model,name:sv_hr_attendance.model_hr_overtime_reason
+msgid "Hr Overtime Reason"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.hr_overtime_refuse_reason_view_form
+msgid "Hủy bỏ"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__id
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__id
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__id
+msgid "ID"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__job_position_id
+msgid "Job Position"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__job_id
+msgid "Job Title"
+msgstr "Chức danh"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__write_uid
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__write_uid
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__write_date
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__write_date
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__explanation_reason__late
+msgid "Late Arrival"
+msgstr "Đi muộn"
+
+#. module: sv_hr_attendance
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.hr_overtime_refuse_reason_view_form
+msgid "Lưu"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__explanation_reason__check_in_missing
+msgid "Missed Check-In"
+msgstr "Quên chấm đến"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__explanation_reason__check_out_missing
+msgid "Missed Check-Out"
+msgstr "Quên chấm về"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__0
+msgid "Monday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__employee_code
+msgid "Mã nhân viên"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__note
+msgid "Note"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__old_employee_code
+msgid "Old Employee Code"
+msgstr "Mã nhân viên cũ"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__oq_id
+msgid "Oq"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__is_overtime_approved
+msgid "Overtime Approved"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__overtime_cal
+msgid "Overtime Cal"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.actions.act_window,name:sv_hr_attendance.hr_overtime_request_action
+#: model:ir.ui.menu,name:sv_hr_attendance.hr_overtime_request
+msgid "Overtime Request"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.hr_overtime_request_view_tree
+msgid "Overtime Requests"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__reason
+msgid "Reason"
+msgstr ""
+
+#. module: sv_hr_attendance
+#. odoo-python
+#: code:addons/sv_hr_attendance/models/hr_overtime_request.py:0
+msgid "Reason must not be empty."
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_overtime_request__state__refuse
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.hr_overtime_request_view_form
+msgid "Refuse"
+msgstr "Từ chối"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_reason__refuse_reason
+msgid "Refuse Reason"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__refuse_reason
+msgid "Refuse reason"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__refused
+msgid "Refused"
+msgstr "Từ chối"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__name
+msgid "Request Reference"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__5
+msgid "Saturday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__state
+msgid "Status"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__6
+msgid "Sunday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__3
+msgid "Thursday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__checkin_check
+msgid "Time checkin"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__checkin_afternoon_ref
+msgid "Time checkin afternoon ref"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__checkin_ref
+msgid "Time checkin ref"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__checkout_check
+msgid "Time checkout"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__checkout_morning_ref
+msgid "Time checkout morning ref"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__checkout_ref
+msgid "Time checkout ref"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__date_to
+msgid "To"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__1
+msgid "Tuesday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__waiting
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_overtime_request__state__waiting
+msgid "Waiting"
+msgstr "Chờ duyệt"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance__dayofweek__2
+msgid "Wednesday"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_attendance_explanation_form
+msgid "Attendance Explanation"
+msgstr "Giải trình công"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_overtime_request__state
+msgid "Work Status"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance__worked_hours_cal
+msgid "Worked Hours Cal"
+msgstr ""
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__cancel
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_attendance_explanation_form
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields.selection,name:sv_hr_attendance.selection__hr_attendance_explanation__state__draft
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_attendance_explanation_form
+msgid "Draft"
+msgstr "Dự thảo"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_attendance_explanation__x_approval_progress_ids
+#: model_terms:ir.ui.view,arch_db:sv_hr_attendance.view_attendance_explanation_form
+msgid "Approval Progress"
+msgstr "Tiến trình phê duyệt"
+
+#. module: sv_hr_attendance
+#: model:ir.actions.act_window,name:sv_hr_attendance.action_hr_route_allowance_list_view
+#: model:ir.model,name:sv_hr_attendance.model_hr_route_allowance
+#: model:ir.ui.menu,name:sv_hr_attendance.hr_route_allowance
+msgid "Route Allowance"
+msgstr "Danh mục tuyến đường"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_route_allowance__name
+msgid "Route name"
+msgstr "Tên tuyến đường"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_route_allowance__work_day_count
+msgid "Days of Work"
+msgstr "Số ngày công ghi nhận"
+
+#. module: sv_hr_attendance
+#: model:ir.model.fields,field_description:sv_hr_attendance.field_hr_route_allowance__allowance_amount
+msgid "Allowance"
+msgstr "Mức phụ cấp tuyến"

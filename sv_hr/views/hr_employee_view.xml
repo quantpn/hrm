@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_employee_form_inherit" model="ir.ui.view">
+        <field name="name">view_employee_form_inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_of_birth']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='spouse_birthdate']" position="after">
+                <field name="spouse_phone"/>
+            </xpath>
+            <xpath expr="//field[@name='spouse_birthdate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='department_id']" position="before">
+                <field name="division_id"/>
+            </xpath>
+
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_non_resident']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='emergency_contact']" position="after">
+                <field name="emergency_contact" position="move"/>
+                <field name="emergency_relation"/>
+                <field name="emergency_phone"  class="o_force_ltr" position="move"/>
+                <field name="emergency_address"/>
+            </xpath>
+            <xpath expr="//field[@name='emergency_phone']" position="attributes">
+                <attribute name="string">Số liên hệ khẩn cấp</attribute>
+            </xpath>
+            <xpath expr="//field[@name='children']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='mobile_phone']" position="before">
+                <field name="employee_code" readonly="0"/>
+                <field name="old_employee_code" string="Old Employee Code"/>
+                <field name="assets_count" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" class="oe_stat_button btn btn-primary" id="open_assets"
+                        icon="fa-list" name="action_open_assets" invisible="assets_count == 0">
+                    <field name="assets_count" widget="statinfo" string="Assets and tools"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='children']" position="attributes">
+                <attribute name="string">Number of dependents</attribute>
+            </xpath>
+            <xpath expr="//field[@name='certificate']" position="after">
+                <field name="certificate_employee" string="Trình độ học vấn"/>
+            </xpath>
+            <xpath expr="//field[@name='certificate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='personal_information']" position="after">
+                <page name="profile" string="Hồ sơ nhân sự">
+                    <group>
+                        <group string="Hồ sơ cá nhân">
+                            <field name="cv_file" widget="many2many_binary"/>
+                            <field name="citizen_id_card" widget="many2many_binary"/>
+                            <field name="curriculum_vitae" widget="many2many_binary"  options='{"zoom": true, "preview_image":"avatar_128"}'/>
+                            <field name="birth_certificate" widget="many2many_binary"/>
+                            <field name="health_check" widget="many2many_binary"/>
+                            <field name="residence_certificate" widget="many2many_binary"/>
+                            <field name="diploma" widget="many2many_binary"/>
+                            <field name="staff_confirmation_letter" widget="many2many_binary"/>
+                            <field name="personnel_guarantee_letter" widget="many2many_binary"/>
+                            <field name="employee_other_document" widget="many2many_binary"/>
+                        </group>
+                        <group string="Hồ sơ công ty">
+                            <field name="household_registration" widget="many2many_binary" invisible="1"/>
+                            <field name="portrait" widget="many2many_binary" invisible="1"/>
+                            <field name="job_offer_letter" widget="many2many_binary"/>
+                            <field name="decision_document" widget="many2many_binary"/>
+                            <field name="contract_document" widget="many2many_binary"/>
+                            <field name="presentation_document" widget="many2many_binary"/>
+                            <field name="confidentiality_commitment" widget="many2many_binary"/>
+                            <field name="resignation_letter" widget="many2many_binary"/>
+                            <field name="other_document" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                </page>
+
+            </xpath>
+
+            <xpath expr="//page[@name='work_information']" position="inside">
+                    <group string="Thông tin làm việc">
+                        <group>
+                            <field name="onboard_time"/>
+                            <field name="total_working_days" string="Thâm niên làm việc (Ngày)"/>
+                            <field name="official_month" string="Thâm niên làm việc (Tháng)"/>
+                            <field name="official_year" string="Thâm niên làm việc (Năm)"/>
+                        </group>
+                        <group>
+                            <field name="official_contract_date" string="Ngày tiếp nhận chính thức"/>
+                            <field name="pay_insurance"/>
+                            <field name="insurance_start" string="Ngày đóng bảo hiểm"/>
+                            <field name="work_status"/>
+                            <field name="insurance_area_id"/>
+                            <field name="bank_account_name" readonly="0"/>
+                            <field name="account_holder" string="Chủ tài khoản" />
+                            <field name="bank_id" readonly="0"/>
+                            <field name="bank_code" />
+                        </group>
+                    </group>
+                    <group string="Phân công công việc">
+                        <field name="work_assignment"/>
+                        <field name="work_assignment_date"/>
+                    </group>
+                    <group string="Ngày đi làm lại sau nghỉ việc">
+                        <field name="work_date_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="day_off"/>
+                                <field name="day_work_again"/>
+                                <field name="note"/>
+                            </list>
+                        </field>
+                    </group>
+            </xpath>
+
+            <xpath expr="//field[@name='identification_id']" position="after">
+                <field name="study_school"/>
+                <field name="certificate_name"/>
+                <field name="degree_classification"/>
+                <field name="date_provide" string="Ngày cấp CCCD" required="1"/>
+                <field name="area_provide" string="Nơi cấp CCCD" required="1"/>
+            </xpath>
+            <xpath expr="//field[@name='lang']" position="after">
+                <field name="ethnicity_id"/>
+                <field name="religion"/>
+                <field name="country_of_birth" invisible="1"/>
+                <field name="city_place_of_birth" required="1"/>
+                <field name="ward_place_of_birth" required="1"/>
+                <field name="permanent_house_number" required="1"/>
+<!--                <field name="district_place_of_birth"/>-->
+                <field name="place_of_birth" string="Địa chỉ thường trú"/>
+                <field name="city_now"/>
+                <field name="ward_now"/>
+                <field name="current_house_number"/>
+<!--                <field name="district_now"/>-->
+                <field name="address_now" string="Địa chỉ hiện tại"/>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="after">
+                <field name="profile_employee" invisible="1"/>
+            </xpath>
+            <xpath expr="//label[@for='private_street']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='private_email']" position="before">
+                <field name="address_private"/>
+            </xpath>
+            <xpath expr="//field[@name='ssnid']" position="attributes">
+                <attribute name="string">Social insurance number</attribute>
+            </xpath>
+            <xpath expr="//field[@name='address_id']" position="after">
+                <field name="area_category_id" required="1"/>
+                <field name="work_location_text"/>
+            </xpath>
+            <xpath expr="//field[@name='address_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+<!--                <field name="company_name_text" string="Công ty"/>-->
+            </xpath>
+            <xpath expr="//field[@name='address_id']" position="after">
+                <field name="company_id" readonly="1" string="Công ty"/>
+            </xpath>
+            <xpath expr="//field[@name='work_location_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_employee_tree_inherit_add" model="ir.ui.view">
+        <field name="name">hr.employee.tree</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">onboard_time</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="employee_code"/>
+                <field name="old_employee_code" string="Old Employee code"/>
+            </xpath>
+
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="onboard_time"/>
+                <field name="total_working_days"/>
+            </xpath>
+            <xpath expr="//field[@name='activity_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_date_deadline']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='work_email']" position="after">-->
+<!--                <field name="area_selection"/>-->
+<!--            </xpath>-->
+
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='area_selection']" position="attributes">-->
+<!--                <attribute name="column_invisible">1</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='activity_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_date_deadline']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+            <field name="employee_code" position="before">
+                <field name="department_id"/>
+                <field name="group_id"/>
+                <field name="job_position_id"/>
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="mobile_phone"/>
+                <field name="identification_id"/>
+            </field>
+
+        </field>
+    </record>
+
+<!--    <record id="payroll_hr_employee_view_search_inherit" model="ir.ui.view">-->
+<!--        <field name="name">view_employee_filter_inherit</field>-->
+<!--        <field name="model">hr.employee</field>-->
+<!--        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_search"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='registration_number']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+<!--    <record id="view_employee_filter_inherit" model="ir.ui.view">-->
+<!--        <field name="name">view_employee_filter_inherit</field>-->
+<!--        <field name="model">hr.employee</field>-->
+<!--        <field name="inherit_id" ref="hr.view_employee_filter"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//search" position="inside">-->
+<!--                <field name="employee_code"/>-->
+<!--                <field name="old_employee_code"/>-->
+<!--                <field name="mobile_phone" />-->
+<!--                <field name="identification_id" />-->
+<!--                <field name="employee_code"/>-->
+<!--                <field name="tax_employee"/>-->
+<!--                <field name="children"/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//search/field[@name='name']" position="replace">-->
+<!--                <field name="name" filter_domain="['|', '|','|', '|','|', '|', '|', '|', '|', '|',-->
+<!--                                                ('name', 'ilike', self),-->
+<!--                                                ('work_phone', 'ilike', self),-->
+<!--                                                ('mobile_phone', 'ilike', self),-->
+<!--                                                ('identification_id', 'ilike', self),-->
+<!--                                                ('employee_code', 'ilike', self),-->
+<!--                                                ('old_employee_code', 'ilike', self),-->
+<!--                                                ('tax_employee', 'ilike', self),-->
+<!--                                                ('parent_id.name', 'ilike', self),-->
+<!--                                                ('group_id', 'ilike', self),-->
+<!--                                                ('department_id.name', 'ilike', self),-->
+<!--                                                ('job_position_id.name', 'ilike', self),]"/>-->
+<!--            </xpath>-->
+
+<!--            <xpath expr="//filter[@name='inactive']" position="after">-->
+<!--                <filter string="Working" name="filter_working_status" domain="[('work_status','=','working')]"/>-->
+<!--                <separator/>-->
+<!--                <filter string="Retired" name="filter_quited_status" domain="[('work_status','=','quited')]"/>-->
+<!--                <separator/>-->
+<!--                <filter string="Paid insurance" name="insurance_paid" domain="[('pay_insurance','=',True)]"/>-->
+<!--                <separator/>-->
+<!--                <filter string="Unpaid insurance" name="insurance_not" domain="[('pay_insurance','=',False)]"/>-->
+<!--                <separator/>-->
+<!--                <filter string="Complete documents" name="full_profile" domain="[('profile_employee','=','full')]"/>-->
+<!--                <separator/>-->
+<!--                <filter string="Incomplete documents" name="lack_profile" domain="[('profile_employee','=','lacking')]"/>-->
+<!--                <separator/>-->
+<!--                <filter name="division_id" string="Khối" domain="[]" context="{'group_by':'division_id'}"/>-->
+<!--                <filter name="level_id" string="Cấp bậc" domain="[]" context="{'group_by':'level_id'}"/>-->
+<!--                <separator/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//searchpanel/field[@name='company_id']" position="after">-->
+<!--                <field name="division_id" icon="fa-users" enable_counters="1"/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//filter[@name='group_job']" position="after">-->
+<!--                <group expand="0" string="Group">-->
+<!--                    <filter name="group_id" string="Group" domain="[]" context="{'group_by': 'group_id'}"/>-->
+<!--                </group>-->
+
+<!--                <group expand="0" string="Official employee">-->
+<!--                    <filter name="group_official_employee" string="Official employee" domain="[]"-->
+<!--                            context="{'group_by': 'official_employee_card'}"/>-->
+<!--                </group>-->
+<!--                <group expand="0" string="Position">-->
+<!--                    <filter name="group_position_employee" string="Position employee" domain="[]"-->
+<!--                            context="{'group_by': 'job_position_id'}"/>-->
+<!--                </group>-->
+<!--                <group expand="0" string="Month of birth">-->
+<!--                    <filter name="group_birthday_month" string="Month of birth" domain="[]"-->
+<!--                            context="{'group_by': 'birthday_month'}"/>-->
+<!--                </group>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record id="view_employee_tree_savani" model="ir.ui.view">
+        <field name="name">hr.employee.tree</field>
+        <field name="model">hr.employee</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_code"/>
+                <field name="name"/>
+                <field name="job_id" string="Chức danh" optional="show"/>
+                <field name="group_id"/>
+                <field name="department_id"/>
+                <field name="level_id"/>
+                <field name="level_order" optional="hide"/>
+                <field name="onboard_time"/>
+                <field name="division_id" optional="hide"/>
+                <field name="address_id" optional="hide"/>
+                <field name="identification_id" optional="hide"/>
+                <field name="mobile_phone"/>
+                <field name="work_email"/>
+                <field name="birthday"/>
+                <field name="parent_id" optional="hide"/>
+                <field name="work_status" optional="show"/>
+                <field name="day_off" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_employee_filter_inherit_working" model="ir.ui.view">
+        <field name="name">hr.employee.filter.working.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_team']" position="before">
+                <filter string="Đang làm việc"
+                        name="filter_working"
+                        domain="[('work_status','!=','quited')]"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="open_view_employee_list_custom" model="ir.actions.act_window">
+        <field name="name">Nhân viên</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="view_id" ref="sv_hr.view_employee_tree_savani"/>
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'chat_icon': True, 'search_default_filter_working': 1}</field>
+        <field name="search_view_id" ref="sv_hr.view_employee_filter_inherit_working"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo mới nhân viên
+            </p>
+            <p>
+                Danh sách nhân viên của công ty, bao gồm mã số, phòng ban, chức danh và thông tin liên hệ.
+            </p>
+        </field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_sv_social_insurance" model="ir.sequence">
+            <field name="name">BHXH Sequence</field>
+            <field name="code">sv.social.insurance.sequence</field>
+            <field name="prefix">BHXH/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_sv_social_insurance_attachment" model="ir.sequence">
+            <field name="name">Chứng từ BHXH Sequence</field>
+            <field name="code">sv.social.insurance.sequence.attachment</field>
+            <field name="prefix">BHXH/CT/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_social_insurance_mode" model="ir.sequence">
+            <field name="name">BHXH Mode</field>
+            <field name="code">social.insurance.mode.sequence</field>
+            <field name="prefix">CĐBHXH/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_sv_health_insurance" model="ir.sequence">
+            <field name="name">BHSK Sequence</field>
+            <field name="code">sv.social.health.sequence</field>
+            <field name="prefix">BHSK/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_reward_discipline" model="ir.sequence">
+            <field name="name">KTKL</field>
+            <field name="code">reward.discipline.sequence</field>
+            <field name="prefix">KTKL/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_probationary_assessment" model="ir.sequence">
+            <field name="name">ĐGTV</field>
+            <field name="code">probationary.assessment.sequence</field>
+            <field name="prefix">ĐGTV/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_probationary_management" model="ir.sequence">
+            <field name="name">ĐGTVQLCN</field>
+            <field name="code">probationary.management.sequence</field>
+            <field name="prefix">ĐGTV/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_challenge_employee" model="ir.sequence">
+            <field name="name">ĐGTVQLCN</field>
+            <field name="code">challenge.employee.sequence</field>
+            <field name="prefix">ĐGTTCBNV/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_challenge_management" model="ir.sequence">
+            <field name="name">ĐGTVQLCN</field>
+            <field name="code">challenge.management.sequence</field>
+            <field name="prefix">ĐGTTQLCN/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_contract_extension" model="ir.sequence">
+            <field name="name">GHHĐ</field>
+            <field name="code">contract.extension.sequence</field>
+            <field name="prefix">GHHĐ/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_staff_transfer" model="ir.sequence">
+            <field name="name">TTHCNS</field>
+            <field name="code">staff.transfer.sequence</field>
+            <field name="prefix">TTHCNS/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_resignation_letter" model="ir.sequence">
+            <field name="name">ĐXNV</field>
+            <field name="code">resignation.letter.sequence</field>
+            <field name="prefix">ĐXNV/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

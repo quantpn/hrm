@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="hr_contract_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.template.form</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <form string="Contract Template">
+                <header>
+                    <button class="btn btn-secondary" name="button_send_mail" type="object" string="Send Mail"/>
+                    <button class="btn btn-secondary" name="action_popup_draft_contract" type="object"
+                            invisible="official_contract" string="Create Official Contract"/>
+                    <button class="btn btn-secondary" name="action_popup_terminate_contract" type="object"
+                             string="Thanh lý hợp đồng"/>
+                    <button class="btn btn-primary" name="action_create_leave_allocation" type="object"
+                             string="Tạo phân bổ"/>
+                </header>
+                <sheet>
+                    <group name="top_info">
+                            <group name="top_info_left">
+                                <field name="active" invisible="1"/>
+                                <!-- employee_id = fields.Many2one('hr.employee', string='Employee', tracking=True, domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]") -->
+                                <field name="company_id" invisible="1"/>
+                                <field name="employee_id" widget="many2one_avatar_employee"/>
+                                <field name="active_employee" invisible="1"/>
+                                <field name="date_start" string="Contract Start Date"/>
+                                <field name="time_contract"/>
+                                <field name="old_contract_id"  domain="[('employee_id', '=', employee_id)]"/>
+                                <field name="standard_work" required="1"/>
+                                <field name="trial_salary_rate" widget="percentage"/>
+                                <field name="kpi_type"/>
+                                <field name="tax_form" />
+                                <field name="process_contract" invisible="1"/>
+                                <field name="date_end" string="Contract End Date"/>
+                                <field name="company_country_id" invisible="1"/>
+                                <field name="country_code" invisible="1"/>
+                                <label for="resource_calendar_id"/>
+                                <div id="resource_calendar_warning" class="d-flex align-items-center">
+                                        <field name="resource_calendar_id" groups="!hr_contract.group_hr_contract_manager" placeholder="Fully Flexible" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="resource_calendar_id" groups="hr_contract.group_hr_contract_manager" placeholder="Fully Flexible"/>
+                                </div>
+                            </group>
+                            <group name="top_info_right">
+                                <field name="structure_type_id" groups="!hr_contract.group_hr_contract_manager" domain="['|', ('country_id', '=', False), ('country_id', '=', company_country_id)]" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="structure_type_id" groups="hr_contract.group_hr_contract_manager" domain="['|', ('country_id', '=', False), ('country_id', '=', company_country_id)]"/>
+                                <field name="household_id"/>
+                                <field name="department_id" groups="!hr_contract.group_hr_contract_manager" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="department_id" groups="hr_contract.group_hr_contract_manager"/>
+                                <field name="job_id" groups="!hr_contract.group_hr_contract_manager" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="job_id" groups="hr_contract.group_hr_contract_manager"/>
+                                <field name="contract_type_id" groups="!hr_contract.group_hr_contract_manager" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="contract_type_id" groups="hr_contract.group_hr_contract_manager"/>
+                                <field name="hr_responsible_id" widget="many2one_avatar_user" invisible="1"/>
+                                <field name="is_service_contract" readonly="1" invisible="1"/>
+                                <field name="trial_date_start" force_save="1" invisible="not is_service_contract"/>
+                                <field name="trial_date_end" force_save="1" invisible="not is_service_contract"/>
+                                <field name="official_contract"/>
+                                <field name="trade_union" />
+                                <field name="terminate_contract_date" groups="base.group_system" />
+                            </group>
+                        </group>
+                    <notebook>
+                        <page string="Salary Information" name="information" class="o_hr_contract_salary_information">
+                            <group name="salary_info">
+                                <group name="salary">
+                                    <label for="wage"/>
+                                    <div class="o_row mw-50" name="wage">
+                                        <field name="wage" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                                        <div class="mb-3" name="wage_period_label">/ month</div>
+                                    </div>
+                                    <field name="hourly_wage" invisible="1"/>
+                                    <field name="performance_salary" />
+                                    <field name="shift_meal_allowance" />
+                                    <field name="fuel_allowance" string="Hỗ trợ xăng xe"/>
+                                    <field name="phone_allowance" />
+                                    <field name="travel_allowance" />
+                                    <field name="performance_bonus" />
+                                    <field name="negotiable_income" class="bold-field" style="font-weight:bold;"/>
+                                    <field name="computer_allowance" />
+                                    <field name="total_salary" class="bold-field" style="font-weight:bold;"/>
+                                </group>
+                                <group>
+                                    <field name="tools_allowance" />
+                                    <field name="concurrent_allowance" />
+                                    <field name="special_allowance" />
+                                    <field name="cashier_allowance" />
+                                    <field name="overtime_allowance" />
+                                    <field name="accommodation_allowance" />
+                                    <field name="road_allowance" />
+                                    <field name="night_shift_allowance" />
+                                    <field name="other_one_allowance" />
+                                    <field name="other_two_allowance" />
+                                    <field name="other_three_allowance" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Công chuẩn" name="standard_work_page">
+                            <field name="standard_work_ids">
+                                <list editable="top">
+                                    <field name="year" widget="char"/>
+                                    <field name="month"/>
+                                    <field name="standard_work"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter groups="hr.group_hr_manager"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_contract_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.template.list</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <list string="Contract Templates" default_order='name'>
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="wage" widget="monetary" optional="show"/>
+                <field name="contract_type_id" optional="show"/>
+                <field name="structure_type_id" optional="show"/>
+                <field name="resource_calendar_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1" optional="hidden"/>
+                <field name="create_uid" optional="hidden"/>
+                <field name="create_date" optional="hidden"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_contract" model="ir.actions.act_window">
+        <field name="name">Contract Templates</field>
+        <field name="res_model">hr.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'sequence': 1, 'view_id': ref('hr_contract_view_list')}),
+            (0, 0, {'view_mode': 'form', 'sequence': 2, 'view_id': ref('hr_contract_view_form')})]"/>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+              No Template found</p><p>
+                Let's create one
+          </p>
+        </field>
+    </record>
+</odoo>

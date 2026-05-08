@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_shift_assignment_line_tree" model="ir.ui.view">
+        <field name="name">shift.assignment.line.tree</field>
+        <field name="model">shift.assignment.line</field>
+        <field name="arch" type="xml">
+            <list string="Chi tiết phân ca" editable="bottom" class="shift-assignment-list">
+                <field name="employee_code"/>
+                <field name="employee_id" domain="[('group_id', '=', parent.group_id)]" readonly="1" force_save="1"/>
+                <field name="job_id"/>
+                <field name="off_days" force_save="1"/>
+                <field name="number_work" force_save="1"/>
+                <field name="day_1" class="day-col day-1"/>
+                <field name="day_2" class="day-col day-2"/>
+                <field name="day_3" class="day-col day-3"/>
+                <field name="day_4" class="day-col day-4"/>
+                <field name="day_5" class="day-col day-5"/>
+                <field name="day_6" class="day-col day-6"/>
+                <field name="day_7" class="day-col day-7"/>
+                <field name="day_8" class="day-col day-8"/>
+                <field name="day_9" class="day-col day-9"/>
+                <field name="day_10" class="day-col day-10"/>
+                <field name="day_11" class="day-col day-11"/>
+                <field name="day_12" class="day-col day-12"/>
+                <field name="day_13" class="day-col day-13"/>
+                <field name="day_14" class="day-col day-14"/>
+                <field name="day_15" class="day-col day-15"/>
+                <field name="day_16" class="day-col day-16"/>
+                <field name="day_17" class="day-col day-17"/>
+                <field name="day_18" class="day-col day-18"/>
+                <field name="day_19" class="day-col day-19"/>
+                <field name="day_20" class="day-col day-20"/>
+                <field name="day_21" class="day-col day-21"/>
+                <field name="day_22" class="day-col day-22"/>
+                <field name="day_23" class="day-col day-23"/>
+                <field name="day_24" class="day-col day-24"/>
+                <field name="day_25" class="day-col day-25"/>
+                <field name="day_26" class="day-col day-26"/>
+                <field name="day_27" class="day-col day-27"/>
+                <field name="day_28" class="day-col day-28"/>
+                <field name="day_29" class="day-col day-29"/>
+                <field name="day_30" class="day-col day-30"/>
+                <field name="day_31" class="day-col day-31"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shift_assignment_line_form" model="ir.ui.view">
+        <field name="name">shift.assignment.line.form</field>
+        <field name="model">shift.assignment.line</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết phân ca nhân viên" readonly="1">
+                <sheet>
+                    <group name="main_info">
+                        <group string="Thông tin chung">
+                            <field name="employee_id" readonly="1"/>
+                            <field name="employee_code"/>
+                            <field name="job_id" readonly="1"/>
+                            <field name="sheet_id" readonly="1"/>
+                        </group>
+                        <group string="Thống kê">
+                            <field name="off_days"/>
+                            <field name="number_work"/>
+                            <field name="month" invisible="0"/>
+                            <field name="year" invisible="0"/>
+                        </group>
+                    </group>
+                    <separator string="Lịch phân ca chi tiết trong tháng"/>
+                    <group col="3">
+                        <group>
+                            <field name="day_1"/><field name="day_2"/><field name="day_3"/>
+                            <field name="day_4"/><field name="day_5"/><field name="day_6"/>
+                            <field name="day_7"/><field name="day_8"/><field name="day_9"/><field name="day_10"/>
+                        </group>
+                        <group>
+                            <field name="day_11"/><field name="day_12"/><field name="day_13"/>
+                            <field name="day_14"/><field name="day_15"/><field name="day_16"/>
+                            <field name="day_17"/><field name="day_18"/><field name="day_19"/><field name="day_20"/>
+                        </group>
+                        <group>
+                            <field name="day_21"/><field name="day_22"/><field name="day_23"/>
+                            <field name="day_24"/><field name="day_25"/><field name="day_26"/>
+                            <field name="day_27"/><field name="day_28"/><field name="day_29"/><field name="day_30"/>
+                            <field name="day_31"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+</odoo>

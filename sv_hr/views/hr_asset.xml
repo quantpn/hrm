@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="hr_asset_view_tree" model="ir.ui.view">
+            <field name="name">Tài sản và CCDC</field>
+            <field name="model">hr.asset</field>
+            <field name="arch" type="xml">
+                <list string="Tài sản và CCDC">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="uom_id"/>
+                    <field name="model"/>
+                    <field name="serial"/>
+                    <field name="qty"/>
+                    <field name="value"/>
+                    <field name="employee_id"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="hr_asset_view_form" model="ir.ui.view">
+            <field name="name">Tài sản và CCDC</field>
+            <field name="model">hr.asset</field>
+            <field name="arch" type="xml">
+                <form string="Asset and tools">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="uom_id"/>
+                                <field name="model"/>
+                            </group>
+                            <group>
+                                <field name="serial"/>
+                                <field name="qty"/>
+                                <field name="value"/>
+                                <field name="employee_id"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter reload_on_follower="True"/>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="hr_asset_view_search" model="ir.ui.view">
+            <field name="name">search</field>
+            <field name="model">hr.asset</field>
+            <field name="arch" type="xml">
+                <search>
+                    <filter name="pic_group" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="hr_asset_action" model="ir.actions.act_window">
+            <field name="name">Tài sản và CCDC</field>
+            <field name="res_model">hr.asset</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_asset_selection" model="ir.actions.act_window">
+            <field name="name">Tài sản và CCDC</field>
+            <field name="res_model">hr.asset</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_employee_id': active_id}</field>
+        </record>
+
+    </data>
+
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+
+<odoo>
+    <record id="sv_hr_holidays_hr_leave_allocation_view_tree" model="ir.ui.view">
+        <field name="name">sv.hr.leave.allocation.view.tree</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="duration_display" position="attributes">
+                <attribute name="string">Quỹ nghỉ</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_refuse_all_allocation" model="ir.actions.server">
+        <field name="name">Từ chối tất cả</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code">
+            records.refuse_all_allocation()
+        </field>
+    </record>
+
+    <record id="hr_leave_allocation_view_form_inherit_compensatory" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.view.form.inherit.compensatory</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <field name="compensatory_rest_ids" invisible="1"/>
+                    <page string="Lịch sử tồn nghỉ bù" name="compensatory_history" invisible="not is_compensatory">
+                        <field name="compensatory_rest_ids">
+                            <list string="Lịch sử tồn nghỉ bù" editable="bottom">
+                                <field name="year" options="{'type': 'number', 'format': False}"/>
+                                <field name="rest_hours"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

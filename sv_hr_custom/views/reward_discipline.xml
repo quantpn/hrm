@@ -1,0 +1,118 @@
+<odoo>
+    <record id="view_reward_discipline_tree" model="ir.ui.view">
+        <field name="name">reward.discipline.tree</field>
+        <field name="model">reward.discipline</field>
+        <field name="arch" type="xml">
+            <list string="Khen thưởng/Kỷ luật">
+                <field name="name" optional="show"/>
+                <field name="type"/>
+                <field name="type_reward_id"/>
+                <field name="effective_date"/>
+                <field name="object"/>
+                <field name="divide_id"/>
+                <field name="employee_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="branch_id" optional="show"/>
+                <field name="division" optional="show"/>
+                <field name="value"/>
+                <field name="state"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags"
+                       options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_reward_discipline_form" model="ir.ui.view">
+        <field name="name">reward.discipline.form</field>
+        <field name="model">reward.discipline</field>
+        <field name="arch" type="xml">
+            <form string="Khen thưởng/Kỷ luật">
+                <header>
+                    <button name="cancel" string="Hủy phiếu" type="object" invisible="state in ( 'cancel')" class="btn btn-secondary" />
+                    <button name="print_decision" string="In quyết định" type="object" class="oe_highlight" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" class="oe_inline"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="state in ['approved', 'cancel']"/>
+                            <field name="type_reward_id" domain="['|', ('area', '=', type), ('area', '=', 'both')]" readonly="state in ['approved', 'cancel']" />
+                            <field name="object" readonly="state in ['approved', 'cancel']"/>
+                            <field name="divide_id" readonly="state in ['approved', 'cancel']" invisible="object == 'personal'"/>
+                            <field name="employee_id" invisible="object != 'personal'" readonly="state in ['approved', 'cancel']"/>
+                            <field name="emp_job_id" invisible="object != 'personal'" />
+                            <field name="emp_group_id" invisible="object != 'personal'" />
+                            <field name="emp_department_id" invisible="object != 'personal'" />
+                            <field name="branch_id" invisible="object != 'branch'" readonly="state in ['approved', 'cancel']"/>
+                            <field name="division" invisible="object != 'division'" readonly="state in ['approved', 'cancel']"/>
+                            <field name="department_id" invisible="object != 'department'" readonly="state in ['approved', 'cancel']"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string='Ngày tạo phiếu' readonly="1"/>
+                            <field name="effective_date" readonly="state in ['approved', 'cancel']"/>
+                            <field name="is_in_salary" readonly="state in ['approved', 'cancel']"/>
+                            <field name="value" readonly="state in ['approved', 'cancel']"/>
+                            <field name="real_value" />
+                            <field name="currency_id" invisible="1"/>
+                            <field name="reject_reason" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content"/>
+                        <field name="reward_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                        <field name="note"/>
+                        <field name="hr_note"/>
+                        <field name="ceo_note"/>
+                    </group>
+                    <notebook>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" string="Tờ trình" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_reward_discipline_search" model="ir.ui.view">
+        <field name="name">reward.discipline.search</field>
+        <field name="model">reward.discipline</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="employee_code" string="Mã nhân viên"/>
+                <field name="name"/>
+                <filter name="state_draft" string="Nháp" domain="[('state','=','draft')]"/>
+                <filter name="state_approved" string="Đã duyệt" domain="[('state','=','approved')]"/>
+                <filter name="state_cancel" string="Đã hủy" domain="[('state','=','cancel')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_employee" string="Nhân viên" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_reward_discipline" model="ir.actions.act_window">
+        <field name="name">Khen thưởng/Kỷ luật</field>
+        <field name="res_model">reward.discipline</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

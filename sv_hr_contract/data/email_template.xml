@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mail_template_expiry_reminder" model="mail.template">
+            <field name="name">Contract: Expiry Reminder</field>
+            <field name="model_id" ref="hr_contract.model_hr_contract"/>
+            <field name="subject">Contract Expiry Reminder</field>
+            <field name="email_from">{{ object.user_id.email }}</field>
+            <field name="email_to">{{ object.employee_id.work_email }}</field>
+            <field name="description">Warning about upcoming contract expiration date.</field>
+            <field name="body_html" type="html">
+                <p>Dear
+                    <span style="font-size: 20px; font-weight: bold;" t-out="object.employee_id.name or ''"/>
+                </p>
+                <p>Hợp đồng của bạn sẽ hết hạn vào
+                    <span style="font-size: 20px; font-weight: italic;" t-out="object.date_end or ''"/>
+                    Vui lòng kiểm tra và gia hạn hợp đồng!
+                </p>
+                <p>Bộ phận Nhân sự</p>
+                <p>Trân trọng.</p>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+
+        <record id="email_template_work_contract" model="mail.template">
+            <field name="name">Work Contract Email</field>
+            <field name="model_id" ref="hr_contract.model_hr_contract"/>
+            <field name="subject">Hợp đồng lao động</field>
+            <field name="body_html"><![CDATA[
+                    <p>Xin chào <t t-out="object.employee_id.name or ''"></t>,</p>
+                    <p>Đính kèm là hợp đồng lao động của bạn.</p>
+                    <p>Trân trọng,</p>
+                    <p>Phòng Nhân sự</p>]]>
+            </field>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ object.employee_id.work_email }}</field>
+            <field name="attachment_ids" eval="[(6, 0, [])]"/>
+        </record>
+
+    </data>
+</odoo>

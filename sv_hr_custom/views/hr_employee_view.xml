@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_employee_form_inherit" model="ir.ui.view">
+        <field name="name">view_employee_form_inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_email']" position="before">
+                <field name="employee_code" position="move"/>
+                <field name="old_employee_code" position="move"/>
+                <field name="job_id" string="Chức danh" required="1"/>
+                <field name="job_title_id"/>
+                <field name="level_id" />
+                <field name="division_id" position="move"/>
+                <field name="department_id" position="move"/>
+                <field name="group_id" domain="[('id', 'in', available_group_ids)]"/>
+                <field name="position_ids" widget="many2many_tags"/>
+            </xpath>
+
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="onboard_time" required="1"/>
+                <field name="mobile_phone" position="move"/>
+                <field name="work_email" position="move"/>
+                <field name="birthday" position="move"/>
+                <field name="identification_id" position="move"/>
+                <field name="household_id"/>
+                <field name="work_status"/>
+                <field name="day_off" groups="base.group_system"/>
+                <field name="parent_id" domain="[('work_status', '=', 'working')]"  string="Quản lý trực tiếp" />
+                <field name="coach_id" domain="[('work_status', '=', 'working')]"  string="Quản lý cấp trên" />
+            </xpath>
+            <xpath expr="//field[@name='identification_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='birthday']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="attributes">
+                <attribute name="string">Mail công ty</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='job_title']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='job_title']" position="attributes">
+                <attribute name="string">Chức vụ</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='skills_resume']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='skills_resume']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='marital']" position="after">
+                <field name="count_children" />
+                <field name="children_ids" >
+                    <list editable="bottom">
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="gender"/>
+                        <field name="birth_certificate_ids" string="GKS" widget="many2many_binary"/>
+                    </list>
+                </field>
+            </xpath>
+            <xpath expr="//field[@name='marital']" position="attributes">
+                <attribute name="required">0</attribute>
+            </xpath>
+
+
+            <xpath expr="//notebook/page[3]" position="after">
+                <page name="social_insurance" string="Bảo hiểm xã hội">
+                    <group col="2">
+                        <group string="Thông tin bảo hiểm xã hội">
+                            <field name="sv_social_insurance_id"/>
+                            <field name="insurance_code"/>
+                            <field name="insurance_join_date"/>
+                            <field name="registered_hospital_id"/>
+                            <field name="insurance_status"/>
+                        </group>
+                        <group string="Thông tin trả sổ">
+                            <field name="return_status"/>
+                            <field name="return_date"/>
+                            <field name="return_file"/>
+                        </group>
+                    </group>
+                    <group string="Quá trình BHXH">
+                            <field name="sv_social_insurance_ids" nolabel="1">
+                                <list create="0" edit="0" default_order="id desc">
+                                    <field name="name"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="plan_id"/>
+                                    <field name="adjustment_type"/>
+                                    <field name="job_id"/>
+                                    <field name="area_code"/>
+                                    <field name="insurance_salary"/>
+
+                                </list>
+                            </field>
+                        </group>
+                    <group string="Thông tin trả tờ rơi">
+                            <field name="sv_social_insurance_attachment_ids" nolabel="1">
+                                <list default_order="date desc, id desc">
+                                    <field name="date"/>
+                                    <field name="file_attached" widget="binary" filename="filename"/>
+                                    <field name="filename" invisible="1"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </group>
+                </page>
+                <page  name="other_insurance" string="Bảo hiểm sức khỏe">
+                    <group string="Thông tin bảo hiểm sức khỏe">
+                        <group>
+                            <field name="insurance_other_name"/>
+                            <field name="insurance_other_status"/>
+                            <field name="insurance_other_object"/>
+                        </group>
+                        <group>
+                            <field name="insurance_other_package_int"/>
+                            <field name="insurance_other_start"/>
+                            <field name="insurance_other_end"/>
+                        </group>
+                    </group>
+                    <group string="Người thân tham gia">
+                        <field name="relative_ids" nolabel="1">
+                            <list editable="bottom" default_order="id desc">
+                                <field name="name"/>
+                                <field name="identify_number"/>
+                                <field name="birth_date"/>
+                                <field name="gender"/>
+                                <field name="relationship"/>
+                                <field name="package_int"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="object"/>
+                                <field name="phone"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+                <page name="contract_history" string='Lịch sử hợp đồng'>
+                    <field name="contract_ids" nolabel="1" readonly="True">
+                            <list default_order="date_start desc, id desc">
+                                <field name="name"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="contract_type_id"/>
+                                <field name="state"/>
+                                <field name="create_uid" string="Người đề xuất"/>
+                            </list>
+                        </field>
+                </page>
+                <page name="contract_salary_history" string='Lịch sử tổng thu nhập'>
+                    <field name="salary_history_ids" nolabel="1" editable="bottom" create="false" edit="false">
+                            <list editable="bottom" create="0" >
+<!--                                <field name="contract_id"/>-->
+<!--                                <field name="contract_type_id"/>-->
+                                <field name="name" readonly="1"/>
+                                <field name="adjust_date" readonly="1"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <field name="wage"/>
+                                <field name="performance_salary"/>
+                                <field name="shift_meal_allowance"/>
+                                <field name="fuel_allowance"/>
+                                <field name="phone_allowance"/>
+                                <field name="travel_allowance"/>
+                                <field name="performance_bonus"/>
+                                <field name="negotiable_income" class="bold-field" style="font-weight:bold;"/>
+                                <field name="computer_allowance"/>
+                                <field name="tools_allowance"/>
+                                <field name="concurrent_allowance"/>
+                                <field name="special_allowance"/>
+                                <field name="cashier_allowance"/>
+                                <field name="overtime_allowance"/>
+                                <field name="accommodation_allowance"/>
+                                <field name="road_allowance"/>
+                                <field name="night_shift_allowance"/>
+                                <field name="other_one_allowance"/>
+                                <field name="other_two_allowance"/>
+                                <field name="other_three_allowance"/>
+                                <field name="total_salary" readonly="1" class="bold-field" style="font-weight:bold;"/>
+                                <field name="attachment_ids" widget="many2many_binary"/>
+                            </list>
+                        </field>
+                </page>
+                <page name="working_process" string='Quá trình làm việc'>
+                    <field name="working_process_ids" nolabel="1" editable="bottom" create="false" edit="false">
+                            <list default_order="effective_date desc, id desc">
+                                <field name="transfer_id" optional="hide"/>
+                                <field name="job_id"/>
+                                <field name="position_ids" widget="many2many_tags" optional="show"/>
+                                <field name="group_id"/>
+                                <field name="department_id"/>
+                                <field name="division_id"/>
+                                <field name="area_category_id"/>
+                                <field name="level_id"/>
+                                <field name="work_assignment" optional="show"/>
+                                <field name="name"/>
+                                <field name="type"/>
+                                <field name="content"/>
+                                <field name="effective_date"/>
+                                <field name="expiration_date"/>
+                            </list>
+                        </field>
+                </page>
+                <page name="work_status_history_page" string='Lịch sử tình trạng nhân viên' groups="base.group_system">
+                    <field name="work_status_history_ids" nolabel="1" editable="bottom" create="false">
+                            <list>
+<!--                                <field name="effective_date"/>-->
+<!--                                <field name="old_work_status"/>-->
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="new_work_status"/>
+                            </list>
+                        </field>
+                </page>
+                <page name="working_process" string='Quá trình nghỉ'>
+                    <field name="off_process_ids" nolabel="1">
+                            <list default_order="start_date desc, id desc" delete="True" create="False" edit="False">
+                                <field name="employee_id" column_invisible="1"/>
+                                <field name="leave_id" column_invisible="1"/>
+                                <field name="leave_type_id"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="number_of_days"/>
+                                <field name="name"/>
+                            </list>
+                        </field>
+                </page>
+                <page name="reward" string="Khen thưởng kỷ luật">
+                    <group>
+                        <field name="reward_discipline" nolabel="1">
+                            <list default_order="id desc">
+                                <field name="name"/>
+                                <field name="type"/>
+                                <field name="content"/>
+                                <field name="effective_date" optional="hide"/>
+                                <field name="value"/>
+                                <field name="state" optional="hide"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+                <page name="child_family_ids" string="Thuế TNCN">
+                    <group string="Thông tin thuế">
+                        <group>
+                            <field name="tax_employee"/>
+                        </group>
+                        <group>
+                            <field name="count_child"/>
+                        </group>
+                    </group>
+                    <group string="Thông tin người phụ thuộc">
+                        <field name="child_family_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="name" required="1"/>
+                                <field name="date"/>
+                                <field name="gender"/>
+                                <field name="tax_code"/>
+                                <field name="id_card"/>
+                                <field name="relationship"/>
+                                <field name="number_birth_cer"/>
+                                <field name="book"/>
+                                <field name="city_place_of_birth"/>
+                                <field name="ward_place_of_birth"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="other_attachment_ids" widget="many2many_binary"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+                <page name="assets" string="Tài sản và CCDC">
+                    <field name="hr_asset_ids" domain="[('employee_id', '=', False)]">
+                        <list editable="bottom">
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="uom_id"/>
+                            <field name="model"/>
+                            <field name="serial"/>
+                            <field name="qty"/>
+                            <field name="value"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </page>
+
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employee View -->
+    <record id="invisible_tab_payroll_hr_employee_view_form" model="ir.ui.view">
+        <field name="name">invisible.tab.payroll.hr.employee.view.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_form"/>
+        <field name="priority" eval="10"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_payroll']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_gamification.hr_hr_employee_view_form" model="ir.ui.view">
+            <field name="active" eval="False"/>
+        </record>
+
+</odoo>

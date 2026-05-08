@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="sv_health_insurance_form_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.health.insurance.form</field>
+            <field name="model">sv.health.insurance</field>
+            <field name="arch" type="xml">
+                <form string="Tăng/ giảm/ điều chỉnh BHXH">
+                    <header>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="insurance_name" />
+                        </group>
+
+                        <group col="2">
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="employee_id"/>
+                                <field name="insurance_status"/>
+                                <field name="insurance_object"/>
+                            </group>
+                            <group>
+                                <field name="package"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="information_relative" string="Người thân tham gia">
+                                <group>
+                                    <field name="relative_ids" nolabel="1">
+                                        <list editable="bottom">
+                                            <field name="name"/>
+                                            <field name="birth_date"/>
+                                            <field name="gender"/>
+                                            <field name="relationship"/>
+                                            <field name="package"/>
+                                            <field name="start_date"/>
+                                            <field name="end_date"/>
+                                            <field name="object"/>
+                                            <field name="phone"/>
+                                        </list>
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="sv_health_insurance_tree_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.health.insurance.tree</field>
+            <field name="model">sv.health.insurance</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="employee_id"/>
+                    <field name="name"/>
+                    <field name="insurance_name"/>
+                    <field name="insurance_status"/>
+                    <field name="insurance_object"/>
+                    <field name="package"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="sv_health_insurance_search" model="ir.ui.view">
+            <field name="name">sv.health.insurance.search</field>
+            <field name="model">sv.health.insurance</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="employee_id" string="Nhân viên"/>
+                    <field name="employee_code" string="Mã nhân viên"/>
+                    <field name="name"/>
+                    <filter name="expired" string="Đã quá hạn"
+                        domain="[('end_date', '&lt;', (context_today() + relativedelta(hours=7)).strftime('%Y-%m-%d')), ('state', '=', 'open')]"/>
+
+                </search>
+            </field>
+        </record>
+
+        <record id="sv_health_insurance_act_window" model="ir.actions.act_window">
+            <field name="name">Tăng/ giảm/ điều chỉnh BHSK</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sv.health.insurance</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="sv_health_insurance_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_close_all_health_insurance" model="ir.actions.server">
+            <field name="name">Đóng phiếu đã chọn</field>
+            <field name="model_id" ref="sv_hr_custom.model_sv_health_insurance"/>
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="sv_hr_custom.model_sv_health_insurance"/>
+            <field name="binding_type">action</field>
+            <field name="code">records.close_all()</field>
+        </record>
+
+        <record id="action_update_emp_insurance_infor" model="ir.actions.server">
+            <field name="name">Cập nhật thông tin nhân viên</field>
+            <field name="model_id" ref="sv_hr_custom.model_sv_social_insurance"/>
+            <field name="state">code</field>
+            <field name="binding_model_id" ref="sv_hr_custom.model_sv_social_insurance"/>
+            <field name="binding_type">action</field>
+            <field name="code">records.update_emp_all()</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="res_country_ward_tree_view" model="ir.ui.view">
+            <field name="name">res.country.ward.tree</field>
+            <field name="model">res.country.ward</field>
+            <field name="arch" type="xml">
+                <list string="Xã/Phường" editable="bottom">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="state_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="res_country_ward_act_window" model="ir.actions.act_window">
+            <field name="name">Xã/Phường</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.country.ward</field>
+            <field name="view_mode">list</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

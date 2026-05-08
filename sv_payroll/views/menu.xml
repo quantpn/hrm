@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_payroll.menu_hr_payroll_payslips" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_salary_data"
+              name="Dữ liệu tính lương"
+              parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"
+              sequence="90"/>
+        <menuitem id="menu_salary_rank_category"
+                  name="Danh mục cấp bậc lương"
+                  parent="menu_salary_data" action="action_salary_rank_category" groups="base.group_system"
+                  sequence="1"/>
+        <menuitem id="menu_business_salary" name="Lương NVKD" parent="menu_salary_data" sequence="2"/>
+            <menuitem id="menu_kpi_complete_rate" name="Tỷ lệ hoàn thành KPI" parent="menu_business_salary"
+                      action="action_kpi_complete_rate" sequence="2"/>
+            <menuitem id="menu_action_employee_performance_salary" name="Bảng lương hiệu suất nhân viên KD" parent="menu_business_salary"
+                      action="action_employee_performance_salary" sequence="5"/>
+            <menuitem id="menu_monthly_salary" name="Bảng lương import" parent="menu_business_salary" action="action_monthly_salary" sequence="7"/>
+            <menuitem id="menu_monthly_salary_allowance" name="Bảng lương import phụ cấp" parent="menu_business_salary"
+                      action="action_monthly_salary_allowance" sequence="8"/>
+            <menuitem id="menu_monthly_salary_reward" name="Bảng lương import thưởng" parent="menu_business_salary"
+                      action="action_monthly_salary_reward" sequence="10"/>
+            <menuitem id="menu_monthly_salary_minus" name="Bảng lương import truy thu" parent="menu_business_salary"
+                      action="action_monthly_salary_minus" sequence="12"/>
+
+
+        <menuitem id="menu_office_salary" name="Lương NVVP" parent="menu_salary_data" sequence="3"/>
+            <menuitem id="menu_office_kpi_complete_rate"
+                      name="Tỷ lệ hoàn thành KPI"
+                      parent="menu_office_salary"
+                      action="action_kpi_complete_rate_office"
+                      sequence="1"/>
+            <menuitem id="menu_action_employee_performance_salary_office"
+                      name="Bảng lương hiệu suất nhân viên VP"
+                      parent="menu_office_salary"
+                      action="action_employee_performance_salary_office"
+                      sequence="3"/>
+            <menuitem id="menu_monthly_salary_office" name="Bảng lương import (Văn Phòng)" parent="menu_office_salary"
+                      action="action_monthly_salary_office" sequence="5"/>
+            <menuitem id="menu_monthly_salary_allowance_office" name="Bảng lương import phụ cấp (Văn Phòng)" parent="menu_office_salary"
+                      action="action_monthly_salary_allowance_office" sequence="8"/>
+<!--            <menuitem id="menu_monthly_salary_reward_office" name="Bảng lương import thưởng (Văn Phòng)" parent="menu_office_salary"-->
+<!--                      action="action_monthly_salary_reward_office" sequence="10"/>-->
+            <menuitem id="menu_monthly_salary_minus_office" name="Bảng lương import truy thu (Văn Phòng)" parent="menu_office_salary"
+                      action="action_monthly_salary_minus_office" sequence="12"/>
+            <menuitem id="menu_reward_rank_category" name="Danh mục cấp bậc thưởng"
+                  parent="menu_office_salary" action="action_reward_rank_category" groups="base.group_system" sequence="14"/>
+            <menuitem id="menu_action_employee_performance_rank_office" name="Bảng thưởng hiệu suất nhân viên (Văn Phòng)"
+                      parent="menu_office_salary" action="action_employee_performance_rank_office" sequence="15"/>
+            <menuitem id="menu_action_monthly_reward_office" name="Thưởng doanh số" parent="menu_office_salary"
+                      action="action_monthly_reward_office" sequence="18"/>
+
+
+        <menuitem id="menu_inventory_salary" name="Lương NV Kho" parent="menu_salary_data" sequence="5"/>
+            <menuitem id="menu_inventory_kpi_complete_rate"
+                      name="Tỷ lệ hoàn thành KPI"
+                      parent="menu_inventory_salary"
+                      action="action_kpi_complete_rate_inventory"
+                      sequence="1"/>
+            <menuitem id="menu_action_employee_performance_salary_inventory"
+                      name="Bảng lương hiệu suất nhân viên Kho" parent="menu_inventory_salary"
+                      action="action_employee_performance_salary_inventory" sequence="3"/>
+            <menuitem id="menu_monthly_salary_inventory" name="Bảng lương import (Kho)" parent="menu_inventory_salary"
+                      action="action_monthly_salary_inventory" sequence="5"/>
+            <menuitem id="menu_monthly_salary_allowance_inventory" name="Bảng lương import phụ cấp (Kho)" parent="menu_inventory_salary"
+                      action="action_monthly_salary_allowance_inventory" sequence="8"/>
+            <menuitem id="menu_monthly_salary_reward_inventory" name="Bảng lương import thưởng (Kho)" parent="menu_inventory_salary"
+                      action="action_monthly_salary_reward_inventory" sequence="10"/>
+            <menuitem id="menu_monthly_salary_minus__inventory" name="Bảng lương import truy thu (Kho)" parent="menu_inventory_salary"
+                      action="action_monthly_salary_minus_inventory" sequence="12"/>
+
+        <menuitem id="menu_seniority_salary_reward" name="Thưởng cuối năm" parent="menu_salary_data" action="action_seniority_salary_reward" sequence="7"/>
+
+    <menuitem id="menu_insurance_premium_rate" name="Tỷ lệ đóng bảo hiểm" parent="hr_work_entry_contract_enterprise.menu_hr_payroll_configuration" action="action_insurance_premium_rate" sequence="8"/>
+
+    <record id="hr_payroll.menu_report_payroll" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="hr_payroll.menu_hr_payroll_headcount_action" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="hr_payroll.menu_hr_work_entry_report" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>
