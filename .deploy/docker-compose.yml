@@ -1,4 +1,4 @@
-name: vdx-dev-odoo
+name: vdx-dev-odoo-hrm-package
 services:
     db:
         image: postgres:17
@@ -13,7 +13,7 @@ services:
         networks:
             - backend
         ports:
-            - 5432:5432
+            - 5460:5432
         restart: always
         secrets:
             - postgres_password
@@ -27,8 +27,8 @@ services:
             PORT: 5432
             USER: odoo
         ports:
-            - 8069:8069
-            - 8072:8072
+            - 8055:8069
+            - 8056:8072
         volumes:
             - ../:/mnt/custom-addons
             - ./etc:/etc/odoo
