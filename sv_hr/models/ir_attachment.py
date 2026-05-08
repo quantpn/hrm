@@ -2,12 +2,10 @@
 # pylint: disable=super-with-arguments
 import logging
 import os
-
 import werkzeug
-
 from odoo import models
 from odoo.http import Stream, root, request
-from odoo.tools import config
+from odoo.tools import config, SQL
 
 _logger = logging.getLogger(__name__)
 
@@ -25,7 +23,6 @@ class IrAttachment(models.Model):
             etag=self.checksum,
             public=self.public,
         )
-
         if self.store_fname:
             stream.type = 'path'
             stream.path = werkzeug.security.safe_join(
@@ -36,7 +33,6 @@ class IrAttachment(models.Model):
             stat = os.stat(stream.path)
             stream.last_modified = stat.st_mtime
             stream.size = stat.st_size
-
         elif self.db_datas:
             stream.type = 'data'
             stream.data = self.raw
@@ -44,9 +40,6 @@ class IrAttachment(models.Model):
             stream.size = len(stream.data)
 
         elif self.url:
-            # When the URL targets a file located in an addon, assume it
-            # is a path to the resource. It saves an indirection and
-            # stream the file right away.
             static_path = root.get_static_file(
                 self.url,
                 host=request.httprequest.environ.get('HTTP_HOST', '')
@@ -56,12 +49,10 @@ class IrAttachment(models.Model):
             else:
                 stream.type = 'url'
                 stream.url = self.url
-
         else:
             stream.type = 'data'
             stream.data = b''
             stream.size = 0
-
         return stream
 
     def fetch(self, field_names):
@@ -69,3 +60,26 @@ class IrAttachment(models.Model):
             return super().fetch(field_names)
         except Exception:
             return super(IrAttachment, self.sudo()).fetch(field_names)
+
+    def init(self):
+        try:
+            super().init()
+        except Exception:  # pylint: disable=broad-except
+            self.env.cr.rollback()
+            try:
+                self.env.cr.execute("CREATE EXTENSION IF NOT EXISTS unaccent;")
+                self.env.cr.execute("""
+                    CREATE OR REPLACE FUNCTION public.unaccent(text)
+                    RETURNS text AS '$libdir/unaccent', 'unaccent_dict'
+                    LANGUAGE c IMMUTABLE STRICT;
+                """)
+                super().init()
+            except Exception:  # pylint: disable=broad-except
+                self.env.cr.rollback()
+                if self.env.registry.has_trigram:
+                    query = SQL('''
+                        CREATE INDEX IF NOT EXISTS ir_attachment_index_content_applicant_trgm_idx
+                        ON ir_attachment USING gin (index_content gin_trgm_ops)
+                        WHERE res_model = 'hr.applicant'
+                    ''')
+                    self.env.cr.execute(query)

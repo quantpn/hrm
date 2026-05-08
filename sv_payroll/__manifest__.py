@@ -36,6 +36,6 @@
         'wizard/wizard_report_attendances.xml',
     ],
 
-    'installable': True,
+    'installable': False,
     'license': 'LGPL-3',
 }
