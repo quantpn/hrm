@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_shoma_general" model="ir.module.category">
+        <field name="name">Các quyền chung</field>
+        <field name="sequence">190</field>
+    </record>
+
+    <record id="group_create_edit_partner" model="res.groups">
+        <field name="name">Tạo sửa đối tác</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="category_id" ref="shoma_base.module_shoma_general"/>
+    </record>
+
+    <record id="group_create_edit_product" model="res.groups">
+        <field name="name">Tạo sửa sản phẩm</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="category_id" ref="shoma_base.module_shoma_general"/>
+    </record>
+
+
+</odoo>

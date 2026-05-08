@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <template id="official_contract_word_template">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.html_container">
+                    <t t-call="web.external_layout">
+                        <div class="page vietnamese-font">
+                            <div class="text-center fw-bold mt-2">
+                                <h4 class="fw-bold">
+                                    CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                </h4>
+                                <p>
+                                    Độc lập - Tự do - Hạnh phúc
+                                </p>
+                            </div>
+                            <p class="text-end">TP.HCM, ngày ... tháng ... năm 2025</p>
+
+                            <div class="fw-bold text-center">
+                                <h3 class="fw-bold">HỢP ĐỒNG LAO ĐỘNG</h3>
+                            </div>
+                            <div class="fst-italic">
+                                <p class="text-center">Số:
+                                    <span t-field="o.name"/>
+                                </p>
+                                <t t-set="day" t-value="datetime.datetime.now().strftime('%d')"/>
+                                <t t-set="month" t-value="datetime.datetime.now().strftime('%m')"/>
+                                <t t-set="year" t-value="datetime.datetime.now().strftime('%Y')"/>
+                                <p class="text-start">Hôm nay, ngày
+                                    <t t-esc="day"/>
+                                    tháng
+                                    <t t-esc="month"/>
+                                    năm
+                                    <t t-esc="year"/>
+                                    Tại Công ty Cổ phần Thương mại Savani
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-start">
+                                    Chúng tôi gồm:
+                                </p>
+
+                                <table class="table table-striped">
+                                    <tr class="text-start">
+                                        <th class="fw-bold">Người sử dụng lao động</th>
+                                        <td>:</td>
+                                        <th class="fw-bold">CÔNG TY CỔ PHẦN THƯƠNG MẠI Savani</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Địa chỉ</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">Lô 1-1, Đường M14, Cụm 1, KCN Tân Bình mở rộng, Phường
+                                            Bình
+                                            Hưng, Quận Bình Tân,
+                                            TP. HCM
+                                        </td>
+                                    </tr>
+
+                                    <tr class="">
+                                        <td>Mã số thuế</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">0105950400</td>
+                                    </tr>
+
+                                    <tr class="">
+                                        <td>Đại diện</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">Ông NGUYỄN QUỐC HẢI</td>
+                                    </tr>
+
+                                    <tr class="">
+                                        <td>Chức danh</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">Phó Tổng Giám đốc</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sau đây gọi là “Bên A” hoặc “Công ty"</td>
+                                    </tr>
+                                    <tr class="fw-bold">
+                                        <td>Và một bên là:</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Người lao động</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sinh ngày</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.birthday"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Số CCCD</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.identification_id"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cấp ngày</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.date_provide"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nơi cấp</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.area_provide"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Địa chỉ thường trú</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.address_now"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Số điện thoại</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.private_phone"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div>
+                                <p>Sau đây gọi là “Bên B” hoặc “Người lao động”</p>
+                                <p>
+                                    Công ty và Người lao động (gọi chung là “Các bên” và gọi riêng là “Bên”) thỏa
+                                    thuận
+                                    ký
+                                    kết Hợp đồng lao động này (“Hợp đồng”) và cam kết thực hiện những điều khoản
+                                    sau:
+                                </p>
+                                <div class="term_of_use">
+                                    <p class="fw-bold">
+                                        Điều 1:Điều khoản chung
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>1.1 Loại HĐLĐ:Hợp đồng chính thức</p>
+                                        <p>1.2 Thời hạn HĐLĐ: 12 tháng và tự động gia hạn đến khi có văn bản thông báo
+                                            thay
+                                            thế, quyết định cho thôi việc, đơn xin nghỉ việc.
+                                        </p>
+                                        <p>Địa điểm làm việc: Lô 1-1, Đường M14, Cụm 1, Khu công nghiệp Tân Bình mở
+                                            rộng,
+                                            Phường Bình Hưng, Quận Bình Tân, TP. HCM
+                                        </p>
+                                        <p>1.4 Bộ phận công tác:
+                                            <span t-field="o.department_id.name"/>
+                                            <br>Chức danh chuyên môn (vị trí công tác):
+                                                <span t-field="o.job_id.name"></span>
+                                            </br>
+                                        </p>
+                                        <p>1.5 Nhiệm vụ/công việc: Theo sự phân công của cấp quản lý và Ban lãnh đạo
+                                            Công ty.
+                                            Dựa theo thực tế tình hình hoạt động, kinh doanh của Công ty, công việc phải
+                                            làm có
+                                            thể được điều chỉnh dựa theo các quy chế, quyết định của Công ty hoặc phân
+                                            công công
+                                            việc của Cấp quản lý/cấp trên trực tiếp cho Người lao động. Khi đó, các văn
+                                            bản phân
+                                            công công việc/phiếu giao việc/KPI/Email hoặc bất cứ hình thức giao việc nào
+                                            khác
+                                            được cấp quản lý/cấp trên trực tiếp và Người lao động xác nhận sẽ được coi
+                                            là nhiệm
+                                            vụ, công việc phải làm của Người lao động và là một phần không tách rời của
+                                            Hợp đồng
+                                            lao động này.
+                                        </p>
+                                    </div>
+
+                                    <p class="fw-bold">
+                                        Điều 2: Chế độ làm việc
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>
+                                            2.1 Thời gian làm việc:
+                                        </p>
+                                        <p>
+                                            Thời gian làm việc:Thời gian làm việc căn cứ theo tính chất công việc cụ thể
+                                            của
+                                            từ ca
+                                            làm việc và từng bộ phận cụ thể.
+                                        </p>
+                                        <p>
+                                            2.2 Do tính chất công việc, nhu cầu kinh doanh hay nhu cầu của tổ chức/bộ
+                                            phận,
+                                            Công ty
+                                            có thể cho áp dụng thời gian làm việc linh hoạt. Trong trường hợp Người lao
+                                            động
+                                            được áp
+                                            dụng thời gian làm việc linh hoạt, thì Người lao động có thể không tuân thủ
+                                            lịch
+                                            làm
+                                            việc cố định bình thường mà thực hiện theo lịch làm việc linh hoạt, nhưng
+                                            vẫn
+                                            phải đảm
+                                            bảo đủ số giờ làm việc theo quy định.
+                                        </p>
+                                    </div>
+
+
+                                    <p class="fw-bold">
+                                        Điều 3:Nghĩa vụ và quyền lợi của người lao động
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>3.1 Nghĩa vụ</p>
+                                        <div class="ms-3">
+                                            <p>
+                                                a) Thực hiện công việc với sự tận tâm, tận lực và mẫn cán, đảm bảo hoàn
+                                                thành
+                                                công
+                                                việc
+                                                đúng hạn với hiệu quả cao nhất theo sự phân công, điều hành của Cấp trên
+                                                trực
+                                                tiếp
+                                                và/hoặc Ban Giám đốc trong Công ty;
+                                            </p>
+                                            <p>
+                                                b) Hoàn thành công việc được Cấp trên trực tiếp/Ban Giám đốc Công ty
+                                                giao,
+                                                tuân
+                                                thủ
+                                                theo Hợp đồng này và tất cả các phụ lục, sửa đổi, bổ sung Hợp đồng này
+                                                (nếu
+                                                có);
+                                            </p>
+                                            <p>
+                                                c) Chấp hành nghiêm túc nội quy lao động, các quy chế, quy định, chính
+                                                sách, kỷ
+                                                luật
+                                                lao động và các quy định an toàn lao động, phòng chống cháy nổ, vệ sịnh
+                                                môi
+                                                trường
+                                                do Công ty ban hành tại từng thời điểm;
+                                            </p>
+                                            <p>
+                                                d) Thực hiện công việc đúng Quy trình, Quy định, yêu cầu làm việc đã
+                                                được
+                                                Công
+                                                ty
+                                                đào
+                                                tạo và/ hoặc công bố;
+                                            </p>
+                                            <p>
+                                                e) Tham dự đầy đủ, nhiệt tình các buổi huấn luyện, đào tạo, hội thảo do
+                                                Bộ
+                                                phận
+                                                hoặc
+                                                Công ty tổ chức;
+                                            </p>
+                                            <p>
+                                                f) Thực hiện đúng cam kết trong Hợp đồng lao động và các thỏa thuận bằng
+                                                văn
+                                                bản
+                                                khác
+                                                với Công ty;
+                                            </p>
+                                            <p>
+                                                g) Người lao động có nghĩa vụ trả thuế thu nhập cá nhân phát sinh từ
+                                                tiền
+                                                lương
+                                                và
+                                                các
+                                                khoản có tính chất tiền lương bằng tiền hoặc không bằng tiền của Người
+                                                lao
+                                                động
+                                                do
+                                                Công ty thanh h) toán theo quy định của Luật thuế thu nhập cá nhân hiện
+                                                hành
+                                                của
+                                                Việt Nam. Công ty sẽ khấu trừ thuế thu nhập cá nhân trên các khoản thu
+                                                nhập
+                                                này
+                                                của
+                                                Người lao động để trả cho cơ quan thuế trước khi thanh toán cho Người
+                                                lao
+                                                động;
+                                            </p>
+                                            <p>
+                                                i) Bảo vệ tài sản của Công ty và tài sản được Công ty giao cho Người lao
+                                                động
+                                                kiểm
+                                                soát, quản lý, sử dụng (bao gồm và không giới hạn: máy móc, thiết bị, đồ
+                                                dùng,
+                                                tài
+                                                liệu điện tử, văn bản…). Nếu làm mất, hoặc làm hư hỏng tài sản thì phải
+                                                chịu
+                                                trách
+                                                nhiệm bồi thường. Trong quá trình làm việc nếu Người lao động có các
+                                                hành vi
+                                                dẫn
+                                                đến
+                                                việc gây thiệt hại đến uy tín, tài sản của Công ty và các tài sản khác
+                                                mà
+                                                Công
+                                                ty
+                                                giao thì Người lao động phải có trách nhiệm bồi thường cho những thiệt
+                                                hại
+                                                do
+                                                mình
+                                                gây ra;
+                                            </p>
+                                            <p>
+                                                j) Bảo mật thông tin, bí mật công nghệ, bí mật kinh doanh của Công ty.
+                                                Trong
+                                                trường
+                                                hợp
+                                                Người lao động vi phạm quy định về Bảo mật thông tin, bí mật kinh doanh,
+                                                bí
+                                                mật
+                                                công
+                                                nghệ, xâm phạm quyền sở hữu trí tuệ, hoặc có hành vi gây thiệt hại
+                                                nghiêm
+                                                trọng
+                                                hoặc
+                                                đe dọa gây thiệt hại nghiêm trọng về tài sản, lợi ích của Công ty, Người
+                                                lao
+                                                động có
+                                                thể bị xử lý kỷ luật theo quy định của Nội quy lao động. Ngoài ra, nếu
+                                                hành
+                                                vi
+                                                vi
+                                                phạm đó gây thiệt hại vật chất cho Công ty, Người lao động còn có nghĩa
+                                                vụ
+                                                bồi
+                                                thường thiệt hại cho Công ty theo quy định của pháp luật;
+                                            </p>
+                                            <p>
+                                                k) Trả lại Công ty các thiết bị, dụng cụ, tài liệu, dữ liệu và các tài
+                                                sản
+                                                khác
+                                                của
+                                                Công ty khi chấm dứt Hợp đồng Lao động;
+                                            </p>
+                                            <p>
+                                                l) Người lao động đồng ý, cam đoan và cam kết rằng Người lao động không
+                                                sở
+                                                hữu,
+                                                quản lý
+                                                hoặc làm việc, dù gián tiếp hay trực tiếp, cho bất kỳ bên thứ ba nào
+                                                hoặc
+                                                thực
+                                                hiện
+                                                bất kỳ công việc gì mâu thuẫn lợi ích với Công ty; và Thực hiện các
+                                                nghĩa vụ
+                                                khác
+                                                theo Hợp đồng này, phụ lục sửa đổi, bổ sung Hợp đồng này (nếu có), quy
+                                                chế,
+                                                quy
+                                                định
+                                                của Công ty và quy định của Pháp luật.
+                                            </p>
+                                        </div>
+                                        <p>
+                                            3.2 Quyền lợi
+                                        </p>
+                                        <div class="ms-3">
+                                            <p>1. Phương tiện đi lại làm việc: Theo quy định của Công ty</p>
+                                            <p>2. Mức lương cơ bản là: Mức lương theo thang bảng lương hiện hành tại
+                                                từng
+                                                thời
+                                                điểm.
+                                                Mức hiện
+                                                hành là: 5.310.000 đồng/tháng.
+                                                <br>Mức lương này đã bao gồm các khoản trích nộp bảo hiểm (BHXH, BHYT,
+                                                    BHTN,
+                                                    BHTNLĐ
+                                                    –
+                                                    BNN) theo quy định của Nhà nước
+                                                </br>
+                                            </p>
+                                            <p>
+                                                3. Phương thức trả lương: Tiền mặt hoặc chuyển khoản
+                                            </p>
+                                            <p>
+                                                4. Chế độ nâng lương: Theo chính sách đãi ngộ của công ty
+                                            </p>
+                                            <p>
+                                                5. Trang bị bảo hộ lao động: Công ty cấp phát đồng phục
+                                            </p>
+                                            <p>
+                                                6. Chế độ nghỉ ngơi : theo chế độ hiện hành của Nhà nuớc và Quy định về
+                                                chế
+                                                độ
+                                                nghỉ
+                                                ngơi của công ty:
+                                                <br>
+                                                    - Nghỉ hàng tuần: 1 ngày (Chủ nhật trong tuần).
+                                                </br>
+                                                <br>
+                                                    - Nghỉ hàng năm: Những nhân viên được ký Hợp đồng chính thức và có
+                                                    thâm
+                                                    niên
+                                                    công
+                                                    tác
+                                                    12 tháng thì sẽ được nghỉ phép năm có hưởng lương (01 ngày phép/01
+                                                    tháng, 12
+                                                    ngày
+                                                    phép/01 năm). Nhân viên có thâm niên làm việc dưới 12 tháng thì thời
+                                                    gian
+                                                    nghỉ
+                                                    hằng năm
+                                                    được tính theo tỷ lệ tương ứng với số thời gian làm việc.
+                                                </br>
+                                                <br>
+                                                    - Nghỉ ngày Lễ: Các ngày nghỉ Lễ pháp định. Các ngày nghỉ lễ nếu
+                                                    trùng
+                                                    với
+                                                    ngày
+                                                    Chủ nhật
+                                                    thì sẽ được nghỉ bù vào ngày trước hoặc ngày kế tiếp tùy theo tình
+                                                    hình
+                                                    cụ
+                                                    thể
+                                                    mà Ban lãnh
+                                                    đạo Công ty sẽ chỉ đạo trực tiếp.
+                                                </br>
+                                            </p>
+
+                                            <p>
+                                                7. Chế độ bảo hiểm
+                                                <br>
+                                                    Loại hình bảo hiểm: BHXH - BHYT - BHTN - BHTNLĐ – BNN
+                                                </br>
+                                                <br>
+                                                    - Mức đóng bảo hiểm: Mức đóng được tính dựa trên mức lương theo
+                                                    HĐLĐ.
+                                                </br>
+                                            </p>
+                                            <p>
+                                                8. Chế độ đào tạo: Tham gia các khóa đào tạo bắt buộc của Công ty.
+                                                Trường
+                                                hợp
+                                                được
+                                                tham
+                                                gia
+                                                các khóa đào tạo đặc biệt sẽ ký Thỏa thuận đào tạo riêng.
+                                            </p>
+                                            <p>
+                                                9. Các chế độ đãi ngộ: được hưởng các chế độ theo qui định ban hành
+                                                trong
+                                                chính
+                                                sách
+                                                đãi ngộ
+                                                của công ty.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <p class="fw-bold">
+                                        Điều 4: Nghĩa vụ và quyền hạn của người sử dụng lao động
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>
+                                            4.1 Nghĩa vụ
+                                        </p>
+                                        <div class="ms-3">
+                                            <div class="ms-4">
+                                                <p>
+                                                    a) Thực hiện đầy đủ những điều kiện cần thiết đã cam kết trong Hợp
+                                                    đồng
+                                                    lao
+                                                    động để
+                                                    người lao động đạt hiệu quả công việc cao. Bảo đảm việc làm cho
+                                                    người
+                                                    lao
+                                                    động
+                                                    theo
+                                                    Hợp đồng đã ký.
+                                                </p>
+                                                <p>
+                                                    b) Thanh toán đầy đủ, đúng thời hạn các chế độ và quyền lợi cho
+                                                    người
+                                                    lao
+                                                    động
+                                                    theo
+                                                    Hợp
+                                                    đồng lao động.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <p>
+                                            4.2 Quyền hạn
+                                        </p>
+                                        <div class="ms-4">
+                                            <p>
+                                                a) Điều hành người lao động hoàn thành công việc theo Hợp đồng phụ lục
+                                                Hợp
+                                                đồng
+                                                (nếu
+                                                có) phù hợp với Nội quy lao động và các quy định của pháp luật (bố trí,
+                                                điều
+                                                chuyển
+                                                công việc cho người lao động theo đúng chức năng chuyên môn).
+                                            </p>
+                                            <p>
+                                                b) Khi gặp các khó khăn đột xuất do thiên tai, hỏa hoạn, dịch bệnh, áp
+                                                dụng
+                                                các
+                                                biện
+                                                pháp ngăn ngừa và khắc phục các tai nạn lao động và bệnh nghề nghiệp, sự
+                                                cố
+                                                điện,
+                                                nước hoặc do nhu cầu sản xuất và kinh doanh, Công ty sẽ tạm thời chuyển
+                                                Người
+                                                lao
+                                                động sang một công việc khác so với Hợp đồng lao động bằng việc thông
+                                                báo
+                                                trước
+                                                cho
+                                                Người lao động ít nhất 03 ngày làm việc. Trong đó. Nhu cầu sản xuất và
+                                                kinh
+                                                doanh
+                                                được hiểu là một trong các trường hợp sau:
+                                            </p>
+                                            <p>
+                                                <ul>
+                                                    <li>
+                                                        Trường hợp bất kỳ hợp đồng dịch vụ hoặc mua bán nào giữa Công ty
+                                                        và
+                                                        khách hàng của Công ty thay đổi các điều khoản về thời gian và
+                                                        địa
+                                                        điểm
+                                                        thực hiện những hợp đồng này, quy mô của Hợp đồng dẫn đến việc
+                                                        Công
+                                                        ty
+                                                        phải điều chỉnh nhân sự cho phù hợp với tình hình
+                                                    </li>
+                                                    <li>
+                                                        Công ty bị khuyết bất kỳ vị trí nào tại trụ sở hoặc chi nhánh
+                                                        của
+                                                        mình
+                                                        và Người lao động được điều động về giữ vị trí tương tứng trong
+                                                        khoảng
+                                                        thời gian Công ty đang trong quá trình tuyển dụng mới cho vị trí
+                                                        đó;
+                                                    </li>
+                                                    <li>
+                                                        Nhằm đảm bảo hoạt động kinh doanh của Công ty như hoạt động kho
+                                                        vận,
+                                                        các
+                                                        hoạt động của Phòng bổ trợ như kế toán, nhân sự, mua hàng, công
+                                                        nghệ
+                                                        thông tin, quản lý dự án; hoặc
+                                                    </li>
+                                                    <li>
+                                                        Thay đổi cơ cấu Phòng/ban; tái cấu trúc, sát nhập Phòng ban…
+                                                    </li>
+                                                </ul>
+                                            </p>
+                                            <p>
+                                                c) Có quyền chuyển tạm thời lao động, ngừng việc, thay đổi, tạm thời
+                                                chấm
+                                                dứt
+                                                Hợp
+                                                đồng lao động và áp dụng các biện pháp kỷ luật Người lao động trên cơ sở
+                                                các
+                                                Quy
+                                                định của Pháp luật, Nội quy, Quy chế của Công ty, Hợp đồng lao động và
+                                                phụ
+                                                lục
+                                                của Hợp đồng lao động;
+                                            </p>
+                                            <p>
+                                                d) Tạm hoãn, chấm dứt Hợp đồng, kỷ luật người lao động theo đúng quy
+                                                định
+                                                của
+                                                Pháp
+                                                luật, và nội quy lao động của Công ty.
+                                            </p>
+                                            <p>
+                                                e) Có quyền đòi bồi thường, khiếu nại với cơ quan liên đới để bảo vệ
+                                                quyền
+                                                lợi
+                                                của
+                                                mình nếu người lao động vi phạm Pháp luật hay các điều khoản của hợp
+                                                đồng
+                                                này.
+                                            </p>
+                                        </div>
+                                    </div>
+
+
+                                    <p class="fw-bold">
+                                        Điều 5: Gia hạn và Chấm dứt Hợp đồng Lao động
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>
+                                            5.1 Hợp đồng này có thể được gia hạn theo toàn quyền quyết định của Công ty.
+                                        </p>
+                                        <p>
+                                            5.2 Hợp đồng này sẽ chấm dứt trong các trường hợp theo quy định của Luật Lao
+                                            động.
+                                        </p>
+                                        <p>
+                                            5.3 Người lao động chỉ được quyền chấm dứt Hợp đồng trước thời hạn theo các
+                                            trường
+                                            hợp được Bộ luật Lao động cho phép và phải hoàn thành nghĩa vụ báo trước cho
+                                            Công ty ít nhất 30 ngày trước khi chấm dứt Hợp đồng Lao động đối với hợp
+                                            đồng xác định thời hạn và 45 ngày đối với Hợp đồng không xác định
+                                            thời hạn. Thông báo chấm dứt của Người lao động phải được lập thành văn
+                                            bản
+                                            gửi bằng thư bảo đảm hoặc chuyển trực tiếp đến Phòng Nhân sự - trụ sở chính
+                                            của
+                                            Công ty tại địa điểm đã được đăng ký.
+                                        </p>
+                                        <p>
+                                            5.4 Người lao động phải hoàn thành thủ tục nghỉ việc và bàn giao công việc,
+                                            tài
+                                            sản
+                                            liên quan trước thời gian chấm dứt hợp đồng.
+                                        </p>
+                                    </div>
+
+                                    <p class="fw-bold">
+                                        Điều 6: Những thỏa thuận khác
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>
+                                            6.1 Bất kỳ thay đổi nào của Hợp đồng lao động này đều phải được hai Bên
+                                            thống
+                                            nhất
+                                            bằng văn bản. Trong thời gian thoả thuận, các Bên cam kết tuân thủ các quy
+                                            định
+                                            trong Hợp đồng và các Phụ lục đã ký kết.
+                                        </p>
+                                        <p>
+                                            6.2 Người lao động đọc kỹ, hiểu rõ và cam kết thực hiện các điều khoản và
+                                            quy
+                                            định
+                                            ghi tại Hợp đồng lao động.
+                                        </p>
+
+                                    </div>
+
+                                    <p class="fw-bold">
+                                        Điều 7:Điều khoản thi hành
+                                    </p>
+                                    <div class="ms-2">
+                                        <p>
+                                            7.1 Hợp đồng này sẽ được điều chỉnh hoặc giải thích theo quy định của pháp
+                                            luật
+                                            Việt
+                                            Nam. Mọi tranh chấp phát sinh từ hoặc liên quan đến Hợp đồng này mà các bên
+                                            không thể tự thỏa thuận được sẽ được đưa ra Cơ quan nhà nước có thẩm quyền
+                                            của
+                                            Việt Nam giải quyết theo quy định của pháp luật Việt Nam.
+                                        </p>
+                                        <p>
+                                            7.2 Những vấn đề pháp lý có liên quan đến mối quan hệ lao động nhưng không
+                                            được
+                                            ghi
+                                            trong Hợp đồng này sẽ được áp dụng theo quy định của Thoả ước lao động tập
+                                            thể
+                                            (nếu có), Nội quy lao động và theo quy định của Bộ luật lao động của nước
+                                            Cộng
+                                            hoà xã hội chủ nghĩa Việt Nam, được sửa đổi, bổ sung tại từng thời điểm.
+                                        </p>
+                                        <p>
+                                            7.3 Hợp đồng này thay thế tất cả các thỏa thuận bằng lời nói và bằng văn bản
+                                            trước
+                                            đây của các bên liên quan đến đối tượng nào của Hợp đồng này.
+                                        </p>
+                                        <p>
+                                            7.4 Các phụ lục của Hợp đồng lao động là một phần không tách rời Hợp đồng
+                                            lao
+                                            động
+                                            này, và cùng với Hợp đồng lao động này tạo thành toàn bộ thỏa thuận giữa các
+                                            Bên. Việc dẫn chiếu tới phụ lục của Hợp đồng lao động, cũng là dẫn chiếu tới
+                                            Hợp
+                                            đồng lao động này. Nội dung của các phụ lục Hợp đồng lao động cũng có giá
+                                            trị
+                                            như nội dung của bản Hợp đồng lao động này.
+                                        </p>
+                                        <p>
+                                            7.5 Hợp đồng lao động này được lập thành 02 (hai) bản chính bằng tiếng Việt,
+                                            có
+                                            giá
+                                            trị pháp lý ngang nhau. Mỗi bên giữ 01 (một) bản chính. Khi các bên ký kết
+                                            phụ
+                                            lục cho Hợp đồng này thì phụ lục Hợp đồng này sẽ tạo thành một Bộ phận không
+                                            thể
+                                            tách rời của Hợp đồng này và nội dung của phụ lục Hợp đồng cũng có giá trị
+                                            như
+                                            các nội dung của Hợp đồng này.
+                                        </p>
+                                    </div>
+                                </div>
+                                <p>
+                                    Hợp đồng này được lập và ký kết tại văn Phòng của Công ty vào ngày như đề cập ở
+                                    trên
+                                    và có hiệu lực kể từ ngày ........ tháng ...... năm 2025/.
+                                </p>
+                                <table class="table">
+                                    <tr>
+                                        <th>Người lao động</th>
+                                        <th>Người sử dụng lao động</th>
+                                    </tr>
+                                    <tr class="text-center">
+                                        <td>(Ký, ghi rõ họ tên)</td>
+                                        <td>(Ký, ghi rõ họ tên)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

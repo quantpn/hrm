@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sv_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.contract</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form//app[@name='hr_payroll']" position="inside">
+                <block title="Block Config" id="block_config">
+                    <setting string="Configuration block for calculate salary" id="block_config_minutes">
+                        <field name="block_config_setting" class="w-25"/>
+                        <span>Minutes</span>
+                    </setting>
+                    <setting string="Block Unpaid Leave" id="block_unpaid_leave">
+                        <field name="block_unpaid_leave" class="w-25"/>
+                        <span>Block</span>
+                    </setting>
+                </block>
+
+                <block title="Attendance Config for to calculate salary" id="sv_attendance_config">
+                    <setting string="Configuration attendance to forgot clock in" id="attendance_config_point">
+                        <field name="forgot_clock_in" class="w-25"/>
+                        <span>Point</span>
+                    </setting>
+
+                    <setting string="Configuration attendance for Block Point" id="block_config_count">
+                        <field name="block_count" class="w-25"/>
+                        <span>Point</span>
+                    </setting>
+                    <setting string="Configuration attendance for Half Day Off" id="block_half_day_off">
+                        <field name="half_day_off" class="w-25"/>
+                        <span>Point</span>
+                    </setting>
+                    <setting string="Configuration attendance for Full Day Off" id="block_full_day_off">
+                        <field name="full_day_off" class="w-25"/>
+                        <span>Point</span>
+                    </setting>
+                </block>
+
+                <block title="Sale Department Point" id="sale_department_point">
+                    <setting string="Paid for point reward" id="paid_for_point">
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="1 Point for " for="paid_for_point_reward"
+                                       class="col-md-4 p-0 m-0 o_light_label"/>
+                                <field name="paid_for_point_reward" class="col-lg-4 p-0"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.attendance</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="80"/>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']//block[@name='overtime_settings']" position="inside">
+                <setting title="Break Time" string="Break Time for Lunch" company_dependent="1"
+                         help="Set the default break time for lunch.">
+                    <field name="break_time"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

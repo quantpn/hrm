@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_employee_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.search.view.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_holidays.hr_employee_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='at_work']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <separator/>
+            </xpath>
+
+            <xpath expr="//filter[@name='on_timeoff']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

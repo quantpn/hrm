@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="upload_thank_you_template" name="Upload Thank You">
+        <t t-call="website.layout">
+            <div class="container">
+                <h1>Cảm ơn bạn!</h1>
+                <p>File đánh giá đã được tải lên thành công.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="upload_assessment_template" name="Upload Đánh Giá">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Tải lên file đánh giá</h2>
+                <form action="/assessment/upload/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="token" t-att-value="token"/>
+                    <div class="form-group">
+                        <label>Chọn file đánh giá</label>
+                        <input type="file" name="file" class="form-control custom-file-input" required="1"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Tải lên</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="upload_contract_template" name="Upload Đánh Giá">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Tải lên file đánh giá</h2>
+                <form action="/contract/upload/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="token" t-att-value="token"/>
+                    <div class="form-group">
+                        <label>Chọn file đánh giá</label>
+                        <input type="file" name="file" class="form-control custom-file-input" required="1"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Tải lên</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="upload_management_template" name="Upload Đánh Giá">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Tải lên file đánh giá</h2>
+                <form action="/management/upload/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="token" t-att-value="token"/>
+                    <div class="form-group">
+                        <label>Chọn file đánh giá</label>
+                        <input type="file" name="file" class="form-control custom-file-input" required="1"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Tải lên</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="upload_challenge_employee_template" name="Upload Đánh Giá">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Tải lên file đánh giá</h2>
+                <form action="/challenge_employee/upload/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="token" t-att-value="token"/>
+                    <div class="form-group">
+                        <label>Chọn file đánh giá</label>
+                        <input type="file" name="file" class="form-control custom-file-input" required="1"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Tải lên</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="upload_challenge_management_template" name="Upload Đánh Giá">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2>Tải lên file đánh giá</h2>
+                <form action="/challenge_management/upload/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="token" t-att-value="token"/>
+                    <div class="form-group">
+                        <label>Chọn file đánh giá</label>
+                        <input type="file" name="file" class="form-control custom-file-input" required="1"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Tải lên</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+</odoo>

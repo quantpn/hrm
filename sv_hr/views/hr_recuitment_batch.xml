@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_recruitment_batch_tree" model="ir.ui.view">
+        <field name="name">tree</field>
+        <field name="model">hr.recruitment.batch</field>
+        <field name="arch" type="xml">
+            <list string="Recruitment Session" create="true" editable="bottom">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state" widget="badge" decoration-muted="state in ('draft','cancel')"
+                       decoration-info="state=='open'" decoration-danger="state=='close'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_recruitment_batch" model="ir.actions.act_window">
+        <field name="name">Recruitment Session</field>
+        <field name="res_model">hr.recruitment.batch</field>
+        <field name="domain">[]</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="hr_recruitment_batch_tree"/>
+        <field name="filter" eval="True"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new recruitment batch to manage your recruitment process.
+            </p>
+            <p>
+                Odoo helps you easily track all activities related to a recruitment batch, such as job positions,
+                applicants, and interviews.
+            </p>
+        </field>
+    </record>
+
+</odoo>

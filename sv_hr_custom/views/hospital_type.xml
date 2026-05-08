@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_hospital_type_tree" model="ir.ui.view">
+        <field name="name">hospital.type.tree</field>
+        <field name="model">hospital.type</field>
+        <field name="arch" type="xml">
+            <list string="Tuyến bệnh viện">
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hospital_type" model="ir.actions.act_window">
+        <field name="name">Tuyến bệnh viện</field>
+        <field name="res_model">hospital.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

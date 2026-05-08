@@ -1,0 +1,174 @@
+<odoo>
+    <record id="view_challenge_employee_tree" model="ir.ui.view">
+        <field name="name">challenge.employee.tree</field>
+        <field name="model">challenge.employee</field>
+        <field name="arch" type="xml">
+            <list string="Đánh giá thử thách CBNV">
+                <field name="name"/>
+                <field name="employee_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="branch_id" optional="show"/>
+                <field name="division_id" optional="show"/>
+                <field name="result"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags"
+                       options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_challenge_employee_form" model="ir.ui.view">
+        <field name="name">challenge.employee.form</field>
+        <field name="model">challenge.employee</field>
+        <field name="arch" type="xml">
+            <form string="Đánh giá thử thách CBNV">
+                <header>
+                    <button name="cancel" string="Hủy phiếu" type="object" invisible="state in ( 'cancel')" class="btn btn-secondary" />
+                    <button name="draft" string="Đưa về dự thảo" type="object" invisible="state in ('draft', 'approved', 'cancel')" class="btn-secondary" />
+                    <button name="send_mail" string="Gửi Email" type="object" invisible="state in ('approved', 'cancel')" class="oe_highlight" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="True"/>
+                        <field name="employee_token" readonly="True" invisible="True"/>
+                        <field name="manager_token" readonly="True" invisible="True"/>
+                    </group>
+                    <group>
+                        <group string="Thông tin nhân sự đánh giá thử thách">
+                            <field name="employee_code"/>
+                            <field name="employee_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="branch_id"/>
+                            <field name="division_id"/>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="parent_id"/>
+                            <field name="content"/>
+                            <field name="reject_reason" readonly="1"/>
+                        </group>
+                        <group string="Kỳ đánh giá nhân sự thử thách">
+                            <field name="create_date" string="Ngày tạo phiếu"/>
+                            <field name="start_date" readonly="state in ['approved', 'cancel']"/>
+                            <field name="end_date" readonly="state in ['approved', 'cancel']"/>
+                            <field name="score" readonly="state in ['approved', 'cancel']"/>
+                            <field name="result" readonly="state in ['approved', 'cancel']"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Biểu mẫu đánh giá" readonly="state in ['approved', 'cancel']">
+                            <group>
+                                <group>
+                                    <field name="format_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="employee_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="manager_file" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                                <group>
+                                    <field name="employee_email"/>
+                                    <field name="manager_email" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Kế hoạch thử thách">
+                            <field name="challenge_line_ids" readonly="state in ['approved', 'cancel']">
+                                <list editable="bottom">
+                                    <control>
+                                        <create name="add_line" string="Thêm dòng" context="{'default_display_type': 'line'}"/>
+                                        <create name="add_section" string="Thêm một mục"
+                                                context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1" optional="hide"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="stt"/>
+                                    <field name="name"/>
+                                    <field name="result"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="percentage"/>
+                                    <field name="measurement"/>
+                                    <field name="description"/>
+                                    <field name="self_review"/>
+                                    <field name="mentor_review"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Đề xuất của Trưởng bộ phận">
+                            <group>
+                                <group>
+                                    <field name="division_result" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="division_date" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                                <group>
+                                    <field name="trial_month" invisible="division_result != 'trial'" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="trial_start" invisible="division_result != 'trial'" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="trial_end" invisible="division_result != 'trial'" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="division_comment" readonly="state in ['approved', 'cancel']"/>
+                            </group>
+                        </page>
+                        <page string="Ý kiến của Phòng HCNS">
+                            <group>
+                                <group>
+                                    <field name="hr_date" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="hr_comment" readonly="state in ['approved', 'cancel']"/>
+                            </group>
+                        </page>
+                        <page string="Phê duyệt của Tổng giám đốc">
+                            <group>
+                                <group>
+                                    <field name="ceo_date" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_challenge_employee_search" model="ir.ui.view">
+        <field name="name">challenge.employee.search</field>
+        <field name="model">challenge.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="employee_code" string="Mã nhân viên"/>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_challenge_employee" model="ir.actions.act_window">
+        <field name="name">Đánh giá thử thách CBNV</field>
+        <field name="res_model">challenge.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_challenge_employee_search"/>
+    </record>
+
+
+</odoo>

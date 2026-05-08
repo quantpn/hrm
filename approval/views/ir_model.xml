@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_model_form" model="ir.ui.view">
+        <field name="name">ir.model.form</field>
+        <field name="model">ir.model</field>
+        <field name="inherit_id" ref="base.view_model_form"/>
+        <field name="arch" type="xml">
+            <field name="modules" position="after">
+                <field name="state_field"/>
+                <field name="state_draft"/>
+                <field name="state_approval"/>
+                <field name="state_approved"/>
+                <field name="state_rejected"/>
+                <field name="state_cancel"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

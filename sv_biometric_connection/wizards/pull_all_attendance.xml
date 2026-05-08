@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pull_all_attendance_form" model="ir.ui.view">
+            <field name="name">Kéo lại công</field>
+            <field name="model">pull.all.attendance</field>
+            <field name="arch" type="xml">
+                <form string="Kéo lại công">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_pull_attendance" type="object" string="Kéo công"
+                                class="btn-secondary" icon="fa-solid fa-eye"/>
+                        <button string="Thoát" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+    </record>
+
+    <record id="action_pull_all_attendance" model="ir.actions.act_window">
+        <field name="name">Kéo lại công</field>
+        <field name="res_model">pull.all.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

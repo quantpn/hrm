@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="social_insurance_plan_form_view" model="ir.ui.view">
+            <field name="name">social.insurance.plan.form</field>
+            <field name="model">social.insurance.plan</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="adjustment_type"/>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="social_insurance_plan_list_view" model="ir.ui.view">
+            <field name="name">social.insurance.plan.list</field>
+            <field name="model">social.insurance.plan</field>
+            <field name="arch" type="xml">
+                <list >
+                    <field name="adjustment_type"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                </list>
+            </field>
+        </record>
+        
+        <record id="social_insurance_plan_act_window" model="ir.actions.act_window">
+            <field name="name">Phương án bảo hiểm xã hội</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">social.insurance.plan</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="hr_division_form_view" model="ir.ui.view">
+            <field name="name">savini.hr_division.form</field>
+            <field name="model">sv.division</field>
+            <field name="arch" type="xml">
+                <form string="Division">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" invisible="not id">
+                            <button class="oe_stat_button" name="action_employee_from_division" type="object" icon="fa-users">
+                                <field string="Nhân viên" name="total_employee" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Tên khối"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Thông tin khối">
+                                <field name="division_code"/>
+                                <field name="manager_id"/>
+                                <field name="manager_code"/>
+                                <field name="manager_code"/>
+                                <field name="company_id"/>
+                                <field name="color" widget="color_picker" string="Màu sắc"/>
+                            </group>
+                            <group>
+                                <div>
+                                    <widget name="division_departments_widget"/>
+                                </div>
+                            </group>
+                            <group string="Định biên">
+                                <field name="planned_headcount"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_division_list_view" model="ir.ui.view">
+            <field name="name">savini.hr_division.list</field>
+            <field name="model">sv.division</field>
+            <field name="arch" type="xml">
+                <list string="Divsion">
+                    <field name="division_code"/>
+                    <field name="name" string="Tên khối"/>
+                    <field name="manager_code"/>
+                    <field name="manager_id" string="Quản lý khối"/>
+                    <field name="company_id"/>
+                    <field name="planned_headcount"/>
+                    <field name="total_employee" string="Số lượng nhân sự"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="hr_division_filter" model="ir.ui.view">
+           <field name="name">hr_division_filter</field>
+           <field name="model">sv.division</field>
+            <field name="arch" type="xml">
+                <search string="Khối">
+                    <field name="name" string="Tên khối" filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="division_code" string="Mã khối" filter_domain="[('division_code', 'ilike', self)]"/>
+                    <separator/>
+                    <filter string="Đã lưu trữ" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+           </field>
+        </record>
+
+
+        <record id="hr_division_act_window" model="ir.actions.act_window">
+            <field name="name">Khối</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sv.division</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="hr_division_filter"/>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('hr_division_list_view')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('hr_division_form_view')})
+            ]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,332 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sv_hr_holidays
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-09 08:48+0000\n"
+"PO-Revision-Date: 2025-04-09 08:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: sv_hr_holidays
+#: model:mail.template,body_html:sv_hr_holidays.mail_template_accept_time_off
+msgid ""
+"<p>Dear\n"
+"                    <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.employee_id.name or ''\"/>\n"
+"                </p>\n"
+"                <p>We are pleased to inform you that your leave application from\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_from or ''\"/>\n"
+"                    to\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_to or ''\"/>\n"
+"                    has been approved.\n"
+"                </p>\n"
+"                <p>Please feel free to reach out if you have any questions.</p>\n"
+"                <p>Human Resources Department</p>\n"
+"                <p>Best regards,</p>\n"
+"            "
+msgstr ""
+"<p>Kính gửi\n"
+"                    <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.employee_id.name or ''\"/>\n"
+"                </p>\n"
+"                <p>Chúng tôi rất vui thông báo rằng đơn xin nghỉ phép của bạn từ ngày\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_from or ''\"/>\n"
+"                    đến ngày\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_to or ''\"/>\n"
+"                    đã được phê duyệt.\n"
+"                </p>\n"
+"                <p>Vui lòng liên hệ nếu bạn có bất kỳ câu hỏi nào.</p>\n"
+"                <p>Phòng Nhân sự</p>\n"
+"                <p>Trân trọng,</p>\n"
+"            "
+
+#. module: sv_hr_holidays
+#: model:mail.template,body_html:sv_hr_holidays.mail_template_refuse_time_off
+msgid ""
+"<p>Dear\n"
+"                    <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.employee_id.name or ''\"/>\n"
+"                </p>\n"
+"                <p>We regret to inform you that your leave application from\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_from or ''\"/>\n"
+"                    to\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_to or ''\"/>\n"
+"                    has been refused.\n"
+"                </p>\n"
+"                <p>For further details or clarification, please contact the Human Resources Department.</p>\n"
+"                <p>Human Resources Department</p>\n"
+"                <p>Best regards,</p>\n"
+"            "
+msgstr ""
+"<p>Kính gửi\n"
+"                    <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.employee_id.name or ''\"/>\n"
+"                </p>\n"
+"                <p>Chúng tôi rất tiếc phải thông báo rằng đơn xin nghỉ phép của bạn từ ngày\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_from or ''\"/>\n"
+"                    đến ngày\n"
+"                    <span style=\"font-style: italic;\" t-out=\"object.date_to or ''\"/>\n"
+"                    đã bị từ chối.\n"
+"                </p>\n"
+"                <p>Để biết thêm chi tiết hoặc làm rõ, vui lòng liên hệ Phòng Nhân sự.</p>\n"
+"                <p>Phòng Nhân sự</p>\n"
+"                <p>Trân trọng,</p>\n"
+"            "
+
+#. module: sv_hr_holidays
+#: model:mail.template,body_html:sv_hr_holidays.mail_template_request_to_manager
+msgid ""
+"<p>Dear\n"
+"                </p>\n"
+"                <p>The leave application requires your approval\n"
+"                    Please check and approve the leave application!\n"
+"                </p>\n"
+"                <p>Human Resources Department</p>\n"
+"                <p>Best regard.</p>\n"
+"            "
+msgstr ""
+"<p>Kính gửi\n"
+"                </p>\n"
+"                <p>Đơn xin nghỉ phép cần sự phê duyệt của bạn\n"
+"                    Vui lòng kiểm tra và phê duyệt đơn xin nghỉ phép!\n"
+"                </p>\n"
+"                <p>Phòng Nhân sự</p>\n"
+"                <p>Trân trọng.</p>\n"
+"            "
+
+#. module: sv_hr_holidays
+#: model:mail.template,subject:sv_hr_holidays.mail_template_request_to_manager
+msgid "Approval Time Off"
+msgstr "Phê duyệt nghỉ phép"
+
+#. module: sv_hr_holidays
+#: model:ir.model.fields,field_description:sv_hr_holidays.field_hr_leave_allocation__number_of_days_display
+msgid "Duration in days"
+msgstr "Thời gian tính bằng ngày"
+
+#. module: sv_hr_holidays
+#: model:ir.model.fields,help:sv_hr_holidays.field_hr_leave_allocation__number_of_days_display
+msgid ""
+"For an Accrual Allocation, this field contains the theorical amount of time "
+"given to the employee, due to a previous start date, on the first run of the"
+" plan. This can be manually edited."
+msgstr ""
+"Đối với việc phân bổ tích lũy, trường này chứa số lượng thời gian lý thuyết "
+"được cấp cho nhân viên, dựa trên ngày bắt đầu trước đó, trong lần chạy đầu tiên của "
+"kế hoạch. Có thể chỉnh sửa thủ công."
+
+#. module: sv_hr_holidays
+#: model:mail.template,description:sv_hr_holidays.mail_template_request_to_manager
+msgid "Leave approval application."
+msgstr "Đơn xin phê duyệt nghỉ phép."
+
+#. module: sv_hr_holidays
+#. odoo-python
+#: code:addons/sv_hr_holidays/models/hr_leave.py:0
+msgid "Manager email does not exist."
+msgstr "Email của quản lý không tồn tại."
+
+#. module: sv_hr_holidays
+#: model:mail.template,description:sv_hr_holidays.mail_template_accept_time_off
+msgid "Notification of accepted leave application."
+msgstr "Thông báo về đơn xin nghỉ phép được chấp nhận."
+
+#. module: sv_hr_holidays
+#: model:mail.template,description:sv_hr_holidays.mail_template_refuse_time_off
+msgid "Notification of refused leave application."
+msgstr "Thông báo về đơn xin nghỉ phép bị từ chối."
+
+#. module: sv_hr_holidays
+#. odoo-python
+#: code:addons/sv_hr_holidays/models/hr_leave.py:0
+msgid "Sender not found."
+msgstr "Không tìm thấy người gửi."
+
+#. module: sv_hr_holidays
+#: model:ir.model,name:sv_hr_holidays.model_hr_leave
+msgid "Time Off"
+msgstr "Nghỉ phép"
+
+#. module: sv_hr_holidays
+#: model:ir.model,name:sv_hr_holidays.model_hr_leave_allocation
+msgid "Time Off Allocation"
+msgstr "Phân bổ nghỉ phép"
+
+#. module: sv_hr_holidays
+#: model:mail.template,name:sv_hr_holidays.mail_template_accept_time_off
+msgid "Time Off: Application Accepted"
+msgstr "Nghỉ phép: Đơn đã được chấp nhận"
+
+#. module: sv_hr_holidays
+#: model:mail.template,name:sv_hr_holidays.mail_template_refuse_time_off
+msgid "Time Off: Application Refused"
+msgstr "Nghỉ phép: Đơn bị từ chối"
+
+#. module: sv_hr_holidays
+#: model:mail.template,name:sv_hr_holidays.mail_template_request_to_manager
+msgid "Time Off: Approval Time Off"
+msgstr "Nghỉ phép: Phê duyệt nghỉ phép"
+
+#. module: sv_hr_holidays
+#: model:mail.template,subject:sv_hr_holidays.mail_template_accept_time_off
+msgid "Your Time Off Application Has Been Accepted"
+msgstr "Đơn xin nghỉ phép của bạn đã được chấp nhận"
+
+#. module: sv_hr_holidays
+#: model:mail.template,subject:sv_hr_holidays.mail_template_refuse_time_off
+msgid "Your Time Off Application Has Been Refused"
+msgstr "Đơn xin nghỉ phép của bạn đã bị từ chối"
+
+
+#. module: sv_hr_holidays
+#. odoo-python
+#: code:addons/sv_hr_holidays/models/hr_leave.py:0
+msgid "Your %(leave_type)s planned on %(date)s has been refused"
+msgstr "%(leave_type)s của bạn được lên kế hoạch vào %(date)s đã bị từ chối"
+
+
+#. module: sv_hr_holidays
+#. odoo-python
+#: code:addons/sv_hr_holidays/models/hr_leave.py:0
+msgid "Time off request must be confirmed or validated in order to refuse it."
+msgstr "Để từ chối, đơn nghỉ phép phải được xác nhận hoặc xác thực."
+
+#. module: sv_hr_holidays
+#: model:ir.model.fields.selection,name:sv_hr_holidays.selection__hr_leave_accrual_level__frequency__5yearly
+msgid "Every 5 years"
+msgstr "5 năm"
+
+#. module: hr_holidays
+#: model:ir.actions.act_window,name:hr_holidays.hr_leave_action_my
+#: model:ir.ui.menu,name:hr_holidays.hr_leave_menu_my
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+msgid "My Time Off"
+msgstr "Đơn nghỉ phép"
+
+#. module: hr_holidays
+#: model:ir.ui.menu,name:hr_holidays.menu_hr_holidays_root
+msgid "Time Off"
+msgstr "Quản lý ngày nghỉ"
+
+#. module: hr_holidays
+#: model:ir.ui.menu,name:hr_holidays.menu_hr_holidays_my_leaves
+msgid "My Time"
+msgstr "Quản lý nghỉ của tôi"
+
+#. module: hr_holidays
+#: model:ir.ui.menu,name:hr_holidays.menu_open_allocation
+msgid "My Allocations"
+msgstr "Quỹ nghỉ của tôi"
+
+#. module: hr_holidays
+#: model:ir.ui.menu,name:hr_holidays.hr_leave_menu_new_request
+msgid "Dashboard"
+msgstr "Tổng hợp ngày nghỉ"
+
+#. module: hr_holidays
+#: model:ir.ui.menu,name:hr_holidays.menu_open_department_leave_approve
+msgid "Time Off"
+msgstr "Duyệt ngày nghỉ"
+
+#. module: hr_holidays
+#: model:ir.ui.menu,name:hr_holidays.hr_holidays_menu_manager_approve_allocations
+msgid "Allocations"
+msgstr "Quản lý quỹ nghỉ"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_allocation_view_tree
+msgid "Amount"
+msgstr "Quỹ nghỉ"
+
+#. module: sv_hr_holidays
+#: model_terms:ir.ui.view,arch_db:sv_hr_holidays.hr_leave_view_form_custome
+msgid "Approve"
+msgstr "Phê duyệt"
+
+#. module: sv_hr_holidays
+#: model_terms:ir.ui.view,arch_db:sv_hr_holidays.hr_leave_view_form_custome
+msgid "Refuse"
+msgstr "Từ chối"
+
+
+#. module: hr_holidays
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__second_approver_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__second_approver_id
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__state__validate1
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_allocation__state__validate1
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_employee_type_report__state__validate1
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report__state__validate1
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report_calendar__state__validate1
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_leave_allocation_filter
+msgid "Second Approval"
+msgstr "Chờ duyệt"
+
+#. module: hr_holidays
+#. odoo-javascript
+#: code:addons/hr_holidays/static/src/views/calendar/filter_panel/calendar_filter_panel.xml:0
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__state__confirm
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_allocation__state__confirm
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_employee_type_report__state__confirm
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report__state__confirm
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report_calendar__state__confirm
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter_report
+msgid "To Approve"
+msgstr "Dự thảo"
+
+#. module: hr_holidays
+#. odoo-javascript
+#: code:addons/hr_holidays/static/src/views/calendar/filter_panel/calendar_filter_panel.xml:0
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee__current_leave_state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee_base__current_leave_state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee_public__current_leave_state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_allocation__state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_employee_type_report__state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report__state__refuse
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report_calendar__state__refuse
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_form
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_search
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_dashboard_new_time_off
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_leave_allocation_filter
+msgid "Refused"
+msgstr "Từ chối"
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/report/holidays_summary_report.py:0
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee__current_leave_state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee_base__current_leave_state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee_public__current_leave_state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_holidays_summary_employee__holiday_type__approved
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_allocation__state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_employee_type_report__state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report__state__validate
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report_calendar__state__validate
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_form
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_search
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_dashboard_new_time_off
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_leave_allocation_filter
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#. module: hr_holidays
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee__current_leave_state__cancel
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee_base__current_leave_state__cancel
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_employee_public__current_leave_state__cancel
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__state__cancel
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_employee_type_report__state__cancel
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report__state__cancel
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_report_calendar__state__cancel
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_form
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+msgid "Cancelled"
+msgstr "Hủy bỏ"

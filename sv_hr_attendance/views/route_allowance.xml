@@ -1,0 +1,45 @@
+<odoo>
+    <record id="view_hr_route_allowance_list" model="ir.ui.view">
+        <field name="name">hr.route.allowance.list</field>
+        <field name="model">hr.route.allowance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="allowance_amount"/>
+                <field name="work_day_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_route_allowance_form" model="ir.ui.view">
+        <field name="name">hr.route.allowance.form</field>
+        <field name="model">hr.route.allowance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="Tên tuyến đường"/>
+                            <field name="allowance_amount"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="work_day_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_route_allowance_list_view" model="ir.actions.act_window">
+        <field name="name">Route Allowance</field>
+        <field name="res_model">hr.route.allowance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,1126 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* approval
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-26 06:52+0000\n"
+"PO-Revision-Date: 2025-06-26 06:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "%s đã chuyển về cancel"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "%s đã chuyển về nháp"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "%s đã hoàn duyệt"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "%s đã phê duyệt"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "%s đã từ chối duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__action
+msgid "Action"
+msgstr "Hành động"
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_needaction
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__active
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__active
+#: model:ir.model.fields,field_description:approval.field_approval_progress__active
+#: model:ir.model.fields,field_description:approval.field_approval_template__active
+msgid "Active"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_ids
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_exception_decoration
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_state
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_type_icon
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/wizard/base_partner_merge.py:0
+msgid ""
+"All contacts must have the same email. Only the Administrator/Accountant can"
+" merge contacts with different emails."
+msgstr ""
+
+#. module: approval
+#: model:ir.actions.act_window,name:approval.action_wizard_approval_replace
+#: model:ir.ui.menu,name:approval.menu_wizard_approval_replace
+msgid "Approval Replace"
+msgstr "Thay thế phê duyệt"
+
+#. module: approval
+#: model:ir.actions.act_window,name:approval.action_approval_stage
+#: model:ir.model,name:approval.model_approval_stage
+#: model:ir.ui.menu,name:approval.menu_approval_stage
+msgid "Approval Stage"
+msgstr "Các cấp phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_stage_line
+msgid "Approval Stage Line"
+msgstr "Chi tiết các cấp phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_template
+msgid "Approval Template"
+msgstr "Cấu hình phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_stage_group
+#: model:ir.model,name:approval.model_approval_template_group
+#: model:ir.model.fields,field_description:approval.field_approval_template__approval_template_group_id
+msgid "Approval Template Group"
+msgstr "Nhóm mẫu phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_template_originator
+msgid "Approval Template Originator"
+msgstr "Người khởi tạo Cấu hình phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_template_stage
+msgid "Approval Template Stage"
+msgstr "Giai đoạn Cấu hình phê duyệt"
+
+#. module: approval
+#: model:ir.actions.act_window,name:approval.action_wizard_approval_add
+#: model:ir.ui.menu,name:approval.menu_wizard_approval_add
+msgid "Approval add"
+msgstr "Thêm người phê duyệt"
+
+#. module: approval
+#: model:ir.actions.act_window,name:approval.approval_stage_group_action
+#: model:ir.model.fields,field_description:approval.field_approval_stage__approval_stage_group_id
+#: model:ir.ui.menu,name:approval.menu_approval_stage_group
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "Approval stage group"
+msgstr "Nhóm giai đoạn phê duyệt"
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_stage.py:0
+#: model:ir.model.constraint,message:approval.constraint_approval_stage_name_uniq
+msgid "Approval stage name already exist"
+msgstr "Tên các cấp phê duyệt đã tồn tại."
+
+#. module: approval
+#: model:ir.actions.act_window,name:approval.action_approval_template
+#: model:ir.ui.menu,name:approval.menu_approval_template
+msgid "Approval template"
+msgstr "Cấu hình phê duyệt"
+
+#. module: approval
+#: model:ir.actions.act_window,name:approval.approval_template_group_action
+#: model:ir.ui.menu,name:approval.menu_approval_template_group
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Approval template group"
+msgstr "Nhóm mẫu phê duyệt"
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template.py:0
+#: model:ir.model.constraint,message:approval.constraint_approval_template_name_uniq
+msgid "Approval template name already exist"
+msgstr "Tên Cấu hình phê duyệt đã tồn tại."
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_approve
+msgid "Approve"
+msgstr "Phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_progress
+msgid "Approve Progress"
+msgstr "Tiến độ phê duyệt"
+
+#. module: approval
+#: model:ir.model,name:approval.model_approval_approve_line
+msgid "Approve details"
+msgstr "Chi tiết phê duyệt"
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__approval_approved
+msgid "Approved count"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__approval_approved_users
+msgid "Approved users"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__approved
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__approved
+msgid "Approved?"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_attachment_count
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__user_id
+msgid "Authorizer"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_progress__active
+msgid ""
+"By unchecking the active field, you may hide a fiscal position without "
+"deleting it."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_progress__step_approval_id
+msgid "Bước duyệt"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid ""
+"Bạn chưa được thiết lập trong luồng duyệt nào, vui lòng liên hệ Quản trị "
+"viên"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Bạn có tài liệu %s cần phê duyệt"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template.py:0
+msgid "Bạn cần gửi duyệt trước khi có thể thay đổi trạng thái bản ghi này"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Bản ghi Lưu trữ"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Bản ghi đã cập nhật"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Bản ghi đã tạo"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_stage_group.py:0
+msgid "Cannot delete this group because it's linked to approval stages"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template_group.py:0
+msgid "Cannot delete this group because it's linked to approval templates"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields.selection,name:approval.selection__approval_progress__progress_status__not_approve
+msgid "Chưa duyệt"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template.py:0
+msgid "Chưa thiết lập giá trị trạng thái \"Chờ duyệt\" cho đối tượng %s (%s)"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template.py:0
+msgid "Chưa thiết lập giá trị trạng thái \"Dự thảo\" cho đối tượng %s (%s)"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template.py:0
+msgid "Chưa thiết lập giá trị trạng thái \"Từ chối\" cho đối tượng %s (%s)"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval_template.py:0
+msgid ""
+"Chưa thiết lập tên cột xác định \"Trạng thái\" bản ghi cho đối tượng %s (%s)"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields.selection,name:approval.selection__sale_order__state__approval
+msgid "Chờ duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__company_id
+msgid "Company"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__create_check
+#: model:ir.model.fields.selection,name:approval.selection__approval_approve__action__create
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Create"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Create = TRUE"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__create_condition
+msgid "Create Conditions"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__create_domain
+msgid "Create Domain"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_progress__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_stage__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__create_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__create_uid
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__create_uid
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_progress__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_stage__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_template__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__create_date
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__create_date
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__create_date
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__company_id
+msgid "Công ty"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__department_id
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__department_id
+msgid "Department"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__description
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__description
+msgid "Description"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__lines
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_form
+msgid "Details"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_progress__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_stage__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_template__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__display_name
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__display_name
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__display_name
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__done
+msgid "Done?"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__edit_check
+#: model:ir.model.fields.selection,name:approval.selection__approval_approve__action__edit
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Edit"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Edit = TRUE"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__edit_condition
+msgid "Edit Conditions"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__edit_domain
+msgid "Edit Domain"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_follower_ids
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_partner_ids
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__activity_type_icon
+#: model:ir.model.fields,help:approval.field_approval_template__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/wizard/base_partner_merge.py:0
+msgid ""
+"For safety reasons, you cannot merge more than 3 contacts together. You can "
+"re-open the wizard several times if needed."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__note
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__note
+msgid "Ghi chú"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Group By"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__has_message
+#: model:ir.model.fields,field_description:approval.field_approval_template__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_wizard_approval_add_form
+#: model_terms:ir.ui.view,arch_db:approval.view_wizard_approval_replace_form
+msgid "Hủy"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Hủy phê duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__id
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__id
+#: model:ir.model.fields,field_description:approval.field_approval_progress__id
+#: model:ir.model.fields,field_description:approval.field_approval_stage__id
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__id
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__id
+#: model:ir.model.fields,field_description:approval.field_approval_template__id
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__id
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__id
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__id
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__id
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__id
+msgid "ID"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_exception_icon
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__activity_exception_icon
+#: model:ir.model.fields,help:approval.field_approval_template__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__message_needaction
+#: model:ir.model.fields,help:approval.field_approval_template__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__message_has_error
+#: model:ir.model.fields,help:approval.field_approval_stage__message_has_sms_error
+#: model:ir.model.fields,help:approval.field_approval_template__message_has_error
+#: model:ir.model.fields,help:approval.field_approval_template__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_is_follower
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Không có bước duyệt nào trong luồng duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields.selection,name:approval.selection__approval_progress__progress_status__rejected
+#: model:ir.model.fields.selection,name:approval.selection__sale_order__state__rejected
+msgid "Không duyệt"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Không thể chuyển trạng thái bản ghi thành \"Hủy\""
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Không thể chuyển trạng thái bản ghi thành \"Nháp\""
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Không thể chuyển trạng thái bản ghi thành \"Từ chối\""
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Không thể gửi mail cho người phê duyệt\""
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_progress__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_stage__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__write_uid
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__write_uid
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__write_uid
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_progress__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_stage__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_template__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__write_date
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__write_date
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__write_date
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__lines
+msgid "Lines"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__master_id
+#: model:ir.model.fields,field_description:approval.field_approval_stage_line__master_id
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__master_id
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__master_id
+msgid "Master ID"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_has_error
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_ids
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__model_id
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Model"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__model_name
+msgid "Model Name"
+msgstr ""
+
+#. module: approval
+#: model:ir.model,name:approval.model_ir_model
+msgid "Models"
+msgstr "Mô hình"
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:approval.field_approval_template__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__code
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__code
+msgid "Mã nhóm"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_progress__description
+msgid "Mô tả"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__name
+msgid "Name"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_date_deadline
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_summary
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_type_id
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__user_original_id
+msgid "Người cần thay thế"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__user_new_id
+msgid "Người cần thêm"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_add__user_original_id
+msgid "Người cần tìm"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+#: model:ir.model.fields,field_description:approval.field_approval_progress__approve_user_id
+msgid "Người duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_progress__approval_user_ids
+msgid "Người phê duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_wizard_approval_replace__user_new_id
+msgid "Người thay thế"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Người tạo"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "Người từ chối"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "No default view of type '%s' could be found!"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__no_of_approve
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "No. of Approvals Required"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__no_of_author
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "No. of Authorizer"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "No. of Authorizer = 1"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "No. of Authorizer > 1"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__no_of_reject
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "No. of Rejections Required"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_needaction_counter
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_has_error_counter
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__message_needaction_counter
+#: model:ir.model.fields,help:approval.field_approval_template__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__message_has_error_counter
+#: model:ir.model.fields,help:approval.field_approval_template__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/wizard/base_partner_merge.py:0
+msgid ""
+"Only the destination contact may be linked to existing Journal Items. Please"
+" ask the Administrator/Accountant if you need to merge several contacts "
+"linked to existing Journal Items."
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_form
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Originator"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__originators
+msgid "Originators"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__pic_user_id
+msgid "PIC"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+msgid "Quyền duyệt của bản thân"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__rating_ids
+#: model:ir.model.fields,field_description:approval.field_approval_template__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__record
+msgid "Record"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__approval_rejected
+msgid "Rejected count"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__approval_rejected_users
+msgid "Rejected users"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__rejected
+msgid "Rejected?"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__activity_user_id
+#: model:ir.model.fields,field_description:approval.field_approval_template__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__message_has_sms_error
+#: model:ir.model.fields,field_description:approval.field_approval_template__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: approval
+#: model:ir.model,name:approval.model_sale_order
+msgid "Sales Order"
+msgstr "Đơn bán hàng"
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve_line__stage_id
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__stage_id
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Stage"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__description
+msgid "Stage Description"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__name
+msgid "Stage Name"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template_stage__users
+msgid "Stage Users"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_template__stages
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_form
+msgid "Stages"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_ir_model__state_approval
+msgid "State approval"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_ir_model__state_approved
+msgid "State approved"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_ir_model__state_cancel
+msgid "State cancel"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_ir_model__state_draft
+msgid "State draft"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_ir_model__state_field
+msgid "State field"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_ir_model__state_rejected
+msgid "State rejected"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_sale_order__state
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__activity_state
+#: model:ir.model.fields,help:approval.field_approval_template__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_approve__approval_template_id
+msgid "Template"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_progress__approval_template_id
+msgid "Template phê duyệt"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_form
+msgid "Terms"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_stage_search
+#: model_terms:ir.ui.view,arch_db:approval.view_approval_template_search
+msgid "Thời điểm tạo"
+msgstr ""
+
+#. module: approval
+#: model_terms:ir.ui.view,arch_db:approval.view_wizard_approval_add_form
+#: model_terms:ir.ui.view,arch_db:approval.view_wizard_approval_replace_form
+msgid "Thực hiện"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_progress__progress_check
+msgid "Tiến trình"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Trình duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model,name:approval.model_wizard_approval_replace
+msgid "Trình thay thế người duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model,name:approval.model_wizard_approval_add
+msgid "Trình thêm người duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_progress__progress_status
+msgid "Trạng thái"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__activity_exception_decoration
+#: model:ir.model.fields,help:approval.field_approval_template__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage_group__name
+#: model:ir.model.fields,field_description:approval.field_approval_template_group__name
+msgid "Tên nhóm"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Từ chối "
+msgstr ""
+
+#. module: approval
+#: model:ir.model,name:approval.model_res_users
+#: model:ir.model.fields,field_description:approval.field_approval_template_originator__user_id
+msgid "User"
+msgstr "Người dùng"
+
+#. module: approval
+#: model:ir.model.fields,field_description:approval.field_approval_stage__website_message_ids
+#: model:ir.model.fields,field_description:approval.field_approval_template__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields,help:approval.field_approval_stage__website_message_ids
+#: model:ir.model.fields,help:approval.field_approval_template__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Xác nhận duyệt?"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Xác nhận hủy duyệt?"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Xác nhận trình duyệt?"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Xác nhận từ chối?"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Xác nhận đưa về nháp?"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/wizard/base_partner_merge.py:0
+msgid "You cannot merge a contact with one of his parent."
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "bị từ chối"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "chỉnh sửa"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "tạo mới"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields.selection,name:approval.selection__approval_progress__progress_status__approving
+msgid "Đang duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.fields.selection,name:approval.selection__approval_progress__progress_status__approved
+#: model:ir.model.fields.selection,name:approval.selection__sale_order__state__approved
+msgid "Đã duyệt"
+msgstr ""
+
+#. module: approval
+#: model:ir.model.constraint,message:approval.constraint_approval_approve_record_unique
+msgid "Đã tồn tại luồng duyệt cho bản ghi"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/patch/models.py:0
+msgid "Đưa về nháp"
+msgstr ""
+
+#. module: approval
+#. odoo-python
+#: code:addons/approval/models/approval.py:0
+msgid "được phê duyệt"
+msgstr ""

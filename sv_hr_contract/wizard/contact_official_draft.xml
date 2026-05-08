@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="contact_official_draft_view_form" model="ir.ui.view">
+            <field name="name">contact_official_draft_view_form</field>
+            <field name="model">contract.official.draft</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="contract_number"/>
+                                <field name="old_contract_id" invisible="1"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                            </group>
+                            <group>
+                                <field name="employee_id" readonly="1"/>
+                                <field name="staff_in_charge_ids" widget="many2many_tags"/>
+                                <div class="o_td_label">
+                                    <label for="warning_contract" string="Cảnh báo hợp đồng"/>
+                                </div>
+                                <div name="contract_expiration_display">
+                                    <field name="warning_contract" style="width: 5rem;"/>
+                                    <span>Days</span>
+                                </div>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn btn-primary" name="action_create_contract" type="object"
+                                string="Lưu"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

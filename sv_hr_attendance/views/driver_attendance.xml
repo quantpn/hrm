@@ -1,0 +1,169 @@
+<odoo>
+    <record id="view_driver_attendance_list" model="ir.ui.view">
+        <field name="name">driver.attendance.list</field>
+        <field name="model">driver.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_code"/>
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <field name="attendance_date"/>
+                <field name="dayofweek"/>
+                <field name="route_allowance_id"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="distance"/>
+                <field name="work_day_count"/>
+                <field name="allowance_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_driver_attendance_form" model="ir.ui.view">
+        <field name="name">driver.attendance.form</field>
+        <field name="model">driver.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calculate_vietmap_distance" type="object" string="Tính khoảng cách" class="btn btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="employee_code"/>
+                            <field name="job_id"/>
+                            <field name="attendance_date"/>
+                            <field name="dayofweek"/>
+                            <field name="check_in" readonly="1"/>
+                            <field name="check_out" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="route_allowance_id"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="distance"/>
+                            <field name="work_day_count"/>
+                            <field name="allowance_amount"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="gr_check_in">
+                            <label for="in_latitude" string="GPS Vào"/>
+                            <div>
+                                <div class="o_row">
+                                    <span>
+                                        <field name="in_latitude"/>
+                                    </span>,
+                                    <span>
+                                        <field name="in_longitude" nolabel="1"/>
+                                    </span>
+                                </div>
+                                <button name="action_in_attendance_maps" type="object" class="btn btn-link ps-0 pt-0 pb-2" icon="oi-arrow-right" string="View on Maps" colspan="2"/>
+                            </div>
+                        </group>
+                        <group name="gr_check_out">
+                            <label for="out_latitude" string="GPS Ra"/>
+                            <div>
+                                <div class="o_row">
+                                    <span>
+                                        <field name="out_latitude"/>
+                                    </span>,
+                                    <span>
+                                        <field name="out_longitude" nolabel="1"/>
+                                    </span>
+                                </div>
+                                <button name="action_out_attendance_maps" type="object" class="btn btn-link ps-0 pt-0 pb-2" icon="oi-arrow-right" string="View on Maps" colspan="2"/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lịch sử chấm công" name="history_attendance">
+                            <field name="log_ids" nolabel="1">
+                                <list create="1" delete="1" editable="bottom">
+                                    <field name="employee_id" column_invisible="1"/>
+                                    <field name="action_type" column_invisible="1"/>
+                                    <field name="attendance_time"/>
+<!--                                    <field name="group_id"/>-->
+<!--                                    <field name="address"/>-->
+                                    <field name="reason"/>
+                                    <field name="address_name"/>
+                                    <field name="address_detail"/>
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                    <field name="address"/>
+                                    <button name="get_vietmap_address" type="object" string="Lấy địa chỉ"/>
+                                    <button name="action_attendance_maps" type="object" class="btn btn-link ps-0 pt-0 pb-2" icon="oi-arrow-right" string="View on Maps" colspan="2"/>
+                                    <button name="open_full_log_form" type="object" icon="fa-external-link" string="Mở chi tiết"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_post="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_driver_attendance_log_form" model="ir.ui.view">
+        <field name="name">driver.attendance.log.form</field>
+        <field name="model">driver.attendance.log</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết lịch sử chấm công">
+                <header>
+                    <button name="get_vietmap_address" type="object" string="Lấy địa chỉ"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="attendance_time" readonly="1"/>
+                            <field name="action_type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="address" readonly="1"/>
+                            <label for="latitude" string="Tọa độ GPS"/>
+                            <div class="o_row">
+                                <field name="latitude" readonly="1"/>,
+                                <field name="longitude" readonly="1"/>
+                                <button name="action_attendance_maps" type="object"
+                                        class="btn btn-link ps-0 pt-0" icon="oi-arrow-right"
+                                        string="Mở bản đồ"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Nội dung cập nhật">
+                        <field name="reason" readonly="1" placeholder="Không có lý do..."/>
+                        <field name="address_name" readonly="1"/>
+                        <field name="address_detail" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Ảnh đính kèm" name="attachments">
+                            <field name="attachment_ids" widget="many2many_binary" string="Ảnh chụp lúc chấm công"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_post="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_driver_attendance_search" model="ir.ui.view">
+        <field name="name">driver.attendance.search</field>
+        <field name="model">driver.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="employee_code" string="Mã nhân viên"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_driver_attendance" model="ir.actions.act_window">
+        <field name="name">Chấm công lái xe</field>
+        <field name="res_model">driver.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_driver_attendance_search"/>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,385 @@
+<odoo>
+    <record id="view_staff_transfer_tree" model="ir.ui.view">
+        <field name="name">staff.transfer.tree</field>
+        <field name="model">staff.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Tờ trình HCNS">
+                <field name="name"/>
+                <field name="type"/>
+                <field name="employee_id"/>
+                <field name="effective_date"/>
+<!--                <field name="current_salary"/>-->
+                <field name="content"/>
+                <field name="state"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags"
+                       options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_staff_transfer_form" model="ir.ui.view">
+        <field name="name">staff.transfer.form</field>
+        <field name="model">staff.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Tờ trình HCNS">
+                <header>
+                    <button name="set_cancel" string="Hủy phiếu" type="object" invisible="state in ('approved', 'cancel')"
+                            class="btn btn-secondary "/>
+                    <button name="draft" string="Đưa về Dự thảo" type="object" class="btn btn-secondary" groups="base.group_system"/>
+                    <button name="print_decision" string="In quyết định" type="object" class="oe_highlight" invisible="state != 'approved'"/>
+                    <button name="action_open_contract_appendix" string="In phụ lục hợp đồng" type="object" invisible="type != 'adjust' or state != 'approved'" class="oe_highlight"/>
+                    <button name="create_challenge" string="Tạo đánh giá" type="object" invisible="not is_challenge"
+                            class="oe_highlight"/>
+                    <button name="action_create_salary_adjustment" string="Điều chỉnh lương" type="object" class="btn btn-secondary" />
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" class="oe_inline" readonly="0"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="True"/>
+                            <field name="employee_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="employee_code"/>
+                            <field name="onboard_time"/>
+                            <field name="content" readonly="state in ['approved', 'cancel']"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string='Ngày đề xuất' readonly="1"/>
+                            <field name="is_challenge" invisible="type=='concurrent'" readonly="state in ['approved', 'cancel']"/>
+                            <field name="is_challenge" string="Có đánh giá" invisible="type!='concurrent'" readonly="state in ['approved', 'cancel']"/>
+                            <field name="start_date" string="Từ ngày" invisible="not is_challenge or type not in ('appoint', 'assignment', 'adjust')"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="end_date" string='Đến ngày' invisible="not is_challenge or type not in ('appoint', 'assignment', 'adjust')"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="ceo_approved" readonly="state in ['approved', 'cancel']"/>
+                            <field name="start_date" invisible="type != 'concurrent' or not is_challenge"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="end_date" invisible="type != 'concurrent' or not is_challenge"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="reject_reason" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Thông tin hiện tại">
+                            <field name="current_company_id"/>
+                            <field name="cur_area_category_id"/>
+                            <field name="current_division"/>
+                            <field name="current_department_id"/>
+                            <field name="current_group_id"/>
+                            <field name="cur_position_id"/>
+                            <field name="cur_job_title_id"/>
+                            <field name="cur_level_id" readonly="1"/>
+                            <field name="current_parent_id"/>
+                            <field name="current_coach_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="current_salary" invisible="type == 'concurrent' or not show_salary_info"/>
+                            <field name="concurrent_allowance" invisible="type != 'concurrent'"
+                                   readonly="1"/>
+                        </group>
+                        <group string="Thông tin đề xuất">
+                            <field name="company_id" invisible="type in ('assignment')"/>
+                            <field name="area_category_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="division" force_save="1" invisible="type in ('assignment')"/>
+                            <field name="department_id" force_save="1" readonly="state in ['approved', 'cancel']" invisible="type in ('assignment')"/>
+                            <field name="allowed_group_ids" invisible="1" widget="many2many_tags"/>
+                            <field name="group_id" domain="[('id', 'in', allowed_group_ids)]"
+                                   readonly="state in ['approved', 'cancel']" invisible="type in ('assignment')"/>
+                            <field name="released_position" invisible="type != 'released'" readonly="state in ['approved', 'cancel']"/>
+                            <field name="possible_job_ids" widget="many2many_tags" invisible="1"/>
+<!--                            <field name="job_id" readonly="state in ['approved', 'cancel']" domain="[('department_id', '=', department_id)]"-->
+<!--                                   invisible="type in ('concurrent', 'assignment', 'released')"/>-->
+                            <field name="job_id" readonly="state in ['approved', 'cancel']"  domain="[('id', 'in', possible_job_ids)]"/>
+<!--                            invisible="type != 'released'"-->
+                            <field name="job_title_id" readonly="state in ['approved', 'cancel']" invisible="type in ('assignment')"/>
+                            <field name="level_id" invisible="type in ('assignment')"/>
+                            <field name="position_ids" widget="many2many_tags" invisible="type != 'concurrent'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="work_assignment" invisible="type != 'assignment'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="parent_id" domain="[('work_status', '=', 'working')]" readonly="state in ['approved', 'cancel']"/>
+                            <field name="coach_id" domain="[('work_status', '=', 'working')]" readonly="state in ['approved', 'cancel']"/>
+                            <field name="salary" invisible="type == 'concurrent' or not show_salary_info"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="new_concurrent_allowance" invisible="type != 'concurrent'"
+                                   readonly="state in ['approved', 'cancel']"/>
+
+                            <field name="effective_date" readonly="state in ['approved', 'cancel']"/>
+                            <field name="expiration_date" readonly="state in ['approved', 'cancel']"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Đề xuất của trưởng bộ phận">
+                            <group>
+                                <field name="note" string="Đề xuất" readonly="state in ['approved', 'cancel']"/>
+                                <field name="attachment_ids" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                            </group>
+                        </page>
+                        <page string="Ý kiến của phòng HCNS">
+                            <group>
+                                <field name="hr_note" readonly="state in ['approved', 'cancel']"/>
+                            </group>
+                        </page>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}"
+                                   invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-success="progress_status in ['approved',]"
+                                      decoration-info="progress_status in ['approving']"
+                                      decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags"
+                                           options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_staff_transfer_search" model="ir.ui.view">
+        <field name="name">staff.transfer.search</field>
+        <field name="model">staff.transfer</field>
+        <field name="arch" type="xml">
+            <search string="Tìm tờ trình">
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="employee_code" string="Mã nhân viên"/>
+                <field name="name"/>
+                <filter name="state_draft" string="Nháp" domain="[('state','=','draft')]"/>
+                <filter name="state_approved" string="Đã duyệt" domain="[('state','=','approved')]"/>
+                <filter name="state_cancel" string="Đã hủy" domain="[('state','=','cancel')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_employee" string="Nhân viên" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_staff_transfer_appoint" model="ir.actions.act_window">
+        <field name="name">Bổ nhiệm</field>
+        <field name="res_model">staff.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'appoint'}</field>
+        <field name="domain">[('type', '=', 'appoint')]</field>
+    </record>
+
+    <record id="action_staff_transfer_concurrent" model="ir.actions.act_window">
+        <field name="name">Kiêm nhiệm</field>
+        <field name="res_model">staff.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'concurrent'}</field>
+        <field name="domain">[('type', '=', 'concurrent')]</field>
+    </record>
+
+    <record id="view_staff_transfer_form_adjust_salary" model="ir.ui.view">
+        <field name="name">staff.transfer.form.adjust.salary</field>
+        <field name="model">staff.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Tờ trình HCNS">
+                <header>
+                    <button name="set_cancel" string="Hủy phiếu" type="object" invisible="state in ('approved', 'cancel')"
+                            class="btn btn-secondary "/>
+                    <button name="draft" string="Đưa về Dự thảo" type="object" invisible="state in ('approved', 'cancel')" class="btn btn-secondary "/>
+                    <button name="action_open_adjust_salary" string="In quyết định" type="object" class="oe_highlight" invisible="state != 'approved'"/>
+                    <button name="action_open_contract_appendix" string="In phụ lục hợp đồng" type="object" invisible="state != 'approved'" class="oe_highlight"/>
+                    <button name="create_challenge" string="Tạo đánh giá" type="object" invisible="not is_challenge"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" class="oe_inline" readonly="0"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="True"/>
+                            <field name="employee_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="employee_code"/>
+                            <field name="contract_id" force_save="1"/>
+                            <field name="onboard_time"/>
+                            <field name="content" readonly="state in ['approved', 'cancel']"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string='Ngày đề xuất' readonly="1"/>
+                            <field name="ceo_approved" invisible="type != 'adjust_salary'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="start_date" invisible="type != 'concurrent'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="end_date" invisible="type != 'concurrent'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="reject_reason" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Thông tin hiện tại">
+                            <field name="current_company_id"/>
+                            <field name="current_division"/>
+                            <field name="current_department_id"/>
+                            <field name="current_group_id"/>
+                            <field name="cur_position_id"/>
+                            <field name="cur_job_title_id"/>
+                            <field name="current_parent_id"/>
+                            <field name="current_coach_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="current_salary" invisible="type == 'concurrent' or not show_salary_info"/>
+                            <field name="concurrent_allowance" invisible="type != 'concurrent'"
+                                   readonly="1"/>
+                        </group>
+                        <group string="Thông tin đề xuất">
+                            <field name="company_id" invisible="type in ('assignment')"/>
+                            <field name="division" force_save="1" invisible="type in ('assignment')"/>
+                            <field name="department_id" force_save="1" readonly="state in ['approved', 'cancel']" invisible="type in ('assignment')"/>
+                            <field name="allowed_group_ids" invisible="1" widget="many2many_tags"/>
+                            <field name="group_id" domain="[('id', 'in', allowed_group_ids)]"
+                                   readonly="state in ['approved', 'cancel']" invisible="type in ('assignment')"/>
+                            <field name="released_position" invisible="type != 'released'" />
+                            <field name="possible_job_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="job_id" readonly="state in ['approved', 'cancel']"  domain="[('id', 'in', possible_job_ids)]"/>
+                            <field name="job_title_id" readonly="state in ['approved', 'cancel']" invisible="type in ('assignment')"/>
+                            <field name="position_ids" widget="many2many_tags" invisible="type != 'concurrent'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="work_assignment" invisible="type != 'assignment'"
+                                   readonly="state in ['approved', 'cancel']"/>
+                            <field name="parent_id" domain="[('work_status', '=', 'working')]" readonly="state in ['approved', 'cancel']"/>
+                            <field name="coach_id" domain="[('work_status', '=', 'working')]" readonly="state in ['approved', 'cancel']"/>
+                            <field name="suggested_allowance" invisible="type == 'concurrent' or not show_salary_info" readonly="state in ['approved', 'cancel']"/>
+                            <field name="salary" invisible="type == 'concurrent' or not show_salary_info" readonly="state in ['approved', 'cancel']"/>
+                            <field name="new_concurrent_allowance" invisible="type != 'concurrent'"
+                                   readonly="state in ['approved', 'cancel']"/>
+
+                            <field name="effective_date" readonly="state in ['approved', 'cancel']"/>
+                            <field name="expiration_date" readonly="state in ['approved', 'cancel']"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Đề xuất của trưởng bộ phận">
+                            <group>
+                                <field name="note" string="Đề xuất" readonly="state in ['approved', 'cancel']"/>
+                                <field name="attachment_ids" widget="many2many_binary" readonly="state in ['approved', 'cancel']"/>
+                            </group>
+                        </page>
+                        <page string="Ý kiến của phòng HCNS">
+                            <group>
+                                <field name="hr_note" readonly="state in ['approved', 'cancel']" />
+                            </group>
+                        </page>
+                        <page string="Cấu phần lương" invisible="not show_salary_info">
+                            <field name="show_salary_info" invisible="1"/>
+                            <group>
+                                <group>
+                                    <field name="wage" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="performance_salary" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="shift_meal_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="fuel_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="phone_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="travel_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="performance_bonus" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="negotiable_income" class="bold-field" style="font-weight:bold;" readonly="1"/>
+                                    <field name="computer_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="tools_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="total_salary" style="font-weight:bold;" string="Tổng thu nhập" readonly="1"/>
+
+                                </group>
+                                <group>
+                                    <field name="concurrent_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="special_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="cashier_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="overtime_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="accommodation_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="road_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="night_shift_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="other_one_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="other_two_allowance" readonly="state in ['approved', 'cancel']"/>
+                                    <field name="other_three_allowance" readonly="state in ['approved', 'cancel']"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}"
+                                   invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-success="progress_status in ['approved',]"
+                                      decoration-info="progress_status in ['approving']"
+                                      decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags"
+                                           options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_staff_transfer_adjust_salary" model="ir.actions.act_window">
+        <field name="name">Điều chỉnh lương</field>
+        <field name="res_model">staff.transfer</field>
+        <field name="view_id" ref="sv_hr_custom.view_staff_transfer_form_adjust_salary"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('sv_hr_custom.view_staff_transfer_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('sv_hr_custom.view_staff_transfer_form_adjust_salary')})]"/>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'adjust_salary'}</field>
+        <field name="domain">[('type', '=', 'adjust_salary')]</field>
+    </record>
+
+    <record id="action_staff_transfer_assignment" model="ir.actions.act_window">
+        <field name="name">Phân công công việc</field>
+        <field name="res_model">staff.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'assignment'}</field>
+        <field name="domain">[('type', '=', 'assignment')]</field>
+    </record>
+
+    <record id="action_staff_transfer_adjust" model="ir.actions.act_window">
+        <field name="name">Điều chuyển</field>
+        <field name="res_model">staff.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'adjust'}</field>
+        <field name="domain">[('type', '=', 'adjust')]</field>
+    </record>
+
+    <record id="action_staff_transfer_released" model="ir.actions.act_window">
+        <field name="name">Miễn nhiệm</field>
+        <field name="res_model">staff.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'released'}</field>
+        <field name="domain">[('type', '=', 'released')]</field>
+    </record>
+
+    <record id="action_recompute_staff_transfer_fields" model="ir.actions.server">
+        <field name="name">Tính lại tất cả trường</field>
+        <field name="model_id" ref="sv_hr_custom.model_staff_transfer"/>
+        <field name="binding_model_id" ref="sv_hr_custom.model_staff_transfer"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records._action_recompute_fields()
+        </field>
+    </record>
+
+</odoo>

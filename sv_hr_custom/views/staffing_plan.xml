@@ -1,0 +1,391 @@
+<odoo>
+    <record id="view_staffing_plan_tree" model="ir.ui.view">
+        <field name="name">staffing.plan.tree</field>
+        <field name="model">staffing.plan</field>
+        <field name="arch" type="xml">
+            <list string="Định biên khối kinh doanh">
+                <field name="name"/>
+                <field name="start_date" required="1"/>
+                <field name="end_date" required="1"/>
+                <field name="content"/>
+                <field name="state"/>
+                <field name="x_current_approver_ids" string="Bước phê duyệt" widget="many2many_tags"
+                       options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_staffing_plan_form" model="ir.ui.view">
+        <field name="name">staffing.plan.form</field>
+        <field name="model">staffing.plan</field>
+        <field name="arch" type="xml">
+            <form string="Định biên khối kinh doanh">
+                <style>
+                    /* 1. Làm nổi bật dòng footer */
+                    .custom_staffing_list tfoot {
+                        background-color: #f8f9fa !important;
+                        font-weight: bold;
+                        height: 40px;
+                    }
+
+                    /* 2. Xử lý các ô trống từ 1 đến 4 */
+                    .custom_staffing_list tfoot tr td:nth-child(-n+4) {
+                        border-right: none !important;
+                        border-left: none !important;
+                    }
+
+                    /* 3. Gắn chữ vào ô thứ 5 (Cột Hạng - classify) */
+                    /* Đây là cột thường được ghim, nên label sẽ đi theo khi cuộn */
+                    .custom_staffing_list tfoot tr td:nth-child(5) {
+                        position: relative;
+                        border-left: none !important;
+                        overflow: visible !important; /* Quan trọng để chữ lòi ra ngoài ô */
+                        vertical-align: middle !important;
+                    }
+
+                    .custom_staffing_list tfoot tr td:nth-child(5)::after {
+                        content: "TỔNG CỘNG";
+                        position: absolute;
+
+                        /* Căn giữa dọc */
+                        top: 50%;
+                        transform: translateY(-50%);
+
+                        /* Đẩy chữ sang trái để nó nằm giữa khoảng trống của các cột trước */
+                        right: 100%;
+                        margin-right: 20px; /* Khoảng cách từ chữ đến vạch cột Hạng */
+
+                        color: #000 !important;
+                        font-weight: bold;
+                        white-space: nowrap;
+                        z-index: 100; /* Đảm bảo nổi lên trên các lớp ghim */
+                    }
+
+                    /* Đảm bảo các con số tổng vẫn hiển thị đen rõ */
+                    .custom_staffing_list tfoot tr td .o_list_number {
+                        color: #000 !important;
+                        display: inline-block;
+                        vertical-align: middle;
+                    }
+                </style>
+                <header>
+                    <button name="recompute_plan" string="Tính toán định biên"  type="object"  class="oe_highlight" />
+                    <button name="cancel" string="Hủy phiếu" type="object" invisible="state not in ('draft', 'approved')" class="oe_highlight" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title pe-0 w-100 mw-100" name="title">
+                         <label for="name" string="Định biên khối kinh doanh"/>
+                            <h1 class="d-flex flex-row justify-content-between">
+                                <field name="name" class="text-truncate" placeholder="Tên định biên"/>
+                            </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1" readonly="state in ['approved', 'cancel']"/>
+                            <field name="end_date" required="1" readonly="state in ['approved', 'cancel']"/>
+                            <field name="content" readonly="state in ['approved', 'cancel']"/>
+                            <field name="type" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="create_user_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="reject_reason" readonly="1"/>
+                            <field name="write_uid" readonly="1" string="Người sửa"/>
+                            <field name="write_uid" readonly="1" string="Ngày sửa"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Định biên khối kinh doanh">
+                            <group>
+                                <field name="business_file" widget="many2many_binary"/>
+                            </group>
+                        </page>
+                        <page string="Báo cáo định biên khối kinh doanh chi tiết">
+
+                            <field name="line_ids" >
+                                <list editable="bottom" create="0" class="custom_staffing_list">
+                                    <field name="sequence" />
+                                    <field name="department_id" />
+                                    <field name="code" />
+                                    <field name="group_id" />
+                                    <field name="classify" />
+                                    <field name="approve_director" sum=" "/>
+                                    <field name="approve_manager" sum=" "/>
+                                    <field name="approve_assistant" sum=" "/>
+                                    <field name="approve_sale" sum=" "/>
+                                    <field name="approve_cashier" sum=" "/>
+                                    <field name="approve_receptionist" sum=" "/>
+                                    <field name="approve_total" sum=" "/>
+                                    <field name="current_director" sum=" "/>
+                                    <field name="current_manager" sum=" "/>
+                                    <field name="current_assistant" sum=" "/>
+                                    <field name="current_sale" sum=" "/>
+                                    <field name="current_cashier" sum=" "/>
+                                    <field name="current_receptionist" sum=" "/>
+                                    <field name="current_total" sum=" "/>
+                                    <field name="boundary_director" sum=" "/>
+                                    <field name="boundary_manager" sum=" "/>
+                                    <field name="boundary_assistant" sum=" "/>
+                                    <field name="boundary_sale" sum=" "/>
+                                    <field name="boundary_cashier" sum=" "/>
+                                    <field name="boundary_receptionist" sum=" "/>
+                                    <field name="number_staff" sum=" "/>
+                                    <field name="usage_rate" widget="percentage"/>
+                                    <field name="note" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Báo cáo định biên khối kinh doanh tổng quát">
+                            <field name="line_ids" >
+                                <list editable="bottom" create="0" class="custom_staffing_list">
+                                    <field name="sequence" string="STT"/>
+                                    <field name="department_id" string="Khu vực"/>
+                                    <field name="code" string="Mã chi nhánh"/>
+                                    <field name="group_id" string="Chi nhánh"/>
+                                    <field name="classify" string="Hạng"/>
+                                    <field name="approve_total" string="Định biên được duyệt" sum=" "/>
+                                    <field name="current_total" string="Số lượng hiện tại" sum=" "/>
+                                    <field name="number_staff" string="Thừa/Thiếu định biên" sum=" "/>
+                                    <field name="usage_rate" widget="percentage" string="% Sử dụng định biên"/>
+                                    <field name="note" string="Ghi chú"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_staffing_plan_office_form" model="ir.ui.view">
+        <field name="name">staffing.plan.form</field>
+        <field name="model">staffing.plan</field>
+        <field name="arch" type="xml">
+            <form string="Định biên khối văn phòng">
+                <style>
+                    /* 1. Làm nổi bật dòng footer */
+                    .custom_staffing_list tfoot {
+                        background-color: #f8f9fa !important;
+                        font-weight: bold;
+                        height: 40px;
+                    }
+
+                    /* 2. Xử lý các ô trống từ 1 đến 4 */
+                    .custom_staffing_list tfoot tr td:nth-child(-n+4) {
+                        border-right: none !important;
+                        border-left: none !important;
+                    }
+
+                    /* 3. Gắn chữ vào ô thứ 5 (Cột Hạng - classify) */
+                    /* Đây là cột thường được ghim, nên label sẽ đi theo khi cuộn */
+                    .custom_staffing_list tfoot tr td:nth-child(5) {
+                        position: relative;
+                        border-left: none !important;
+                        overflow: visible !important; /* Quan trọng để chữ lòi ra ngoài ô */
+                        vertical-align: middle !important;
+                    }
+
+                    .custom_staffing_list tfoot tr td:nth-child(5)::after {
+                        content: "TỔNG CỘNG";
+                        position: absolute;
+
+                        /* Căn giữa dọc */
+                        top: 50%;
+                        transform: translateY(-50%);
+
+                        /* Đẩy chữ sang trái để nó nằm giữa khoảng trống của các cột trước */
+                        right: 100%;
+                        margin-right: 20px; /* Khoảng cách từ chữ đến vạch cột Hạng */
+
+                        color: #000 !important;
+                        font-weight: bold;
+                        white-space: nowrap;
+                        z-index: 100; /* Đảm bảo nổi lên trên các lớp ghim */
+                    }
+
+                    /* Đảm bảo các con số tổng vẫn hiển thị đen rõ */
+                    .custom_staffing_list tfoot tr td .o_list_number {
+                        color: #000 !important;
+                        display: inline-block;
+                        vertical-align: middle;
+                    }
+                </style>
+                <header>
+                    <button name="recompute_plan" string="Tính toán định biên"  type="object"  class="oe_highlight" />
+                    <button name="cancel" string="Hủy phiếu" type="object" invisible="state not in ('draft', 'approved')" class="oe_highlight" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title pe-0 w-100 mw-100" name="title">
+                         <label for="name" string="Định biên khối văn phòng"/>
+                            <h1 class="d-flex flex-row justify-content-between">
+                                <field name="name" class="text-truncate" placeholder="Tên định biên"/>
+                            </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1" readonly="state in ['approved', 'cancel']"/>
+                            <field name="end_date" required="1" readonly="state in ['approved', 'cancel']"/>
+                            <field name="content" readonly="state in ['approved', 'cancel']"/>
+                            <field name="type" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="create_user_id" readonly="state in ['approved', 'cancel']"/>
+                            <field name="reject_reason" readonly="1"/>
+                            <field name="write_uid" readonly="1" string="Người sửa"/>
+                            <field name="write_uid" readonly="1" string="Ngày sửa"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Định biên khối văn phòng">
+                            <group>
+                                <field name="office_file" widget="many2many_binary"/>
+                            </group>
+                        </page>
+                        <page string="Báo cáo Định biên khối văn phòng chi tiết">
+                            <field name="line_office_detail_ids">
+                                <list editable="bottom" create="0" order_by="sequence asc" class="custom_staffing_list">
+                                    <field name="sequence" />
+                                    <field name="division_id" />
+                                    <field name="department_id" />
+                                    <field name="group_id" />
+                                    <field name="job_id" />
+                                    <field name="approve_total" sum=" "/>
+                                    <field name="approve_hn" sum=" "/>
+                                    <field name="approve_th" sum=" "/>
+                                    <field name="current_total" sum=" "/>
+                                    <field name="current_hn" sum=" "/>
+                                    <field name="current_th" sum=" "/>
+                                    <field name="boundary_total" sum=" "/>
+                                    <field name="boundary_hn" sum=" "/>
+                                    <field name="boundary_th" sum=" "/>
+                                    <field name="usage_rate" widget="percentage"/>
+                                    <field name="usage_hn" widget="percentage"/>
+                                    <field name="usage_th" widget="percentage"/>
+                                    <field name="note" />
+                                </list>
+                            </field>
+
+                        </page>
+                        <page string="Báo cáo Định biên khối văn phòng tổng quát">
+                            <style>
+                                /* Chỉ tác động vào bảng có class custom_staffing_summary */
+                                .custom_staffing_summary tfoot {
+                                    background-color: #f8f9fa !important;
+                                    font-weight: bold;
+                                    height: 40px;
+                                }
+
+                                /* Xóa đường kẻ giữa cột 1 (STT) và cột 2 (Khối) ở dòng tổng */
+                                .custom_staffing_summary tfoot tr td:nth-child(1) {
+                                    border-right: none !important;
+                                }
+
+                                /* Thiết lập ô thứ 2 làm nơi chứa label */
+                                .custom_staffing_summary tfoot tr td:nth-child(2) {
+                                    position: relative;
+                                    border-left: none !important;
+                                    vertical-align: middle !important;
+                                }
+
+                                /* Chèn chữ TỔNG CỘNG vào ô thứ 2 */
+                                .custom_staffing_summary tfoot tr td:nth-child(2)::after {
+                                    content: "TỔNG CỘNG";
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 10px; /* Cách lề trái cột 2 một chút cho đẹp */
+                                    transform: translateY(-50%);
+                                    color: #000 !important;
+                                    font-weight: bold;
+                                    white-space: nowrap;
+                                    z-index: 100;
+                                }
+
+                                /* Đảm bảo các con số tổng ở các cột sau hiện rõ */
+                                .custom_staffing_summary tfoot tr td .o_list_number {
+                                    color: #000 !important;
+                                    font-weight: bold;
+                                }
+                            </style>
+                            <field name="line_office_summary_ids" >
+                                <list editable="bottom" create="0" class="custom_staffing_summary">
+                                    <field name="sequence" />
+                                    <field name="division_id" />
+                                    <field name="department_id" />
+                                    <field name="approve_total" sum=" "/>
+                                    <field name="approve_hn" sum=" "/>
+                                    <field name="approve_th" sum=" "/>
+                                    <field name="current_total" sum=" "/>
+                                    <field name="current_hn" sum=" "/>
+                                    <field name="current_th" sum=" "/>
+                                    <field name="boundary_total" sum=" "/>
+                                    <field name="boundary_hn" sum=" "/>
+                                    <field name="boundary_th" sum=" "/>
+                                    <field name="usage_rate" widget="percentage"/>
+                                    <field name="usage_hn" widget="percentage"/>
+                                    <field name="usage_th" widget="percentage"/>
+                                    <field name="note" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tiến trình phê duyệt" name="x_approval_progress_ids">
+                            <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_staffing_plan" model="ir.actions.act_window">
+        <field name="name">Định biên khối kinh doanh</field>
+        <field name="res_model">staffing.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'business')]</field>
+        <field name="context">{'default_type': 'business'}</field>
+        <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_staffing_plan_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_staffing_plan_form')})
+            ]"/>
+    </record>
+
+    <record id="action_staffing_plan_office" model="ir.actions.act_window">
+        <field name="name">Định biên khối văn phòng</field>
+        <field name="res_model">staffing.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'office')]</field>
+        <field name="context">{'default_type': 'office'}</field>
+        <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_staffing_plan_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_staffing_plan_office_form')})
+            ]"/>
+    </record>
+
+</odoo>

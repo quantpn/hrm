@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="sv_payroll_listview.ListViewButton" t-inherit="web.ListView.Buttons" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_list_buttons')]" position="inside">
+            <button t-if="['warehouse.salary.calculation', 'hr.payroll.actual.sales', 'hr.payroll.sales.quota'].includes(props.resModel)"
+                    class="o_btn_pull_data btn btn-primary"
+                    data-hotkey="r"
+                    t-on-click="onTagClick"
+                    groups="sv_payroll.group_sv_payroll_manager">
+                PULL DATA
+            </button>
+        </xpath>
+    </t>
+</templates>

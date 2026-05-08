@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem
+                id="menu_approval_config"
+                name="Cấu hình phê duyệt"
+                parent="base.menu_administration" groups="base.group_system,base.group_erp_manager"
+                sequence="1000"/>
+
+        <menuitem id="menu_approval_stage" name="Approval Stage"
+              groups="base.group_system,base.group_erp_manager"
+              parent="menu_approval_config" sequence="1" action="action_approval_stage"/>
+
+        <menuitem id="menu_approval_template" name="Approval template"
+              groups="base.group_system,base.group_erp_manager"
+              parent="menu_approval_config" sequence="3" action="action_approval_template"/>
+
+        <menuitem id="menu_wizard_approval_replace" name="Approval Replace"
+              groups="base.group_system,base.group_erp_manager"
+              parent="menu_approval_config" sequence="5" action="action_wizard_approval_replace"/>
+
+        <menuitem id="menu_wizard_approval_add" name="Approval add"
+              groups="base.group_system,base.group_erp_manager"
+              parent="menu_approval_config" sequence="9" action="action_wizard_approval_add"/>
+
+        <menuitem id="menu_approval_template_group" name="Approval template group"
+              groups="base.group_system,base.group_erp_manager"
+              parent="menu_approval_config" sequence="11" action="approval_template_group_action"/>
+
+        <menuitem id="menu_approval_stage_group" name="Approval stage group"
+              groups="base.group_system,base.group_erp_manager"
+              parent="menu_approval_config" sequence="12" action="approval_stage_group_action"/>
+
+</odoo>

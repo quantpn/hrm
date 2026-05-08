@@ -1,0 +1,93 @@
+<odoo>
+    <record id="view_approval_stage_tree" model="ir.ui.view">
+        <field name="name">approval.stage.tree</field>
+        <field name="model">approval.stage</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="approval_stage_group_id"/>
+                <field name="no_of_author" optional="show"/>
+                <field name="no_of_approve" optional="show"/>
+                <field name="no_of_reject" optional="show"/>
+                <field name="create_uid" optional="show"/>
+                <field name="create_date" optional="show"/>
+                <field name="write_uid" optional="hide"/>
+                <field name="write_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_approval_stage_search" model="ir.ui.view">
+        <field name="name">approval.stage.search</field>
+        <field name="model">approval.stage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="no_of_author"/>
+                <field name="no_of_approve"/>
+                <field name="no_of_reject"/>
+                <field name="create_uid"/>
+                <field name="write_uid"/>
+                <separator/>
+                <filter name="self_authorizer" string="Quyền duyệt của bản thân" domain="[('lines.user_id', 'in', [uid])]"/>
+                <filter name="no_of_author_1" string="No. of Authorizer = 1" domain="[('no_of_author', '=', 1)]"/>
+                <filter name="no_of_author_n" string="No. of Authorizer > 1" domain="[('no_of_author', '>', 1)]"/>
+                <filter name="self_created" string="Bản ghi đã tạo" domain="[('create_uid', '=', uid)]"/>
+                <separator/>
+                <group name="group_by" >
+                    <filter name="group_create_uid" domain="[]" context="{'group_by': 'create_uid'}"/>
+                    <filter name="group_create_date"  domain="[]" context="{'group_by': 'create_date'}"/>
+                    <filter name="group_no_of_author"  domain="[]" context="{'group_by': 'no_of_author'}"/>
+                    <filter name="group_no_of_approve"  domain="[]" context="{'group_by': 'no_of_approve'}"/>
+                    <filter name="group_no_of_reject"  domain="[]" context="{'group_by': 'no_of_reject'}"/>
+                    <filter name="group_approval_stage_group_id" domain="[]" context="{'group_by': 'approval_stage_group_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_approval_stage_form" model="ir.ui.view">
+        <field name="name">approval.stage.form</field>
+        <field name="model">approval.stage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="no_of_author" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="approval_stage_group_id"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="no_of_approve"/>
+                            <field name="no_of_reject"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details">
+                            <field name="lines">
+                                <list editable="bottom">
+                                    <field name="user_id" required="1" context="{'filter_department_id': department_id}"/>
+                                    <field name="department_id" required="1" force_save="1" readonly="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_approval_stage" model="ir.actions.act_window">
+        <field name="name">Approval Stage</field>
+        <field name="res_model">approval.stage</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False, 'ignore_allows': True}</field>
+    </record>
+
+</odoo>

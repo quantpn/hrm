@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.SearchPanel.Category" t-inherit-mode="extension">
+        <xpath expr="//header" position="inside">
+            <small t-if="state.active[section.id] === valueId"
+                   class="o_search_panel_counter text-muted mx-2 fw-bold">
+                <t t-set="total" t-value="Array.from(section.values.values()).reduce((sum, val) => sum + (val.__count || 0), 0)"/>
+                <t t-if="total > 0">
+                    <t t-esc="total"/>
+                </t>
+            </small>
+        </xpath>
+    </t>
+</templates>

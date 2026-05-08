@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="social_insurance_mode_form_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.social.insurance.form</field>
+            <field name="model">social.insurance.mode</field>
+            <field name="arch" type="xml">
+                <form string="Chế độ BHXH">
+                    <header>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group col="2">
+                            <group string="Thông tin nhân sự">
+                                <field name="employee_code"/>
+                                <field name="employee_id"/>
+                                <field name="job_id"/>
+                                <field name="group_id"/>
+                                <field name="department_id"/>
+                                <field name="division_id"/>
+                                <field name="identification_id"/>
+                                <field name="day_off"/>
+                            </group>
+                            <group string="Thông tin bảo hiểm">
+                                <field name="insurance_code" required="1"/>
+                                <field name="insurance_status" required="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <group >
+                            <group string="Chế độ bảo hiểm xã hội">
+                                <field name="type_of_proposal"/>
+                                <field name="type_mode"/>
+                                <field name="beneficiary_group_id"/>
+                                <field name="from_date_uom"/>
+                                <field name="to_date_uom"/>
+                                <field name="total_days"/>
+                                <field name="from_date"/>
+                                <field name="date_back_to_work"/>
+                                <field name="form_of_insurance"/>
+                                <field name="bank_account_id"/>
+                                <field name="bank_id"/>
+                                <field name="bank_user"/>
+                            </group>
+                            <group string="Chế độ ốm đau">
+                                <field name="hospital_type_id"/>
+                                <field name="disease_code"/>
+                                <field name="disease_type_id"/>
+                                <field name="working_conditions"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Chế độ dưỡng sức">
+                                <field name="appraisal_date"/>
+                                <field name="ratio_of_decline"/>
+                                <field name="document_seri"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Chế độ thai sản">
+                                <field name="date_of_birth"/>
+                                <field name="number_of_children"/>
+                                <field name="num_stillborn_or_child_death"/>
+                                <field name="pregnancy_check_condition"/>
+                                <field name="contraception"/>
+                                <field name="age_of_fetus"/>
+                                <field name="childbirth_condition_id"/>
+                                <field name="maternity_leave"/>
+                                <field name="paternity_leave_for_childcare"/>
+                                <field name="adoption_date"/>
+                                <field name="actual_work_day"/>
+                                <field name="child_death_day"/>
+                                <field name="mother_death_day"/>
+                                <field name="surrogacy"/>
+                                <field name="conclusion_day"/>
+                                <field name="child_social_insurance_number"/>
+                                <field name="mom_social_insurance_number"/>
+                                <field name="child_health_insurance_card_number"/>
+                                <field name="mom_health_insurance_card_number"/>
+                                <field name="mother_national_id_number"/>
+                                <field name="medical_assessment_fee"/>
+                                <field name="caregiver_social_insurance_number"/>
+                                <field name="surgery_or_gestation_below_32_weeks"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Chỉ dành cho loại đề nghị điều chỉnh">
+                                <field name="resolved"/>
+                                <field name="resolved_date"/>
+                                <field name="reason"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="social_insurance_mode_tree_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.social.insurance.tree</field>
+            <field name="model">social.insurance.mode</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="employee_code"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="insurance_code"/>
+                    <field name="from_date_uom"/>
+                    <field name="to_date_uom"/>
+                    <field name="insurance_status"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_social_insurance_mode_search" model="ir.ui.view">
+            <field name="name">social.insurance.mode.search</field>
+            <field name="model">social.insurance.mode</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="employee_id" string="Nhân viên"/>
+                    <field name="employee_code" string="Mã nhân viên"/>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="social_insurance_mode_act_window" model="ir.actions.act_window">
+            <field name="name">Chế độ BHXH</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">social.insurance.mode</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_social_insurance_mode_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

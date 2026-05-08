@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="welcome_employee_email_template" model="mail.template">
+        <field name="name">Chào mừng nhân viên mới</field>
+        <field name="model_id" ref="sv_hr.model_hr_employee"/>
+        <field name="subject">Thư chào mừng nhân viên {{ object.name }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0"
+                   style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;">
+                <tr>
+                    <td align="center">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590"
+                               style="padding: 24px; background-color: white; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                                               style="background-color: white; padding: 0; border-collapse:separate;">
+                                            <tr>
+                                                <td valign="middle">
+                                                    <span style="font-size: 10px;">Thư chào mừng nhân viên mới</span>
+                                                    <br/>
+                                                    <span style="font-size: 20px; font-weight: bold;">Chào mừng
+                                                        <t t-out="object.name or 'bạn'"/>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="text-align:center;">
+                                                    <hr width="100%"
+                                                        style="background-color:#ccc; border:none; height:1px; margin:4px 0 32px 0;"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <!-- CONTENT -->
+                                <tr>
+                                    <td style="min-width: 590px;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                                               style="background-color: white; padding: 0 8px;">
+                                            <tr>
+                                                <td valign="top" style="font-size: 13px; line-height: 1.6;">
+                                                    <div>
+                                                        Xin chào
+                                                        <strong>
+                                                            <t t-out="object.name or 'bạn'"/>
+                                                        </strong>
+                                                        ,
+                                                        <br/>
+                                                        <br/>
+                                                        Chúng tôi rất vui mừng được chào đón bạn đến với đội ngũ
+                                                        của
+                                                        <strong>
+                                                            <t t-out="object.company_id.name or 'công ty chúng tôi'"/>
+                                                        </strong>
+                                                        !
+                                                        <br/>
+                                                        <br/>
+                                                        Với tài năng và sự cống hiến của bạn, chúng tôi tin tưởng rằng
+                                                        chúng ta sẽ cùng nhau đạt được nhiều thành công mới.
+                                                        <br/>
+                                                        <br/>
+                                                        Nếu bạn có bất kỳ câu hỏi nào hoặc cần hỗ trợ, đừng ngần ngại
+                                                        liên hệ với bộ phận nhân sự hoặc người quản lý trực tiếp.
+                                                        <br/>
+                                                        <br/>
+                                                        Trân trọng,
+                                                        <br/>
+                                                        <br/>
+                                                        <b>Phòng Nhân sự</b>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- POWERED BY -->
+                <tr>
+                    <td align="center" style="min-width: 590px;">
+                        Powered by
+                        <a target="_blank" href="https://www.odoo.com?utm_source=db&amp;utm_medium=email"
+                           style="color: #875A7B;">Odoo
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </field>
+    </record>
+
+    <record id="birthday_email_template" model="mail.template">
+        <field name="name">Chúc mừng sinh nhật nhân viên</field>
+        <field name="model_id" ref="sv_hr.model_hr_employee"/>
+        <field name="subject">Thư chúc mừng sinh nhật nhân viên {{ object.name }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html">
+            <![CDATA[
+                <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
+                    <h2 style="color: #FF69B4;">🎉 Chúc mừng sinh nhật <t t-out="object.name"/>! 🎂</h2>
+
+                    <p>Chúc bạn một ngày sinh nhật tràn ngập niềm vui, tiếng cười và những điều tốt đẹp nhất!</p>
+
+                    <p>Cảm ơn bạn đã luôn đồng hành và cống hiến cho <t t-out="object.company_id.name or 'công ty'"/>.</p>
+
+                    <p>Chúc bạn một tuổi mới thật nhiều sức khỏe, hạnh phúc và thành công!</p>
+
+                    <br/>
+                    <p>Thân mến,</p>
+                    <p><strong>Phòng Nhân sự</strong></p>
+                </div>
+            ]]>
+        </field>
+    </record>
+
+    <record id="email_template_forgot_password_app" model="mail.template">
+        <field name="name">Hướng dẫn đặt lại mật khẩu</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="subject">Hướng dẫn đặt lại mật khẩu cho tài khoản {{ object.name }}</field>
+        <field name="email_from">{{ ctx.get('email_from') }}</field>
+        <field name="email_to">{{ object.email or object.login }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html"><![CDATA[
+            <div style="font-family: Arial, sans-serif; font-size: 14px;">
+                <p>Xin chào <b><t t-out="object.name"/></b>,</p>
+                <p>Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn trên ứng dụng.</p>
+                <p>Vui lòng nhấn vào liên kết bên dưới để tạo mật khẩu mới (Liên kết có hiệu lực trong 24h):</p>
+                <p style="margin: 20px 0;">
+                    <a t-att-href="ctx.get('reset_url')"
+                       style="padding: 10px 20px; background-color: #875A7B; color: white; text-decoration: none; border-radius: 3px; font-weight: bold;">
+                        Đổi mật khẩu ngay
+                    </a>
+                </p>
+                <p>Nếu bạn không yêu cầu điều này, hãy bỏ qua email này.</p>
+                <p>Trân trọng,<br/>Hệ thống hỗ trợ</p>
+            </div>
+        ]]></field>
+    </record>
+
+</odoo>

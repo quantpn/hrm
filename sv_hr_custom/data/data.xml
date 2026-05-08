@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="type_reward_discipline_td" model="type.reward.discipline">
+            <field name="name">Tuyên dương</field>
+            <field name="code">TD</field>
+            <field name="area">reward</field>
+        </record>
+
+        <record id="type_reward_discipline_ttm" model="type.reward.discipline">
+            <field name="name">Thưởng tiền mặt</field>
+            <field name="code">TTM</field>
+            <field name="area">reward</field>
+        </record>
+
+        <record id="type_reward_discipline_tvl" model="type.reward.discipline">
+            <field name="name">Thưởng vào lương</field>
+            <field name="code">TVL</field>
+            <field name="area">reward</field>
+        </record>
+
+        <record id="type_reward_discipline_tvtd" model="type.reward.discipline">
+            <field name="name">Thưởng và tuyên dương</field>
+            <field name="code">TVTD</field>
+            <field name="area">reward</field>
+        </record>
+
+        <record id="type_reward_discipline_tq" model="type.reward.discipline">
+            <field name="name">Tặng quà</field>
+            <field name="code">TQ</field>
+            <field name="area">reward</field>
+        </record>
+
+        <record id="type_reward_discipline_ttm" model="type.reward.discipline">
+            <field name="name">Trừ tiền mặt</field>
+            <field name="code">TTM</field>
+            <field name="area">discipline</field>
+        </record>
+
+        <record id="type_reward_discipline_trvl" model="type.reward.discipline">
+            <field name="name">Trừ vào lương</field>
+            <field name="code">TrVL</field>
+            <field name="area">discipline</field>
+        </record>
+
+        <record id="type_reward_discipline_kt" model="type.reward.discipline">
+            <field name="name">Khiển trách</field>
+            <field name="code">KT</field>
+            <field name="area">discipline</field>
+        </record>
+
+        <record id="type_reward_discipline_kdthnl" model="type.reward.discipline">
+            <field name="name">Kéo dài thời hạn nâng lương</field>
+            <field name="code">KDTHNL</field>
+            <field name="area">discipline</field>
+        </record>
+
+        <record id="type_reward_discipline_cc" model="type.reward.discipline">
+            <field name="name">Cách chức</field>
+            <field name="code">CC</field>
+            <field name="area">discipline</field>
+        </record>
+
+        <record id="type_reward_discipline_st" model="type.reward.discipline">
+            <field name="name">Sa thải</field>
+            <field name="code">ST</field>
+            <field name="area">discipline</field>
+        </record>
+
+    </data>
+</odoo>

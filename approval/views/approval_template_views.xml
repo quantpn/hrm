@@ -1,0 +1,141 @@
+<odoo>
+    <record id="view_approval_template_tree" model="ir.ui.view">
+        <field name="name">approval.template.tree</field>
+        <field name="model">approval.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="approval_template_group_id"/>
+                <field name="model_id"/>
+                <field name="create_check" optional="show"/>
+                <field name="active" optional="show"/>
+                <field name="create_uid" optional="show"/>
+                <field name="create_date" optional="show"/>
+                <field name="write_uid" optional="hide"/>
+                <field name="write_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_approval_template_search" model="ir.ui.view">
+        <field name="name">approval.template.search</field>
+        <field name="model">approval.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="active" invisible="1"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="model_id"/>
+                <field name="name" string="Originator" filter_domain="[('originators.user_id', 'ilike', self)]"/>
+<!--                <field name="name" string="Stage" filter_domain="[('stages.users', 'ilike', self)]"/>-->
+                <field name="create_uid"/>
+                <field name="write_uid"/>
+                <separator/>
+                <filter name="create_1" string="Create = TRUE" domain="[('create_check', '=', True)]"/>
+                <filter name="edit_1" string="Edit = TRUE" domain="[('edit_check', '=', True)]"/>
+                <filter name="self_created" string="Bản ghi đã tạo" domain="[('create_uid', '=', uid)]"/>
+                <filter name="self_writen" string="Bản ghi đã cập nhật" domain="[('write_uid', '=', uid)]"/>
+                <filter name="inactive" string="Bản ghi Lưu trữ" domain="[('active', '=', False)]"/>
+                <separator/>
+<!--                <group expand="0" name="group_by" >-->
+<!--                    <filter name="group_model_id"  domain="[]" context="{'group_by': 'model_id'}"/>-->
+<!--                    <filter name="group_create_uid"  domain="[]" context="{'group_by': 'create_uid'}"/>-->
+<!--                    <filter name="group_create_date"  domain="[]" context="{'group_by': 'create_date'}"/>-->
+<!--                    <filter name="group_create"  domain="[]" context="{'group_by': 'create_check'}"/>-->
+<!--                    <filter name="group_edit" domain="[]" context="{'group_by': 'edit_check'}"/>-->
+<!--                    <filter name="group_approval_template_group_id" domain="[]" context="{'group_by': 'approval_template_group_id'}"/>-->
+<!--                </group>-->
+            </search>
+        </field>
+    </record>
+
+    <record id="view_approval_template_form" model="ir.ui.view">
+        <field name="name">approval.template.form</field>
+        <field name="model">approval.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="approval_template_group_id"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="model_id" required="1" options="{'no_create_edit': 1, 'no_quick_create': 1}"/>
+                            <field name="model_name" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Originator">
+                            <field name="originators">
+                                <list editable="bottom">
+                                    <field name="user_id" required="1" context="{'filter_department_id': department_id}"/>
+                                    <field name="department_id" required="1" force_save="1" readonly="user_id != False"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="user_id" readonly="1"/>
+                                            <field name="department_id" readonly="1"/>
+                                        </group>
+                                        <group></group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Stages">
+                            <field name="stages">
+                                <list editable="bottom">
+                                    <field name="stage_id" required="1"/>
+                                    <field name="description"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="stage_id" readonly="1"/>
+                                            <field name="description" readonly="1"/>
+                                        </group>
+                                        <group></group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Terms">
+                            <group>
+                                <group>
+                                    <field name="create_check"/>
+                                </group>
+                                <group>
+                                    <field name="create_condition"/>
+                                </group>
+                            </group>
+                            <field invisible="not model_id or not create_condition" name="create_domain" widget="domain"  options="{'model': 'model_name'}"/>
+                            <group  invisible="1">
+                                <group>
+                                    <field name="edit_check"/>
+                                </group>
+                                <group>
+                                    <field name="edit_condition"/>
+                                </group>
+                            </group>
+                            <field invisible="not model_id or not edit_condition" name="edit_domain" widget="domain"  options="{'model': 'model_name'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_approval_template" model="ir.actions.act_window">
+        <field name="name">Approval template</field>
+        <field name="res_model">approval.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False, 'ignore_allows': True}</field>
+    </record>
+
+
+</odoo>

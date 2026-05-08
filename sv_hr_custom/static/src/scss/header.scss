@@ -1,0 +1,75 @@
+// SCSS chỉ áp dụng cho list có class "shift-assignment-list"
+.o_list_renderer.shift-assignment-list,
+.shift-assignment-list .o_list_table {
+  border-collapse: collapse;
+
+  th {
+    background-color: #f2f2f2 !important; // nền header xám nhạt
+    font-weight: 600 !important;          // chữ đậm hơn
+    border: 1px solid #bbb !important;
+    padding: 6px 10px !important;
+    text-align: center;
+    color: #333;
+  }
+
+  td {
+    border: 1px solid #ccc !important;
+    padding: 6px 8px !important;
+    color: #222;
+    vertical-align: middle;
+  }
+
+  // Dòng chẵn: màu nền xen kẽ cho dễ đọc
+  tr:nth-child(even) td {
+    background-color: #fafafa !important;
+  }
+
+  // Hover
+  tr:hover td {
+    background-color: #e9f3ff !important;
+  }
+
+  // Dòng được chọn
+  tr.o_selected_row td {
+    background-color: #dceeff !important;
+    font-weight: bold;
+  }
+}
+
+
+.o_list_view {
+    table {
+        table-layout: auto !important;
+    }
+    thead {
+        th {
+            .o_column_title, .o_list_number_th {
+                white-space: nowrap !important;
+                overflow: visible !important;
+                text-overflow: unset !important;
+                word-break: normal !important;
+                max-width: none !important;
+            }
+        }
+    }
+}
+
+
+select:disabled {
+  background-color: #e9ecef !important; // Màu nền xám giống Odoo
+  color: #6c757d !important;            // Màu chữ mờ hơn
+  pointer-events: none;                // Không cho click
+  appearance: none !important;         // Ẩn mũi tên dropdown
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-align: center;
+
+  // Tùy chọn: thêm border hoặc opacity nếu muốn
+  // border-color: #dee2e6;
+  // opacity: 0.85;
+}
+
+
+.o_list_record_open_form_view button {
+    display: none !important;
+}

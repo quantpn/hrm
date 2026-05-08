@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_welfare_category_tree" model="ir.ui.view">
+        <field name="name">welfare.category.tree</field>
+        <field name="model">welfare.category</field>
+        <field name="arch" type="xml">
+            <list string="Quản lý chế độ phúc lợi">
+                <field name="name" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_welfare_category" model="ir.actions.act_window">
+        <field name="name">Tên chế độ phúc lợi</field>
+        <field name="res_model">welfare.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+
+</odoo>

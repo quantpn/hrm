@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_hr_payslip_form_inherit_dv" model="ir.ui.view">
+        <field name="name">view_hr_payslip_form_inherit_dv</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_from']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//button[@name='compute_sheet']" position="after">
+                <button name="attendance_rate_compute" string="Attendance Rate Compute" type="object"
+                        class="oe_highlight"/>
+                <button name="action_detail_attendance_rate" string="Attendance Detail" type="object"/>
+            </xpath>
+            <xpath expr="//page[@name='account_info']//field[@name='paid_date']" position="after">
+                <field name="sum_regular_working"/>
+                <field name="sum_rest_day_overtime"/>
+                <field name="sum_holiday_overtime"/>
+                <field name="sum_attendance_points"/>
+                <field name="diligence_bonus"/>
+                <field name="sum_overtime_min"/>
+            </xpath>
+            <xpath expr="//page[@name='account_info']//field[@name='name']" position="after">
+                <field name="sum_block"/>
+                <field name="sum_unpaid_leave"/>
+                <field name="sum_paid_leave"/>
+                <field name="sum_workday"/>
+                <field name="sum_meal_allowance"/>
+            </xpath>
+
+            <xpath expr="//page[@name='worked_days_input']" position="before">
+                <page name="attendance_rate" string="Attendance Rate">
+                    <field name="attendance_rate_ids" mode="list">
+                        <list>
+                            <field name="date"/>
+                            <field name="week_of_day"/>
+                            <field name="working_schedule" width="100px"/>
+                            <field name="public_holiday"/>
+                            <field name="checkin_work_entry_time" widget="float_time" width="100px"/>
+                            <field name="checkout_work_entry_time" widget="float_time" width="100px"/>
+                            <field name="checkin_attendance_time" widget="float_time" width="100px"/>
+                            <field name="checkout_attendance_time" widget="float_time" width="100px"/>
+                            <field name="work_entry_ids" widget="many2many_tags" width="160px"/>
+                            <field name="qcc" width="120px"/>
+                            <field name="late_early" width="140px"/>
+                            <field name="block_late" decoration-danger="block_late > 0" width="100px"
+                                   decoration-bf="block_late > 0" sum="Total" decoration-muted="block_late == 0"/>
+                            <field name="block_early" decoration-danger="block_early > 0" width="100px"
+                                   decoration-bf="block_early > 0" sum="Total" decoration-muted="block_early == 0"/>
+                            <field name="day_off_without_pay" decoration-danger="day_off_without_pay > 0" width="120px"
+                                   decoration-bf="day_off_without_pay > 0" sum="Total"
+                                   decoration-muted="day_off_without_pay == 0"/>
+                            <field name="day_off_with_pay" decoration-success="day_off_with_pay > 0"
+                                   decoration-bf="day_off_with_pay > 0" sum="Total"
+                                   decoration-muted="day_off_with_pay == 0"/>
+                            <field name="meal_allowance" decoration-success="meal_allowance > 0"
+                                   decoration-bf="meal_allowance > 0" sum="Total"
+                                   decoration-muted="meal_allowance == 0"/>
+                            <field name="attendance_points" decoration-danger="attendance_points > 0"
+                                   decoration-bf="attendance_points > 0" sum="Total"
+                                   decoration-muted="attendance_points == 0"/>
+                            <field name="regular_working" decoration-success="regular_working > 0"
+                                   decoration-bf="regular_working > 0" sum="Total"
+                                   decoration-muted="regular_working == 0"/>
+                            <field name="rest_day_overtime" decoration-success="rest_day_overtime > 0"
+                                   decoration-bf="rest_day_overtime > 0" sum="Total"
+                                   decoration-muted="rest_day_overtime == 0"/>
+                            <field name="holiday_overtime" decoration-success="holiday_overtime > 0"
+                                   decoration-bf="holiday_overtime > 0" sum="Total"
+                                   decoration-muted="holiday_overtime == 0"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page name="caculated_salary_warehouse" string="Salary Warehouse">
+                    <group>
+                        <group>
+                            <field name="sum_salary_line"/>
+                            <field name="sum_reward_line"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+            <xpath expr="//page[@name='account_info']" position="after">
+                <page name="business_room" string="Business Room">
+                    <form>
+                        <group>
+                            <group>
+                                <field name="dev_sales"/>
+                                <field name="retained_sales"/>
+                                <field name="cod_opened"/>
+                                <field name="exclusive_product_score"/>
+                                <field name="successful_sales"/>
+                                <field name="new_customer_sales"/>
+                            </group>
+                            <group>
+                                <field name="dev_sales_target"/>
+                                <field name="retained_sales_target"/>
+                                <field name="cod_opened_target"/>
+                                <field name="exclusive_product_score_target"/>
+                                <field name="successful_sales_target"/>
+                                <field name="new_customer_sales_target"/>
+                            </group>
+                        </group>
+                    </form>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

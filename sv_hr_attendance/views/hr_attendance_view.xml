@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_attendance_view_form_inherit" model="ir.ui.view">
+        <field name="name">form.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="old_employee_code"/>
+                <field name="employee_code"/>
+                <field name="hr_change_shift_id"/>
+                <field name="checkin_ref" widget="float_time"/>
+                <field name="checkout_ref" widget="float_time"/>
+            </xpath>
+            <xpath expr="//field[@name='overtime_hours']" position="after">
+                <field name="note"/>
+                <field name="is_overtime_approved"/>
+            </xpath>
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="worked_hours_cal" widget="float_time"/>
+                <field name="overtime_cal" widget="float_time"/>
+            </xpath>
+
+            <xpath expr="//field[@name='overtime_hours']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//label[@for='validated_overtime_hours']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[contains(@class, 'o_row') and .//field[@name='validated_overtime_hours']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='worked_hours']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="dayofweek" readonly="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='check_in']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='check_out']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='check_out']" position="after">
+                <field name="check_in" readonly="0" groups="base.group_system"/>
+                <field name="check_out" readonly="0" groups="base.group_system"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Lịch sử chấm công gps" name="gps_history_attendance">
+                        <field name="log_ids" nolabel="1">
+                            <list create="0" delete="1">
+                                <field name="employee_id" column_invisible="1"/>
+                                <field name="action_type" column_invisible="1"/>
+                                <field name="attendance_time"/>
+                                <field name="reason"/>
+                                <field name="address_name"/>
+                                <field name="address_detail"/>
+                                <field name="latitude"/>
+                                <field name="longitude"/>
+                                <field name="address"/>
+                                <button name="get_vietmap_address" type="object" string="Lấy địa chỉ"/>
+                                <button name="action_attendance_maps" type="object" class="btn btn-link ps-0 pt-0 pb-2" icon="oi-arrow-right" string="View on Maps" colspan="2"/>
+                                <button name="open_full_log_form" type="object" icon="fa-external-link" string="Mở chi tiết"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_attendance_view_tree_inherit" model="ir.ui.view">
+        <field name="name">tree.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="before">
+                <field name="old_employee_code" optional="hide"/>
+                <field name="employee_code" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='worked_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='validated_overtime_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='check_in']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='check_out']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='overtime_hours']" position="after">
+                <field name="note" optional="hide"/>
+                <field name="area_category_id" optional="show"/>
+                <field name="group_id" optional="hide"/>
+                <field name="attendance_date" optional="show"/>
+                <field name="has_gps_log" optional="show"/>
+                <field name="dayofweek" optional="show"/>
+                <field name="day_type" optional="show"/>
+                <field name="actual_resource_calendar_id" optional="show"/>
+                <field name="work_time_from" widget="float_time" optional="hide"/>
+                <field name="work_time_to" widget="float_time" optional="hide"/>
+                <field name="coefficient" optional="show"/>
+                <field name="explanation_ids" optional="hide" widget="many2many_tags"/>
+                <field name="leave_ids" optional="hide" widget="many2many_tags"/>
+                <field name="check_in_time" optional="show"/>
+                <field name="check_out_time" optional="show"/>
+                <field name="has_explanation" optional="show"/>
+                <field name="standard_work" optional="hide"/>
+                <field name="compensation_work_normal" optional="hide"/>
+                <field name="work_normal" optional="show"/>
+                <field name="is_holiday" optional="show"/>
+                <field name="unconverted_ceremony" optional="hide"/>
+                <field name="work_business" optional="hide"/>
+                <field name="leave_day" optional="show"/>
+                <field name="off_day" optional="show"/>
+                <field name="unpaid_day" optional="show"/>
+                <field name="sick_day" optional="hide"/>
+                <field name="maternity_day" optional="hide"/>
+                <field name="sick_maternity_day" optional="show"/>
+                <field name="leave_hours_used" optional="show"/>
+                <field name="leave_work" optional="show"/>
+                <field name="work_week_off" optional="hide"/>
+                <field name="work_holiday" optional="hide"/>
+                <field name="actual_overtime_hours" optional="hide"/>
+                <field name="recog_overtime_hours" optional="show"/>
+                <field name="convert_overtime_hours" optional="show"/>
+                <field name="salary_hours" optional="show"/>
+                <field name="overtime_leave_hours" optional="show"/>
+                <field name="move_overtime_hours" optional="show"/>
+                <field name="move_overtime_hours_salary" optional="hide"/>
+                <field name="is_missing_check" optional="show"/>
+                <field name="late" optional="show"/>
+                <field name="early" optional="show"/>
+                <field name="is_trial_day" optional="show"/>
+                <field name="late_minutes" optional="show"/>
+                <field name="early_leave_minutes" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='overtime_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//list" position="attributes">
+                <attribute name="create">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_overtime_request_view_tree" model="ir.ui.view">
+        <field name="name">hr.overtime.request.view.tree</field>
+        <field name="model">hr.overtime.request</field>
+        <field name="arch" type="xml">
+            <list string="Overtime Requests">
+                <field name="employee_id"/>
+                <field name="employee_code"/>
+                <field name="department_id"/>
+                <field name="job_position_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="refuse_reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_overtime_request_action" model="ir.actions.act_window">
+        <field name="name">Overtime Request</field>
+        <field name="res_model">hr.overtime.request</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="hr_attendance.hr_attendance_action" model="ir.actions.act_window">
+        <field name="view_mode">list,gantt,form</field>
+    </record>
+
+    <record id="action_recompute_attendance_fields" model="ir.actions.server">
+        <field name="name">Tính lại tất cả trường</field>
+        <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="binding_model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records._action_recompute_fields()
+        </field>
+    </record>
+
+    <record id="action_fix_seconds_attendance_from_date" model="ir.actions.server">
+        <field name="name">Làm tròn chấm công về phút</field>
+        <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="binding_model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.fix_seconds_attendance_from_date()
+        </field>
+    </record>
+
+</odoo>

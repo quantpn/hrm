@@ -1,0 +1,84 @@
+div.text_blue {
+    color: blue;
+}
+
+div.main_page {
+    font-family: Georgia, serif !important;
+    font-size: 16px;
+}
+
+div.main_page .bold_text {
+    font-weight: bold;
+}
+
+div.main_page .o_national_emblem {
+    text-align: center;
+    font-weight: bold;
+    color: #3498db;
+}
+
+div.main_page .title_contract {
+    font-size: 21.33px;
+    font-weight: bold;
+    text-align: center;
+}
+
+div.main_page .foreword_part {
+    font-style: italic;
+}
+
+div.main_page .term_of_use {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+div.main_page .term_of_use .header1 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+div.main_page .term_of_use .term-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+div.main_page .term_of_use .term-list .term-item {
+    margin-bottom: 10px;
+}
+
+div.main_page .term_of_use .term-list .term-item .term-label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+div.main_page .term_of_use .term-item {
+    margin-bottom: 10px;
+}
+
+div.main_page .term_of_use .term-item .term-label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+div.row_hidden {
+    display: none;
+}
+
+div.header_style {
+    max-height: 100rem;
+    max-width: 90%;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    line-height: 1.2;
+}
+
+
+.vietnamese-font {
+        font-family: 'Times New Roman', serif;
+    }

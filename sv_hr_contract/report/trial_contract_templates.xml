@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <template id="trial_contract_word_template">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.html_container">
+                    <t t-call="sv_hr_contract.custom_external_layout_standard">
+                        <div class="page vietnamese-font">
+                            <div class="text-center fw-bold">
+                                <h4 class="fw-bold">
+                                    CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                </h4>
+                                <p>
+                                    Độc lập - Tự do - Hạnh phúc
+                                </p>
+                            </div>
+                            <p class="text-end">TP.HCM, ngày ... tháng ... năm 2025</p>
+
+                            <div class="fw-bold text-center">
+                                <h3 class="fw-bold">HỢP ĐỒNG TẬP NGHỀ</h3>
+                            </div>
+                            <div class="fst-italic">
+                                <p class="text-center">Số:
+                                    <span t-field="o.name"/>
+                                </p>
+                                <div class="ms-5">
+                                    <p>- Căn cứ Bộ luật Lao động năm 2019 số 45/2019/QH14 hiệu lực thi hành kể từ ngày
+                                        01/01/2021 và thay thế Bộ luật Lao động năm 2012.;
+                                    </p>
+                                    <p>- Căn cứ Điều lệ và Nội quy, Quy chế của Công ty</p>
+                                    <p>- Căn cứ nhu cầu và khả năng của các bên</p>
+                                </div>
+                                <div>
+                                    <t t-set="day" t-value="datetime.datetime.now().strftime('%d')"/>
+                                    <t t-set="month" t-value="datetime.datetime.now().strftime('%m')"/>
+                                    <t t-set="year" t-value="datetime.datetime.now().strftime('%Y')"/>
+                                    <p>
+                                        Hợp đồng tập nghề này được lập tại Công ty cổ phần thương mại Savani, ngày
+                                        <t t-esc="day"/>
+                                        tháng
+                                        <t t-esc="month"/>
+                                        năm
+                                        <t t-esc="year"/>
+                                        bởi và giữa các bên:
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <table class="table table-striped">
+                                    <tr class="text-start">
+                                        <th class="fw-bold">Bên sử dụng lao động</th>
+                                        <td>:</td>
+                                        <th class="fw-bold">CÔNG TY CỔ PHẦN THƯƠNG MẠI Savani</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Mã số thuế</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">0105950400</td>
+                                    </tr>
+
+                                    <tr class="">
+                                        <td>Đại diện</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">NGUYỄN QUỐC HẢI</td>
+                                    </tr>
+
+                                    <tr class="">
+                                        <td>Chức vụ</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">Phó Tổng Giám đốc</td>
+                                    </tr>
+
+                                    <tr class="">
+                                        <td>Địa điểm làm việc</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">Lô 1-1, Đường M14, Cụm 1, Khu công nghiệp Tân Bình mở rộng,
+                                            Phường Bình Hưng, Quận Bình Tân, TP. HCM
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p>Sau đây gọi là Bên sử dụng lao động hoặc Công ty.</p>
+                                <table class="table table-striped">
+                                    <tr class="text-start">
+                                        <td>Bên tập nghề</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sinh ngày</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.birthday"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Số CCCD</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.identification_id"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cấp ngày</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.date_provide"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nơi cấp</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.area_provide"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Địa chỉ thường trú</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.address_now"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Số điện thoại</td>
+                                        <td>:</td>
+                                        <td class="fw-bold">
+                                            <span t-field="o.employee_id.private_phone"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="mt-3">
+                                <p>
+                                    Sau đây gọi là Bên tập nghề hoặc Học viên.
+                                </p>
+                                <p class="ms-2">
+                                    Thoả thuận ký kết hợp đồng tập nghề và cam kết thực hiện đúng những điều khoản sau
+                                    đây:
+                                </p>
+                                <br/>
+                                <br/>
+                                <br/>
+                            </div>
+
+                            <div class="rule-constance">
+                                <div>
+                                    <p class="fw-bold">
+                                        ĐIỀU 1: THỜI HẠN VÀ VỊ TRÍ TẬP NGHỀ:
+                                    </p>
+                                    <div>
+                                        <table class="table table-striped">
+                                            <tr>
+                                                <td>Vị trí tập nghề</td>
+                                                <td>
+                                                    <span t-field="o.job_id.name"></span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Thời gian</td>
+                                                <td>Từ ngày .................. đến ngày ...................</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Tương đương</td>
+                                                <td>...... Tháng</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Địa điểm Tập nghề</td>
+                                                <td>Lô 1-1, Đường M14, Cụm 1, Khu công nghiệp Tân Bình mở rộng, Phường
+                                                    Bình Hưng, Quận Bình Tân, TP. HCM
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="rule2">
+                                    <div class="rule2_1">
+                                        <p>
+                                            2.1 Thời gian tập nghề trong ngày:
+                                        </p>
+                                        <div class="ms-5">
+                                            <p>
+                                                - Buổi sáng: Từ 8h00 đến 12h00
+                                            </p>
+                                            <p>
+                                                - Buổi chiều: Từ 13h00 đến 17h00
+                                            </p>
+                                            <p>
+                                                Do tính chất công việc, nhu cầu kinh doanh hay nhu cầu của tổ chức/bộ
+                                                phận, Công ty có thể cho áp dụng thời gian làm việc linh hoạt. Những học
+                                                viên được áp dụng thời gian làm việc linh hoạt có thể không tuân thủ
+                                                lịch làm việc cố định bình thường mà tập nghề theo ca kíp, nhưng vẫn
+                                                phải đảm bảo đủ số giờ làm việc theo quy định.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="rule2_2">
+                                        <p>
+                                            2.2 Thời gian nghỉ: Theo quy định của Công ty ban hành theo từng thời kỳ.
+                                        </p>
+                                    </div>
+                                    <div class="rule2_3">
+                                        <p>
+                                            2.3 Công cụ dụng cụ phục vụ việc tập nghề: Học viên được cấp phát, sử dụng
+                                            các trang bị, dụng cụ làm việc do Công ty trang bị theo yêu cầu công việc
+                                            (Thẻ học viên, đồng phục, tài liệu đào tạo, tài khoản phần mềm …)
+                                        </p>
+                                    </div>
+                                    <div class="rule2_4">
+                                        2.4 Học viên được đảm bảo an toàn và vệ sinh lao động tại nơi làm việc theo
+                                        chính sách của Công ty phù hợp với các quy định pháp luật hiện hành.
+                                        Nội dung tập nghề: quy định tại Phụ lục 01
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="mt-2">
+                                <p class="fw-bold">ĐIỀU 3: QUYỀN LỢI, NGHĨA VỤ VÀ TRÁCH NHIỆM CỦA HỌC VIÊN</p>
+                                <div>
+                                    <p class="fw-bold my-1">
+                                        3.1 Quyền lợi:
+                                    </p>
+                                    <div class="ms-3">
+                                        a) Học viên được Công ty hướng dẫn tập nghề miễn phí.
+                                        b) Được Công ty tuyển dụng và ký hợp đồng lao động chính thức sau khi hết thời
+                                        gian tập nghề và được đánh giá đạt yêu cầu.
+                                        c) Được Công ty hỗ trợ thu nhập hàng tháng theo kết quả công việc thực hiện
+                                        trong thời gian tập nghề, chi tiết như sau:
+                                        d) Mức thu nhập cơ bản là: 5.310.000 đ/tháng (Năm triệu ba trăm mười ngàn đồng
+                                        chẵn./tháng)
+                                        e) Phương thức thanh toán tiền hỗ trợ thu nhập hàng tháng: Tiền mặt hoặc chuyển
+                                        khoản
+                                        f) Trang bị bảo hộ lao động: Theo quy định của công ty theo từng vị trí làm
+                                        việc.
+                                        g) Các chế độ đãi ngộ khác: Theo vị trí được quy định trong chính sách đãi ngộ
+                                        của công ty.
+                                    </div>
+
+                                    <p class="fw-bold my-1">3.2 Nghĩa vụ</p>
+                                    <div class="ms-3">
+                                        a) Thực hiện đúng và hoàn thành mọi công việc được tập nghề.
+                                        b) Khi thực hiện các công việc, chịu sự điều hành của Ban lãnh đạo và cán bộ
+                                        quản lý trực tiếp.
+                                        c) Chấp hành và thực hiện đúng các quy định đã cam kết, tuân thủ các cam kết đã
+                                        kí với công ty và các quy định có liên quan khác của công ty.
+                                    </div>
+                                    <p class="fw-bold my-1">3.3 Trách nhiệm</p>
+                                    <div class="ms-3">
+                                        Sau khi hoàn thành chương trình tập nghề, người tập nghề cam kết làm việc cho
+                                        Công ty với thời hạn tối thiểu là 01 năm, tính từ ngày chính thức ký Hợp đồng
+                                        lao động.
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="fw-bold mt-2">ĐIỀU 4: NGHĨA VỤ VÀ QUYỀN HẠN CỦA NGƯỜI SỬ DỤNG LAO ĐỘNG</p>
+                                <div>
+                                    <p class="fw-bold my-1">4.1 Nghĩa vụ:</p>
+                                    <div class="ms-2">
+                                        a) Cung cấp đầy đủ những điều kiện cần thiết đã cam kết trong hợp đồng để học
+                                        viên
+                                        tham gia tập nghề và thực hiện công việc thực tế đạt hiệu quả.
+                                        b) Thanh toán đầy đủ, đúng hạn các chế độ và quyền lợi của học viên đã cam kết
+                                        trong
+                                        hợp đồng tập nghề và quy định của công ty.
+                                        c) Tuyển dụng và ký hợp đồng lao động chính thức ngay sau khi học viên kết thúc
+                                        hợp
+                                        đồng tập nghề và có kết quả đánh giá đạt yêu cầu.
+                                    </div>
+                                    <p class="fw-bold my-1">4.2 Quyền hạn:</p>
+                                    <div class="ms-2">
+                                        a) Có quyền điều động Học viên thực hiện công việc theo yêu cầu của vị trí trên
+                                        cơ
+                                        sở đúng quy định trong Nội quy lao động của công ty và phù hợp với quy định của
+                                        pháp
+                                        luật lao động hiện hành.
+                                        b) Có quyền tạm ngừng việc, thay đổi, chấm dứt hợp đồng tập nghề và áp dụng các
+                                        biện
+                                        pháp kỷ luật theo quy định của pháp luật và Nội quy lao động của công ty trong
+                                        các
+                                        trường hợp Học viên có hành vi vi phạm nội quy lao động của Công ty, vi phạm
+                                        pháp
+                                        luật.
+                                        c) Có quyền yêu cầu Học viên bồi thường cho các thiệt hại vật chất phát sinh từ
+                                        hành
+                                        vi gây hư hại tài sản, thiết bị, công cụ dụng cụ mà Công ty đã cấp phát, hoặc tố
+                                        giác/khởi kiện để bảo vệ quyền lợi cho mình nếu người học viên vi phạm pháp luật
+                                        hay
+                                        các điều khoản của hợp đồng này.
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="fw-bold my-1">ĐIỀU 5: ĐIỀU KHOẢN CHUNG</p>
+                                    <div class="my-1">
+                                        <p>5.1    Những nội dung về công việc không ghi trong hợp đồng này thì áp dụng quy
+                                            định
+                                            của
+                                            nội quy lao động của công ty và quy định của pháp luật lao động hiện hành.
+                                        </p>
+                                        <p>5.2    Hợp đồng đào tạo này làm thành hai (02) bản có giá trị như nhau, mỗi Bên
+                                            giữ
+                                            01
+                                            bản gốc.
+                                        </p>
+                                        <p>5.3    Bất kỳ sự điều chỉnh, bổ sung nào đối với Hợp đồng này phải được lập
+                                            thành
+                                            Phụ
+                                            lục Hợp đồng, được hai Bên ký kết. Phụ lục Hợp đồng là một phần không thể
+                                            tách
+                                            rời
+                                            Hợp đồng này.
+                                        </p>
+                                        <p>5.4    Hợp đồng được ký tại Hà Nội và có hiệu lực theo điều I của hợp đồng
+                                            này.
+                                        </p>
+                                    </div>
+                                </div>
+
+
+                                <div class="fw-bold text-center">
+                                    <h5 class="fw-bold">PHỤ LỤC 01: NỘI DUNG TẬP NGHỀ</h5>
+                                </div>
+                                <div>
+                                    <table class="table">
+                                        <th class="fw-bold">
+                                            <td>Nội dung</td>
+                                            <td>Kinh Doanh</td>
+                                            <td>Mua hàng</td>
+                                            <td>MKT</td>
+                                            <td>Kế toán</td>
+                                            <td>HCNS</td>
+                                            <td>IT</td>
+                                            <td>Kho</td>
+                                        </th>
+                                        <tr class="fw-bold">
+                                            A. Đào tạo Tổng quan
+                                        </tr>
+                                        <tr>
+                                            <td>Đào tạo văn hóa</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Tổng quan về công ty: Triết lý, sứ mệnh, tầm nhìn…</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Sổ tay CBNV</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Nội quy lao động, chính sách và chế độ/KPI và lương,Check list công
+                                                việc.
+                                            </td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+                                        <tr>
+                                            <td>B. Kỹ năng, Quy trình, Kiến thức chuyên môn</td>
+                                        </tr>
+                                        <tr class="fw-bold">
+                                            Quy trình
+                                        </tr>
+                                        <tr>
+                                            <td>Quy trình bán hàng</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Quy trình chuyên môn: Quy trình liên quan trực tiếp đến vị trí công việc
+                                            </td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Phối hợp nội bộ.</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Phần mềm</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Sử dụng phần mềm: lý thuyết</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Sử dụng phần mềm: thực hành</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+                                        <tr>
+                                            Kiến thức sản phẩm
+                                        </tr>
+                                        <tr>
+                                            <td>Kiến thức từng mặt hàng, sản phẩm, quy cách</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kiến thức từng mặt hàng, sản phẩm, quy cách</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kỹ năng bán hàng, giao tiếp, xử lý tình huống</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kiến thức phần mềm, xử lý, phân tích</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kiến thức báo cáo, phân tích, quản trị, chiến lược</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Nghiên cứu thông tin, lập kế hoạch, tổ chức và kiểm soát</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kiến thức, phân chia sản phẩm, nguyên tắc sắp xếp hàng hóa trong kho
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kiến thức đào tạo, đánh giá, khả năng đánh giá và tìm hiểu</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+                                        <tr>
+                                            Kỹ năng
+                                        </tr>
+                                        <tr>
+                                            <td>Kỹ năng Bán hàng, Kỹ năng giao tiếp tại sàn và điện thoại, Các kỹ năng
+                                                mềm
+                                                khác
+                                                (viết và gửi email, truyền đạt thông tin trong nội bộ và ra ngoài)...
+                                                Tình
+                                                huống
+                                                phát sinh và cách thức xử lý.
+                                            </td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kĩ năng giao tiếp khi bán hàng,Tình huống phát sinh và cách thức xử
+                                                lý.
+                                            </td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+
+                                        <tr>
+                                            Training on Job
+                                        </tr>
+                                        <tr>
+                                            <td>Thực tập tại bộ phận : Thực hiện các công việc hàng ngày: vận dụng tất
+                                                cả
+                                                các quy trình, quy định, hướng dẫn vào công việc thực tế.
+                                            </td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                            <td>x</td>
+                                        </tr>
+
+                                    </table>
+                                </div>
+
+                                <div>
+                                    <table class="table">
+                                        <tr class="fw-bold">
+                                            <th>Học viên</th>
+                                            <th>Đại diện công ty</th>
+                                        </tr>
+                                        <tr class="text-center">
+                                            <td>(Ký, ghi rõ họ tên)</td>
+                                            <td>(Ký tên, đóng dấu)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

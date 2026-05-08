@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="helpdesk_tag_view_tree_inherit" model="ir.ui.view">
+        <field name="name">helpdesk_tag_view_tree.custom</field>
+        <field name="model">helpdesk.tag</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_tag_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="priority" widget="priority"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

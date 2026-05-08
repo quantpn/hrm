@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_hospital_category_tree" model="ir.ui.view">
+        <field name="name">hospital.category.tree</field>
+        <field name="model">hospital.category</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách khu vực">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="province_code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hospital_category" model="ir.actions.act_window">
+        <field name="name">Danh mục bệnh viện</field>
+        <field name="res_model">hospital.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="sv_social_insurance_attachment_form_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.social.insurance.attachment.form</field>
+            <field name="model">sv.social.insurance.attachment</field>
+            <field name="arch" type="xml">
+                <form string="Thông tin tờ rời">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="sv_social_insurance_attachment_code"/>
+                            <h1>
+                                <field name="sv_social_insurance_attachment_code" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group col="2">
+                            <group string="Thông tin Bảo hiểm">
+                                <field name="employee_id"/>
+                                <field name="insurance_code"/>
+                                <field name="insurance_join_date"/>
+                                <field name="registered_hospital_id"/>
+                            </group>
+                            <group string="Thông tin tờ rời">
+                                <field name="date"/>
+                                <field name="file_attached" widget="binary" filename="filename"/>
+                                <field name="filename" invisible="1"/>
+                                <field name="note"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="sv_social_insurance_attachment_tree_view" model="ir.ui.view">
+            <field name="name">sv.hr.custom.social.insurance.attachment.tree</field>
+            <field name="model">sv.social.insurance.attachment</field>
+            <field name="arch" type="xml">
+                <list >
+                    <field name="sv_social_insurance_attachment_code"/>
+                    <field name="employee_id"/>
+                    <field name="employee_code"/>
+                    <field name="date"/>
+                    <field name="note"/>
+                </list>
+            </field>
+        </record>
+        
+        <record id="view_sv_social_insurance_attachment_search" model="ir.ui.view">
+            <field name="name">sv.social.insurance.attachment.search</field>
+            <field name="model">sv.social.insurance.attachment</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="employee_id" string="Nhân viên"/>
+                    <field name="employee_code" string="Mã nhân viên"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="sv_social_insurance_attachment_act_window" model="ir.actions.act_window">
+            <field name="name">Thông tin tờ rời</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sv.social.insurance.attachment</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_sv_social_insurance_attachment_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
