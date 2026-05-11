@@ -55,7 +55,7 @@ class ProbationaryManagement(models.Model):
     something_else = fields.Boolean('Khác', default=False)
     note = fields.Char('Khác', )
     hr_comment = fields.Text('Nhận xét')
-    contract_id = fields.Many2one('hr.contract', 'Hợp đồng liên quan')
+    contract_id = fields.Many2one('hr.version', 'Hợp đồng liên quan')
 
     x_approval_progress_ids = fields.One2many('approval.progress', 'management_id', 'Tiến trình phê duyệt', copy=False)
     x_current_approver_ids = fields.Many2many('res.users', 'current_approver_management_rel', string='Bước phê duyệt',
@@ -109,7 +109,7 @@ class ProbationaryManagement(models.Model):
             rec.date_start = False
             rec.date_end = False
             if rec.employee_id:
-                contract = self.env['hr.contract'].search([('employee_id', '=', rec.employee_id.id), ('state', '=', 'open'),
+                contract = self.env['hr.version'].search([('employee_id', '=', rec.employee_id.id),
                                                            ('contract_type_id.code_contract_type', '=', 'trial')], limit=1)
                 if contract:
                     rec.date_start = contract.date_start
@@ -157,7 +157,7 @@ class ProbationaryManagement(models.Model):
         return {
             'name': 'Tạo Hợp Đồng',
             'type': 'ir.actions.act_window',
-            'res_model': 'hr.contract',
+            'res_model': 'hr.version',
             'view_mode': 'form',
             'target': 'current',
             'context': {

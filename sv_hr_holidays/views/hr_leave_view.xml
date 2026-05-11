@@ -17,13 +17,7 @@
             <xpath expr="//button[@name='action_refuse']" position="attributes">
                 <attribute name="groups">hr_holidays.group_hr_holidays_responsible</attribute>
             </xpath>
-            <xpath expr="//button[@name='action_validate']" position="attributes">
-                <attribute name="groups">hr_holidays.group_hr_holidays_responsible</attribute>
-            </xpath>
             <xpath expr="//button[@name='action_approve']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="//button[@name='action_validate']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
             <xpath expr="//button[@name='action_refuse']" position="attributes">
@@ -45,19 +39,14 @@
             <xpath expr="//button[@name='action_approve']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
-            <xpath expr="//button[@name='action_validate']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
+
             <xpath expr="//button[@name='action_refuse']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="//button[@name='action_reset_confirm']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
             <xpath expr="//group[@name='col_left']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
-            <xpath expr="//field[@name='tz_mismatch']" position="before">
+            <xpath expr="//field[@name='employee_id']" position="before">
                 <group colspan="2">
                     <group>
                         <field name="type" invisible="1" readonly="1"/>
@@ -177,25 +166,18 @@
 <!--                    </page>-->
 <!--                </notebook>-->
 <!--            </xpath>-->
-            <xpath expr="//field[@name='employee_id' and contains(@widget, 'many2one_avatar_user')]" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
+
             <xpath expr="//field[@name='state']" position="replace">
                 <field name="state" widget="statusbar"/>
             </xpath>
             <xpath expr="//button[@name='action_approve']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
-            <xpath expr="//button[@name='action_validate']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
+
             <xpath expr="//button[@name='action_refuse']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
-            <xpath expr="//button[@name='action_reset_confirm']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="//button[@name='action_reset_confirm']" position="after">
+            <xpath expr="//button[@name='action_refuse']" position="after">
                 <button string="Hủy bỏ" name="set_to_cancel" type="object" invisible="state not in ('confirm')" class="btn btn-secondary"/>
             </xpath>
         </field>
@@ -235,9 +217,9 @@
                 <field name="holiday_status_id"/>
 <!--                <filter string="Đã phê duyệt" name="approved" domain="[('state', '=', 'validate')]"/>-->
                 <separator/>
-                <group expand="0" string="Nhóm theo">
-                    <filter string="Loại" name="group_type" context="{'group_by':'holiday_status_id'}"/>
-                    <filter string="Trạng thái" name="group_state" context="{'group_by':'state'}"/>
+                <group>
+                    <filter name="group_type" context="{'group_by':'holiday_status_id'}"/>
+                    <filter name="group_state" context="{'group_by':'state'}"/>
                 </group>
             </search>
         </field>
@@ -262,23 +244,12 @@
         <field name="priority">36</field>
         <field name="arch" type="xml">
             <form class="o_hr_leave_form">
-            <field name="can_reset" invisible="1"/>
-            <field name="can_approve" invisible="1"/>
-            <field name="can_cancel" invisible="1"/>
-            <field name="has_mandatory_day" invisible="1"/>
             <field name="code" invisible="1"/>
             <header>
-<!--                <button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not can_approve or state != 'confirm'"/>-->
-<!--                <button string="Validate" name="action_validate" invisible="state != 'validate1'" type="object" groups="hr_holidays.group_hr_holidays_user" class="oe_highlight"/>-->
-<!--                <button string="Refuse" name="action_refuse" type="object" invisible="not can_approve or state not in ('confirm', 'validate1', 'validate')"/>-->
-<!--                <button string="Cancel" name="action_cancel" type="object" invisible="state == 'cancel' or not can_cancel" />-->
-<!--                <button string="Reset" name="action_reset_confirm" type="object"-->
-<!--                        invisible="not can_reset or state not in ['cancel', 'refuse']"/>-->
 <!--                <button string="Tính lại tất cả trường" name="action_recompute_fields" type="object"/>-->
                 <field name="state" widget="statusbar" statusbar_visible="confirm,validate,cancel"/>
             </header>
             <sheet>
-                <field name="tz_mismatch" invisible="1"/>
                 <field name="leave_type_request_unit" invisible="1"/>
                 <group colspan="2">
                     <group>
@@ -421,12 +392,12 @@
         </field>
     </record>
 
-    <record id="hr_holidays.hr_leave_menu_my" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
-    <record id="hr_holidays.menu_open_department_leave_approve" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
+<!--    <record id="hr_holidays.hr_leave_menu_my" model="ir.ui.menu">-->
+<!--        <field name="active" eval="False"/>-->
+<!--    </record>-->
+<!--    <record id="hr_holidays.menu_open_department_leave_approve" model="ir.ui.menu">-->
+<!--        <field name="active" eval="False"/>-->
+<!--    </record>-->
 
     <menuitem
         id="hr_holidays_off_custome_configuration"

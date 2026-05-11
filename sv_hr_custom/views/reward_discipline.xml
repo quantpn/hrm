@@ -100,9 +100,9 @@
                 <filter name="state_draft" string="Nháp" domain="[('state','=','draft')]"/>
                 <filter name="state_approved" string="Đã duyệt" domain="[('state','=','approved')]"/>
                 <filter name="state_cancel" string="Đã hủy" domain="[('state','=','cancel')]"/>
-                <group expand="0" string="Nhóm theo">
-                    <filter name="group_employee" string="Nhân viên" context="{'group_by':'employee_id'}"/>
-                    <filter name="group_state" string="Trạng thái" context="{'group_by':'state'}"/>
+                <group>
+                    <filter name="group_employee" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_state" context="{'group_by':'state'}"/>
                 </group>
             </search>
         </field>

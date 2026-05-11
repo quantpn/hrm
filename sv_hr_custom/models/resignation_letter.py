@@ -45,19 +45,21 @@ class ResignationLetter(models.Model):
     name = fields.Char('Mã', copy=False, readonly=True, default='New')
     attachment_file_ids = fields.Many2many('ir.attachment', 'resignation_letter_file_rel', 'resignation_letter_id', 'attachment_id',
                                    'File đính kèm')
-    contract_id = fields.Many2one('hr.contract', 'Hợp đồng lao động', compute='compute_contract', store=True, readonly=False)
+    contract_id = fields.Many2one('hr.version', 'Hợp đồng lao động', compute='compute_version', store=True, readonly=False)
     reject_reason = fields.Char(string='Lý do từ chối', )
 
     @api.depends('employee_id')
-    def compute_contract(self):
+    def compute_version(self):
+        today = date.today()
         for rec in self:
             rec.contract_id = False
             if rec.employee_id:
-                contract = self.env['hr.contract'].search([
+                version = self.env['hr.version'].search([
                     ('employee_id', '=', rec.employee_id.id),
-                    ('state', '=', 'open')
-                ], limit=1)
-                rec.contract_id = contract.id if contract else False
+                    ('contract_date_start', '<=', today),
+                    '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
+                rec.contract_id = version.id if version else False
 
     @api.constrains('employee_id', 'state', 'day_off')
     def _check_unique_active_resignation(self):

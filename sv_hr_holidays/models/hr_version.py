@@ -2,7 +2,7 @@ from odoo import _, fields, models
 
 class HrContract(models.Model):
 
-    _inherit = "hr.contract"
+    _inherit = "hr.version"
 
     def action_create_leave_allocation(self):
         self.ensure_one()

@@ -38,15 +38,17 @@ class WelfareManagement(models.Model):
 
     @api.depends('employee_id')
     def compute_contract_type(self):
+        today = fields.Date.today()
         for rec in self:
             contract_type = False
             if rec.employee_id:
-                contract = self.env['hr.contract'].search([
+                version = self.env['hr.version'].search([
                     ('employee_id', '=', rec.employee_id.id),
-                    ('state', '=', 'open')
-                ], order='date_start desc', limit=1)
-                if contract:
-                    contract_type = contract.contract_type_id.id
+                    ('contract_date_start', '<=', today),
+                    '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
+                if version:
+                    contract_type = version.contract_type_id.id
             rec.contract_type_id = contract_type
 
     def write(self, vals):

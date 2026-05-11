@@ -201,10 +201,17 @@ class SvSocialInsurance(models.Model):
 
     @api.depends('employee_id')
     def compute_insurance_salary(self):
+        today = fields.Date.today()
         for rec in self:
+            rec.insurance_salary = 0
             if rec.employee_id:
-                contract = self.env['hr.contract'].search([('employee_id', '=', rec.employee_id.id), ('state', '=', 'open')], limit=1)
-                rec.insurance_salary = contract.wage
+                version = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', today),
+                    '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
+                if version:
+                    rec.insurance_salary = version.wage
 
     @api.depends('leave_start_date', 'leave_end_date')
     def _compute_total_leave_days(self):

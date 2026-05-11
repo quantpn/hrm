@@ -5,15 +5,13 @@
     'author': 'VDX',
     'website': "https://vdx.vn/",
     'category': 'Human Resources/Employees',
-    'version': "18.0.1.0.0",
+    'version': "19.0.1.0.0",
     'license': 'AGPL-3',
     'depends': [
         'website',
-        'website_blog',
         'hr',
-        'hr_holidays', 'hr_gamification',
+        'hr_holidays',
         'mail',
-        'timesheet_grid','hr_payroll',
         'sv_hr',
         'sv_hr_contract', 'helpdesk',
         'report_py3o',
@@ -76,6 +74,6 @@
         ],
 
 },
-    'installable': False,
+    'installable': True,
     'auto_install': False
 }

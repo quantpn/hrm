@@ -7,7 +7,7 @@ class ProbationaryAsssessmentWizard(models.TransientModel):
 
     probationary_assessment_id = fields.Many2one('probationary.assessment', required=True, string='Đánh giá thử việc', readonly=True)
     employee_id = fields.Many2one('hr.employee', string='Nhân viên', related='probationary_assessment_id.employee_id', readonly=True)
-    contract_id = fields.Many2one('hr.contract', string='Hợp đồng', required=True, domain="[('employee_id', '=', employee_id)]")
+    contract_id = fields.Many2one('hr.version', string='Hợp đồng', required=True, domain="[('employee_id', '=', employee_id)]")
 
     def action_print(self):
         self.ensure_one()

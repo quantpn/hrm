@@ -17,8 +17,8 @@ class ContactOfficialDraft(models.TransientModel):
         contract = self.env['hr.version'].create({
             'name': self.contract_number,
             'employee_id': self.employee_id.id,
-            'date_start': self.date_start,
-            'date_end': self.date_end,
+            'contract_date_start': self.date_start,
+            'contract_date_end': self.date_end,
             'staff_in_charge_ids': self.staff_in_charge_ids.ids,
             'contract_expiration': self.warning_contract,
             'contract_type_id': self.old_contract_id.contract_type_id.id,

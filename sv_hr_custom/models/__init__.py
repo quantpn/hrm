@@ -41,7 +41,7 @@ from . import staffing_plan_line_office
 from . import reward_discipline_divide
 from . import ir_http
 from . import hr_departure_reason
-from . import hr_contract
+from . import hr_version
 from . import helpdesk_ticket
 from . import blog_post
 from . import helpdesk_stage
