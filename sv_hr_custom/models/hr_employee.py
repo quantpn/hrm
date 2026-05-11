@@ -325,13 +325,13 @@ class HrEmployee(models.Model):
         self.check_headcount()
         return res
 
-    @api.depends('work_contact_id', 'work_contact_id.mobile', 'work_contact_id.email')
+    @api.depends('work_contact_id', 'work_contact_id.phone', 'work_contact_id.email')
     def _compute_work_contact_details(self):
         for employee in self:
             if employee.work_contact_id:
                 # Chỉ cập nhật nếu số điện thoại hiện tại đang trống
                 if not employee.mobile_phone:
-                    employee.mobile_phone = employee.work_contact_id.mobile
+                    employee.mobile_phone = employee.work_contact_id.phone
                 # Tương tự cho email
                 if not employee.work_email:
                     employee.work_email = employee.work_contact_id.email

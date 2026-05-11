@@ -25,7 +25,7 @@ class ContractExtension(models.Model):
     division_id = fields.Many2one('sv.division', 'Khối', related='department_id.division_id')
     job_id = fields.Many2one('hr.job', 'Chức danh', related='employee_id.job_id')
     parent_id = fields.Many2one('hr.employee', 'Cấp trên quản lý', related='employee_id.parent_id')
-    contract_id = fields.Many2one('hr.contract', 'Hợp đồng', compute='compute_contract', store=True, readonly=False)
+    contract_id = fields.Many2one('hr.version', 'Hợp đồng', compute='compute_contract', store=True, readonly=False)
     contract_date = fields.Date('Ngày kết thúc hợp đồng', related='contract_id.date_end', store=True)
     date_start = fields.Date('Ngày bắt đầu', compute='compute_date_start', store=True)
     date_end = fields.Date('Ngày kết thúc', compute='compute_date_end', store=True)
@@ -123,13 +123,21 @@ class ContractExtension(models.Model):
         records._mark_employee_attachments_show_in_chatter()
         return records
 
-
     @api.depends('employee_id')
     def compute_contract(self):
+        """ Tìm version đang active của nhân viên (chứa ngày hiện tại) """
+        today = date.today()
         for rec in self:
-            contract = self.env['hr.contract'].search([('employee_id', '=', rec.employee_id.id), ('state', '=', 'open')], limit=1)
-            rec.contract_id = contract.id if contract else False
-
+            if rec.employee_id:
+                # Tìm version có date_start <= hôm nay và (date_end >= hôm nay hoặc date_end là False)
+                version = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', today),
+                    '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
+                rec.contract_id = version.id if version else False
+            else:
+                rec.contract_id = False
 
     def cancel(self):
         self.write({'state': 'cancel'})
@@ -194,7 +202,7 @@ class ContractExtension(models.Model):
         return {
             'type': 'ir.actions.act_window',
             'name': _('Hợp đồng'),
-            'res_model': 'hr.contract',
+            'res_model': 'hr.version',
             'view_mode': 'form',
             'target': 'current',
             'context': {

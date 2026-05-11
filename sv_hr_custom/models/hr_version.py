@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from calendar import monthrange
 
 class HrContract(models.Model):
-    _inherit = 'hr.contract'
+    _inherit = 'hr.version'
 
     adjust_salary_transfer_ids = fields.One2many(
         'staff.transfer',
@@ -44,7 +44,7 @@ class HrContract(models.Model):
 
         result = {}
         if contract_id:
-            contracts = self.env['hr.contract'].browse(contract_id)
+            contracts = self.env['hr.version'].browse(contract_id)
             for rec in contracts:
                 if rec.employee_id and rec.employee_id.insurance_status == 'paying':
                 # insurance = self.env['sv.social.insurance'].search([('employee_id', '=', rec.employee_id.id), ('date_start', '<=', target_day)], order='date_start desc', limit=1)
@@ -91,9 +91,9 @@ class HrContract(models.Model):
         month_start = date(year, month, 1)
         month_end = date(year, month, days_in_month)
         # 1. Lấy công chuẩn để làm mẫu số
-        standard_work_map = self.env['hr.contract'].count_standard_work(contract_ids, month=month, year=year)
+        standard_work_map = self.env['hr.version'].count_standard_work(contract_ids, month=month, year=year)
         result = {}
-        contracts = self.env['hr.contract'].browse(contract_ids) if contract_ids else []
+        contracts = self.env['hr.version'].browse(contract_ids) if contract_ids else []
         fields_map = [
             ("Lương cơ bản", "wage"), ("Lương hiệu suất", "performance_salary"),
             ("Hỗ trợ ăn ca", "shift_meal_allowance"), ("Hỗ trợ xăng xe", "fuel_allowance"),

@@ -5,7 +5,7 @@
         <field name="model">hr.employee</field>
         <field name="inherit_id" ref="hr.view_employee_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='work_email']" position="before">
+            <xpath expr="//field[@name='onboard_time']" position="before">
                 <field name="employee_code" position="move"/>
                 <field name="old_employee_code" position="move"/>
                 <field name="job_id" string="Chức danh" required="1"/>
@@ -15,10 +15,7 @@
                 <field name="department_id" position="move"/>
                 <field name="group_id" domain="[('id', 'in', available_group_ids)]"/>
                 <field name="position_ids" widget="many2many_tags"/>
-            </xpath>
-
-            <xpath expr="//field[@name='parent_id']" position="after">
-                <field name="onboard_time" required="1"/>
+<!--                <field name="onboard_time" required="1"/>-->
                 <field name="mobile_phone" position="move"/>
                 <field name="work_email" position="move"/>
                 <field name="birthday" position="move"/>
@@ -29,38 +26,33 @@
                 <field name="parent_id" domain="[('work_status', '=', 'working')]"  string="Quản lý trực tiếp" />
                 <field name="coach_id" domain="[('work_status', '=', 'working')]"  string="Quản lý cấp trên" />
             </xpath>
-            <xpath expr="//field[@name='identification_id']" position="attributes">
-                <attribute name="required">1</attribute>
-            </xpath>
-            <xpath expr="//field[@name='mobile_phone']" position="attributes">
-                <attribute name="required">1</attribute>
-            </xpath>
-            <xpath expr="//field[@name='birthday']" position="attributes">
-                <attribute name="required">1</attribute>
-            </xpath>
-            <xpath expr="//field[@name='work_email']" position="attributes">
-                <attribute name="string">Mail công ty</attribute>
-            </xpath>
-            <xpath expr="//field[@name='category_ids']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="//field[@name='job_title']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
+
+<!--            <xpath expr="//field[@name='identification_id']" position="attributes">-->
+<!--                <attribute name="required">1</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='mobile_phone']" position="attributes">-->
+<!--                <attribute name="required">1</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='birthday']" position="attributes">-->
+<!--                <attribute name="required">1</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='work_email']" position="attributes">-->
+<!--                <attribute name="string">Mail công ty</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='category_ids']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='job_title']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
 
             <xpath expr="//field[@name='job_title']" position="attributes">
                 <attribute name="string">Chức vụ</attribute>
             </xpath>
 
-            <xpath expr="//field[@name='work_phone']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="//page[@name='skills_resume']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="//page[@name='skills_resume']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
+<!--            <xpath expr="//field[@name='work_phone']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
 
             <xpath expr="//field[@name='marital']" position="after">
                 <field name="count_children" />
@@ -149,18 +141,6 @@
                             </list>
                         </field>
                     </group>
-                </page>
-                <page name="contract_history" string='Lịch sử hợp đồng'>
-                    <field name="contract_ids" nolabel="1" readonly="True">
-                            <list default_order="date_start desc, id desc">
-                                <field name="name"/>
-                                <field name="date_start"/>
-                                <field name="date_end"/>
-                                <field name="contract_type_id"/>
-                                <field name="state"/>
-                                <field name="create_uid" string="Người đề xuất"/>
-                            </list>
-                        </field>
                 </page>
                 <page name="contract_salary_history" string='Lịch sử tổng thu nhập'>
                     <field name="salary_history_ids" nolabel="1" editable="bottom" create="false" edit="false">
@@ -301,21 +281,6 @@
         </field>
     </record>
 
-    <!-- Employee View -->
-    <record id="invisible_tab_payroll_hr_employee_view_form" model="ir.ui.view">
-        <field name="name">invisible.tab.payroll.hr.employee.view.form</field>
-        <field name="model">hr.employee</field>
-        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_form"/>
-        <field name="priority" eval="10"/>
-        <field name="arch" type="xml">
-            <xpath expr="//page[@name='hr_payroll']" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </xpath>
-        </field>
-    </record>
 
-    <record id="hr_gamification.hr_hr_employee_view_form" model="ir.ui.view">
-            <field name="active" eval="False"/>
-        </record>
 
 </odoo>

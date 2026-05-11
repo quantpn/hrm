@@ -71,6 +71,11 @@ class HrLeave(models.Model):
                                               store=True, copy=False)
     reject_reason = fields.Char(string='Lý do từ chối', )
 
+    @api.depends('real_number_work')
+    def compute_number_work(self):
+        for rec in self:
+            rec.number_work = rec.real_number_work
+
     @api.depends('employee_id', 'employee_id.area_category_id', 'overtime_type', 'day_type')
     def compute_allocation(self):
         for rec in self:
@@ -313,14 +318,11 @@ class HrLeave(models.Model):
             # is_business = bool(group and group.is_business)
             if not calendar:
             # if is_off or (not calendar and not required_shift and not is_business):
-                contract = self.env['hr.contract'].search([
-                    ('employee_id', '=', employee.id),
-                    ('state', '!=', 'draft'),
-                    ('date_start', '<=', att_date_local),
-                    '|',
-                    ('date_end', '=', False),
-                    ('date_end', '>=', att_date_local),
-                ], order='date_start desc', limit=1)
+                contract = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', att_date_local),
+                    '|', ('contract_date_end', '>=', att_date_local), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
                 if contract:
                     calendar = contract.resource_calendar_id
 
@@ -369,14 +371,11 @@ class HrLeave(models.Model):
             required_shift = bool(group and group.required_shift)
             is_business = bool(group and group.is_business)
             if not calendar and not required_shift and not is_business:
-                contract = self.env['hr.contract'].search([
-                    ('employee_id', '=', employee.id),
-                    ('state', '!=', 'draft'),
-                    ('date_start', '<=', att_date_local),
-                    '|',
-                    ('date_end', '=', False),
-                    ('date_end', '>=', att_date_local),
-                ], order='date_start desc', limit=1)
+                contract = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', att_date_local),
+                    '|', ('contract_date_end', '>=', att_date_local), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
                 if contract:
                     calendar = contract.resource_calendar_id
 

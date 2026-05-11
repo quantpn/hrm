@@ -108,11 +108,13 @@ class HrLeaveAllocation(models.Model):
     def create(self, vals_list):
         # Gọi hàm tạo với danh sách vals_list, hàm sẽ trả về một recordset các allocations
         allocations = super().create(vals_list)
-
+        today = fields.Date.today()
         for allocation in allocations:
-            contract = self.env['hr.contract'].sudo().search([
+            contract = self.env['hr.version'].search([
                 ('employee_id', '=', allocation.employee_id.id),
-                ('state', '=', 'open')], limit=1)
+                ('contract_date_start', '<=', today),
+                '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+            ], limit=1, order='contract_date_start desc')
 
             if contract:
                 creator_name = self.env.user.name

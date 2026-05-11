@@ -22,7 +22,7 @@
                                 <field name="company_id" invisible="1"/>
                                 <field name="employee_id" widget="many2one_avatar_employee"/>
                                 <field name="active_employee" invisible="1"/>
-                                <field name="date_start" string="Contract Start Date"/>
+                                <field name="contract_date_start"/>
                                 <field name="time_contract"/>
                                 <field name="old_contract_id"  domain="[('employee_id', '=', employee_id)]"/>
                                 <field name="standard_work" required="1"/>
@@ -30,7 +30,7 @@
                                 <field name="kpi_type"/>
                                 <field name="tax_form" />
                                 <field name="process_contract" invisible="1"/>
-                                <field name="date_end" string="Contract End Date"/>
+                                <field name="contract_date_end"/>
                                 <field name="company_country_id" invisible="1"/>
                                 <field name="country_code" invisible="1"/>
                                 <label for="resource_calendar_id"/>
@@ -115,6 +115,7 @@
         <field name="arch" type="xml">
             <list string="Contract Templates" default_order='name'>
                 <field name="name"/>
+                <field name="employee_id"/>
                 <field name="job_id"/>
                 <field name="department_id" optional="show"/>
                 <field name="currency_id" column_invisible="1"/>
@@ -130,7 +131,7 @@
     </record>
 
     <record id="action_hr_contract" model="ir.actions.act_window">
-        <field name="name">Contract Templates</field>
+        <field name="name">Hợp đồng</field>
         <field name="res_model">hr.version</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('employee_id', '!=', False)]</field>

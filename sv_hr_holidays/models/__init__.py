@@ -5,6 +5,6 @@ from . import hr_leave_accrual_plan_level
 from . import hr_leave_type
 from . import hr_employee
 from . import resource_calendar_leaves
-from . import hr_contract
+from . import hr_version
 from . import approval_progress
 from . import hr_compensatory_rest

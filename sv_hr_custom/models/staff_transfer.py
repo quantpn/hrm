@@ -107,7 +107,7 @@ class StaffTransfer(models.Model):
     other_two_allowance = fields.Monetary('Phụ cấp khác 2', tracking=True, compute='_compute_salary_components', inverse='_inverse_salary_components', store=True, readonly=False, )
     other_three_allowance = fields.Monetary('Phụ cấp khác 3', tracking=True, compute='_compute_salary_components', inverse='_inverse_salary_components', store=True,
                                             readonly=False, )
-    contract_id = fields.Many2one('hr.contract', 'Hợp đồng', compute='compute_contract', store=True)
+    contract_id = fields.Many2one('hr.version', 'Hợp đồng', compute='compute_version', store=True)
     negotiable_income = fields.Monetary('Thu nhập thỏa thuận', tracking=True, compute='compute_negotiable_income',
                                         store=True)
     total_salary = fields.Monetary('Tổng thu nhập', compute='compute_total_salary', store=True)
@@ -275,13 +275,15 @@ class StaffTransfer(models.Model):
 
 
     @api.depends('employee_id')
-    def compute_contract(self):
+    def compute_version(self):
         for rec in self:
             if rec.type in ('adjust_salary', 'concurrent', 'adjust') and rec.employee_id and rec.effective_date:
-                contract = self.env['hr.contract'].search(
-                    [('employee_id', '=', rec.employee_id.id), ('date_start', '<=', rec.effective_date),
-                '|', ('date_end', '>=', rec.effective_date), ('date_end', '=', False)], limit=1)
-                rec.contract_id = contract.id if contract else False
+                version = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', rec.effective_date),
+                    '|', ('contract_date_end', '>=', rec.effective_date), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
+                rec.contract_id = version.id if version else False
 
     @api.depends('department_id')
     def _compute_allowed_group_ids(self):
@@ -409,11 +411,11 @@ class StaffTransfer(models.Model):
             if not rec.employee_id or not rec.effective_date:
                 rec.current_salary = 0.0
                 continue
-            contract = self.env['hr.contract'].sudo().search([
+            contract = self.env['hr.version'].search([
                 ('employee_id', '=', rec.employee_id.id),
-                ('date_start', '<=', rec.effective_date),
-                '|', ('date_end', '=', False), ('date_end', '>=', rec.effective_date)
-            ], limit=1)
+                ('contract_date_start', '<=', rec.effective_date),
+                '|', ('contract_date_end', '>=', rec.effective_date), ('contract_date_end', '=', False)
+            ], limit=1, order='contract_date_start desc')
             if contract:
                 r_id = rec._origin.id if rec._origin else rec.id
                 r_eff_date = rec.effective_date
@@ -1139,9 +1141,9 @@ class StaffTransfer(models.Model):
 
     def _action_recompute_fields(self):
         self.compute_total_salary()
-        self.compute_contract()
+        self.compute_version()
         self._compute_possible_job_ids()
-        self.compute_contract()
+
 
     def unlink(self):
         if self.env.user.has_group('base.group_system'):

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
 
-    <record id="hr_contract_adjust_salary_view_form_inherit" model="ir.ui.view">
-        <field name="name">hr_contract_view_form_inherit</field>
-        <field name="model">hr.contract</field>
-        <field name="inherit_id" ref="sv_hr_contract.hr_contract_view_form_inherit"/>
+    <record id="hr_version_adjust_salary_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr_version_view_form_inherit</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="sv_hr_contract.hr_contract_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button name="action_create_salary_adjustment"

@@ -73,13 +73,18 @@ class ProbationaryAssessment(models.Model):
     manager_token = fields.Char(string="Manager Upload Token", readonly=True)
     time_contract = fields.Selection([('1', '30 ngày'), ('2', '60 ngày'), ('6', '6 tháng'), ('12', '12 tháng'), ('24', '24 tháng'), ('36', '36 tháng'),
                                       ('unlimit', 'Không xác định thời hạn')], 'Thời hạn hợp đồng', default='1')
-    contract_id = fields.Many2one('hr.contract', 'Hợp đồng liên quan', compute='compute_contract', store=True, readonly=False)
+    contract_id = fields.Many2one('hr.version', 'Hợp đồng liên quan', compute='compute_contract', store=True, readonly=False)
     reject_reason = fields.Char(string='Lý do từ chối', )
 
     @api.depends('employee_id')
     def compute_contract(self):
+        today = fields.Date.today()
         for rec in self:
-            contract = self.env['hr.contract'].search([('employee_id', '=', rec.employee_id.id), ('state', '=', 'open')], limit=1)
+            contract = self.env['hr.version'].search([
+                ('employee_id', '=', rec.employee_id.id),
+                ('contract_date_start', '<=', today),
+                '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+            ], limit=1, order='contract_date_start desc')
             rec.contract_id = contract.id if contract else False
             rec.date_start = contract.date_start if contract else False
             rec.date_end = contract.date_end if contract else False
@@ -161,7 +166,7 @@ class ProbationaryAssessment(models.Model):
         return {
             'name': 'Tạo Hợp Đồng',
             'type': 'ir.actions.act_window',
-            'res_model': 'hr.contract',
+            'res_model': 'hr.version',
             'view_mode': 'form',
             'target': 'current',
             'context': {

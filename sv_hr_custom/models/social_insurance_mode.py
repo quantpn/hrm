@@ -40,7 +40,7 @@ class SocialInsuranceMode(models.Model):
     date_back_to_work = fields.Date(string='Ngày trở lại làm việc', help='Ngày nhân viên trở lại làm việc sau khi nghỉ chế độ bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp')
     form_of_insurance = fields.Selection([('empty', 'Không có số tài khoản'), ('atm', 'ATM')], string='Hình thức nhận bảo hiểm',
                                          help='Hình thức bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp')
-    bank_account_id = fields.Many2one('res.partner.bank', 'Số tài khoản', related='employee_id.bank_account_id')
+    bank_account_id = fields.Many2one('res.partner.bank', 'Số tài khoản', )
     bank_id = fields.Many2one('res.bank', 'Tên ngân hàng', related='employee_id.bank_id')
     bank_user = fields.Char('Chủ tài khoản', related='employee_id.account_holder')
     hospital_type_id = fields.Many2one('hospital.type', string='Tuyến bệnh viện', help='Tuyến bệnh viện nơi nhân viên đăng ký khám chữa bệnh')
@@ -99,5 +99,3 @@ class SocialInsuranceMode(models.Model):
                 else:
                     raise UserError(_("Không thể tạo mã phiếu. Vui lòng kiểm tra sequence."))
         return super().create(vals_list)
-
-
