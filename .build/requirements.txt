@@ -1,3 +1,4 @@
 packaging
 py3o.template
 py3o.formats
+docxtpl
