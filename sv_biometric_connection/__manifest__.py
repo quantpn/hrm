@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Biometric Device Integration',
-    'version': '18.0.1.0.0',
+    'version': "19.0.1.0.0",
     'category': 'Human Resources',
     'summary': "Integrating Biometric Device  With HR",
     'description': "This module integrates Odoo with the biometric"
@@ -10,7 +10,9 @@
     'company': 'VDX',
     'maintainer': 'VDX',
     'website': "https://vdx.vn/",
-    'depends': ['base_setup', 'sv_hr_attendance', 'queue_job', 'mail'],
+    'depends': ['base_setup', 'queue_job', 'mail', 'hr',
+                'sv_hr_attendance',
+                ],
     'external_dependencies': {
         'python': ['pyzk'], },
     'data': [
@@ -25,7 +27,7 @@
     ],
 
     'license': 'AGPL-3',
-    'installable': False,
+    'installable': True,
     'auto_install': False,
     'application': False,
 }

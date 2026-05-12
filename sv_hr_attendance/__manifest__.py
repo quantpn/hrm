@@ -1,16 +1,17 @@
 {
     'name': 'Savani Attendance',
-    'version': '18.0.1.0.0',
+    'version': "19.0.1.0.0",
     'category': 'Hr Attendance',
     'sequence': 100,
     'summary': '',
     'website': '',
-    'depends': ['sv_hr',
-        'sv_hr_custom',
+    'depends': [
         'hr_attendance',
         'hr_holidays',
+        'sv_hr',
+        'sv_hr_custom',
         'sv_hr_holidays',
-
+        'queue_job',
                 ],
     'data': [
         'views/hr_attendance_view.xml',

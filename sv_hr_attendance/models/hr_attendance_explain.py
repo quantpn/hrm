@@ -258,35 +258,34 @@ class AttendanceExplanation(models.Model):
                     else:
                         rec.is_holiday = 1 + rec.explanation_work + round(rec.overtime_hours / hours, 3) * rec.coefficient
 
-
     @api.depends('employee_id', 'explanation_date')
     def _compute_is_trial_day(self):
         emp_ids = list(set(self.mapped('employee_id').ids))
         if not emp_ids:
+            for rec in self:
+                rec.is_trial_day = False
             return
         self.env.cr.execute("""
-                    SELECT c.employee_id, c.date_start, c.date_end,
-                           ct.code_contract_type = 'trial' AS is_trial
-                    FROM hr_contract c
-                    LEFT JOIN hr_contract_type ct ON ct.id = c.contract_type_id
-                    WHERE c.employee_id = ANY(%s)
-                      AND c.state NOT IN ('draft', 'cancel')
-                """, [emp_ids])
+                SELECT v.employee_id, v.contract_date_start, v.contract_date_end,
+                       ct.code_contract_type = 'trial' AS is_trial
+                FROM hr_version v
+                LEFT JOIN hr_contract_type ct ON ct.id = v.contract_type_id
+                WHERE v.employee_id = ANY(%s)
+                  AND v.contract_date_start IS NOT NULL
+            """, [emp_ids])
 
         contract_data = self.env.cr.fetchall()
         contract_map = defaultdict(list)
-
-        for emp_id, date_start, date_end, is_trial in contract_data:
+        for emp_id, contract_date_start, contract_date_end, is_trial in contract_data:
             contract_map[emp_id].append({
-                "start": date_start,
-                "end": date_end or date.max,
+                "start": contract_date_start,
+                "end": contract_date_end or date.max,
                 "is_trial": is_trial,
             })
-
         for rec in self:
             rec.is_trial_day = False
             att_date = rec.explanation_date
-            if att_date:
+            if att_date and rec.employee_id:
                 contracts = contract_map.get(rec.employee_id.id, [])
                 for contract in contracts:
                     if contract["start"] <= att_date <= contract["end"]:
@@ -1048,14 +1047,11 @@ class AttendanceExplanation(models.Model):
             required_shift = bool(group and group.required_shift)
             is_business = bool(group and group.is_business)
             if not calendar and not required_shift and not is_business:
-                contract = self.env['hr.contract'].search([
-                    ('employee_id', '=', employee.id),
-                    ('state', '!=', 'draft'),
-                    ('date_start', '<=', att_date_local),
-                    '|',
-                    ('date_end', '=', False),
-                    ('date_end', '>=', att_date_local),
-                ], order='date_start desc', limit=1)
+                contract = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', att_date_local),
+                    '|', ('contract_date_end', '>=', att_date_local), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
                 if contract:
                     calendar = contract.resource_calendar_id
             if calendar:

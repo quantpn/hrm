@@ -29,7 +29,7 @@
                 <field name="sum_meal_allowance"/>
             </xpath>
 
-            <xpath expr="//page[@name='worked_days_input']" position="before">
+            <xpath expr="//page[@name='worked_days']" position="before">
                 <page name="attendance_rate" string="Attendance Rate">
                     <field name="attendance_rate_ids" mode="list">
                         <list>

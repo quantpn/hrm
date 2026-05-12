@@ -7,7 +7,7 @@
     <!-- Menu -->
     <menuitem id="menu_salary_data"
               name="Dữ liệu tính lương"
-              parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"
+              parent="hr_work_entry_enterprise.menu_hr_payroll_root"
               sequence="90"/>
         <menuitem id="menu_salary_rank_category"
                   name="Danh mục cấp bậc lương"
@@ -74,16 +74,7 @@
 
         <menuitem id="menu_seniority_salary_reward" name="Thưởng cuối năm" parent="menu_salary_data" action="action_seniority_salary_reward" sequence="7"/>
 
-    <menuitem id="menu_insurance_premium_rate" name="Tỷ lệ đóng bảo hiểm" parent="hr_work_entry_contract_enterprise.menu_hr_payroll_configuration" action="action_insurance_premium_rate" sequence="8"/>
+    <menuitem id="menu_insurance_premium_rate" name="Tỷ lệ đóng bảo hiểm" parent="hr_work_entry_enterprise.menu_hr_payroll_configuration" action="action_insurance_premium_rate" sequence="8"/>
 
-    <record id="hr_payroll.menu_report_payroll" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
-    <record id="hr_payroll.menu_hr_payroll_headcount_action" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
-    <record id="hr_payroll.menu_hr_work_entry_report" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
 
 </odoo>
