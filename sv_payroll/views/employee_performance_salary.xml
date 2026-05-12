@@ -62,8 +62,8 @@
             <search>
                 <field name="name"/>
                 <field name="area_category_id" operator="child_of"/>
-                <group expand="0" string="Nhóm theo">
-                    <filter string="Khu vực" name="group_by_area" context="{'group_by':'area_category_id'}"/>
+                <group>
+                    <filter name="group_by_area" context="{'group_by':'area_category_id'}"/>
                 </group>
             </search>
         </field>

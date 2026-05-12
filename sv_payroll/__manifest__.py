@@ -1,19 +1,19 @@
 {
     'name': 'Savani Payroll',
-    'version': '18.0.1.0.0',
+    'version': "19.0.1.0.0",
     'category': 'Human Resources/Payroll',
     'sequence': 100,
     'summary': '',
     'website': '',
     'depends': [
         'hr_payroll',
-        'sv_hr', 'hr_work_entry_contract_enterprise', 'sv_hr_attendance','sv_widget'
+        'sv_hr', 'hr_work_entry_enterprise', 'sv_hr_attendance'
     ],
     'data': [
         'data/hr_work_entry_type_data.xml',
         'data/salary_rank_category_data.xml',
         'data/reward_rank_category_data.xml',
-        'data/hr_payroll_dashboard_warning_data.xml',
+        # 'data/hr_payroll_dashboard_warning_data.xml',
         'security/ir.model.access.csv',
         'views/hr_payslip_view.xml',
         'views/hr_attendance_view.xml',
@@ -36,6 +36,6 @@
         'wizard/wizard_report_attendances.xml',
     ],
 
-    'installable': False,
+    'installable': True,
     'license': 'LGPL-3',
 }

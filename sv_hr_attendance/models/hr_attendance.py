@@ -372,38 +372,42 @@ class HrAttendance(models.Model):
     def _compute_is_trial_day(self):
         emp_ids = list(set(self.mapped('employee_id').ids))
         if not emp_ids:
+            for rec in self:
+                rec.is_trial_day = False
             return
         self.env.cr.execute("""
-                SELECT c.employee_id, c.date_start, c.date_end, c.trial_date_start, c.trial_date_end,
-                       ct.code_contract_type = 'trial' AS is_trial
-                FROM hr_contract c
-                LEFT JOIN hr_contract_type ct ON ct.id = c.contract_type_id
-                WHERE c.employee_id = ANY(%s)
-                  AND c.state NOT IN ('draft')
+                SELECT v.employee_id, v.contract_date_start, v.contract_date_end, 
+                       v.trial_date_start, v.trial_date_end,
+                       ct.code_contract_type = 'trial' AS is_trial_type
+                FROM hr_version v
+                LEFT JOIN hr_contract_type ct ON ct.id = v.contract_type_id
+                WHERE v.employee_id = ANY(%s)
+                  AND v.contract_date_start IS NOT NULL
             """, [emp_ids])
 
-        contract_data = self.env.cr.dictfetchall()
-        contract_map = defaultdict(list)
-        for row in contract_data:
-            contract_map[row['employee_id']].append(row)
-
+        version_data = self.env.cr.dictfetchall()
+        version_map = defaultdict(list)
+        for row in version_data:
+            version_map[row['employee_id']].append(row)
         for rec in self:
             is_trial = False
             att_date = rec.attendance_date
-            if att_date:
-                contracts = contract_map.get(rec.employee_id.id, [])
-                for contract in contracts:
-                    if contract["date_start"] and contract["date_end"] and contract["date_start"] <= att_date <= contract["date_end"]:
-                        if contract["is_trial"]:
-                            is_trial = contract["is_trial"]
+            if att_date and rec.employee_id:
+                versions = version_map.get(rec.employee_id.id, [])
+                for v in versions:
+                    c_start = v['contract_date_start']
+                    c_end = v['contract_date_end']
+
+                    if c_start <= att_date and (not c_end or att_date <= c_end):
+                        if v['is_trial_type']:
+                            is_trial = True
+                            break
+                        t_start = v['trial_date_start']
+                        t_end = v['trial_date_end']
+                        if t_start and t_end and t_start <= att_date <= t_end:
+                            is_trial = True
                             break
 
-                        t_start = contract['trial_date_start']
-                        t_end = contract['trial_date_end']
-                        if t_start and t_end:
-                            if t_start <= att_date <= t_end:
-                                is_trial = True
-                                break
             rec.is_trial_day = is_trial
 
     @api.depends('explanation_ids.coefficient', 'explanation_ids.state', 'explanation_ids.explanation_reason',
@@ -1076,14 +1080,11 @@ class HrAttendance(models.Model):
             required_shift = bool(group and group.required_shift)
             is_business = bool(group and group.is_business)
             if not calendar and not required_shift and not is_business:
-                contract = self.env['hr.contract'].search([
-                    ('employee_id', '=', employee.id),
-                    ('state', '!=', 'draft'),
-                    ('date_start', '<=', att_date_local),
-                    '|',
-                    ('date_end', '=', False),
-                    ('date_end', '>=', att_date_local),
-                ], order='date_start desc', limit=1)
+                contract = self.env['hr.version'].search([
+                    ('employee_id', '=', rec.employee_id.id),
+                    ('contract_date_start', '<=', att_date_local),
+                    '|', ('contract_date_end', '>=', att_date_local), ('contract_date_end', '=', False)
+                ], limit=1, order='contract_date_start desc')
                 if contract:
                     calendar = contract.resource_calendar_id
             if not calendar or (calendar and calendar.name.strip().lower() == 'off'):
@@ -1355,13 +1356,11 @@ class HrAttendance(models.Model):
             return {}
         first_day = date(year, month, 1)
         last_day = date(year, month, calendar_lib.monthrange(year, month)[1])
-        contract = self.env['hr.contract'].sudo().search([
+        contract = self.env['hr.version'].search([
             ('employee_id', '=', employee.id),
-            ('state', '!=', 'draft'),
-            ('date_start', '<=', last_day),
-            '|', ('date_end', '>=', first_day), ('date_end', '=', False)
-        ], order='date_start desc', limit=1)
-
+            ('contract_date_start', '<=', last_day),
+            '|', ('contract_date_end', '>=', first_day), ('contract_date_end', '=', False)
+        ], limit=1, order='contract_date_start desc')
         today = fields.Date.today()
         attendances = self.sudo().search([
             ('employee_id', '=', employee.id),
@@ -1486,12 +1485,11 @@ class HrAttendance(models.Model):
             return {}
         first_day = date(year, month, 1)
         last_day = date(year, month, calendar_lib.monthrange(year, month)[1])
-        contract = self.env['hr.contract'].sudo().search([
+        contract = self.env['hr.version'].search([
             ('employee_id', '=', employee.id),
-            ('state', '!=', 'draft'),
-            ('date_start', '<=', last_day),
-            '|', ('date_end', '>=', first_day), ('date_end', '=', False)
-        ], order='date_start desc', limit=1)
+            ('contract_date_start', '<=', last_day),
+            '|', ('contract_date_end', '>=', first_day), ('contract_date_end', '=', False)
+        ], limit=1, order='contract_date_start desc')
 
         today = fields.Date.today()
         attendances = self.sudo().search([
@@ -1607,15 +1605,14 @@ class HrAttendance(models.Model):
             return {}
         first_day = date(year, month, 1)
         last_day = date(year, month, calendar_lib.monthrange(year, month)[1])
-        contract = self.env['hr.contract'].sudo().search([
+        contract = self.env['hr.version'].search([
             ('employee_id', '=', employee.id),
-            ('state', '!=', 'draft'),
-            ('date_start', '<=', last_day),
-            '|', ('date_end', '>=', first_day), ('date_end', '=', False)
-        ], order='date_start desc', limit=1)
+            ('contract_date_start', '<=', last_day),
+            '|', ('contract_date_end', '>=', first_day), ('contract_date_end', '=', False)
+        ], limit=1, order='contract_date_start desc')
         standard_work = 0.0
         if contract:
-            standard_work_map = self.env['hr.contract'].sudo().count_standard_work(contract.ids, month=month, year=year)
+            standard_work_map = self.env['hr.version'].sudo().count_standard_work(contract.ids, month=month, year=year)
             standard_work = standard_work_map.get(contract.id, 0.0)
         attendances = self.sudo().search([
             ('employee_id', '=', employee.id),
@@ -1668,15 +1665,14 @@ class HrAttendance(models.Model):
             return {}
         first_day = date(year, month, 1)
         last_day = date(year, month, calendar_lib.monthrange(year, month)[1])
-        contract = self.env['hr.contract'].sudo().search([
+        contract = self.env['hr.version'].search([
             ('employee_id', '=', employee.id),
-            ('state', '!=', 'draft'),
-            ('date_start', '<=', last_day),
-            '|', ('date_end', '>=', first_day), ('date_end', '=', False)
-        ], order='date_start desc', limit=1)
+            ('contract_date_start', '<=', last_day),
+            '|', ('contract_date_end', '>=', first_day), ('contract_date_end', '=', False)
+        ], limit=1, order='contract_date_start desc')
         standard_work = 0.0
         if contract:
-            standard_work_map = self.env['hr.contract'].sudo().count_standard_work(contract.ids, month=month, year=year)
+            standard_work_map = self.env['hr.version'].sudo().count_standard_work(contract.ids, month=month, year=year)
             standard_work = standard_work_map.get(contract.id, 0.0)
         attendances = self.sudo().search([
             ('employee_id', '=', employee.id),
@@ -1829,13 +1825,11 @@ class HrAttendance(models.Model):
     def _get_hours_per_day(self):
         """Lấy số giờ làm việc tiêu chuẩn từ hợp đồng có hiệu lực tại ngày chấm công"""
         self.ensure_one()
-        contract = self.env['hr.contract'].search([
+        contract = self.env['hr.version'].search([
             ('employee_id', '=', self.employee_id.id),
-            ('date_start', '<=', self.attendance_date),
-            '|',
-            ('date_end', '=', False),
-            ('date_end', '>=', self.attendance_date)
-        ], limit=1)
+            ('contract_date_start', '<=', self.attendance_date),
+            '|', ('contract_date_end', '>=', self.attendance_date), ('contract_date_end', '=', False)
+        ], limit=1, order='contract_date_start desc')
         calendar = contract.resource_calendar_id if contract else None
         return calendar.hours_per_day if calendar and calendar.hours_per_day else 8.25
 
@@ -1916,13 +1910,12 @@ class HrAttendance(models.Model):
         for row in results:
             emp_id = row['employee_id']
             total_hours = row['total_ot_hours']
-            contract = self.env['hr.contract'].sudo().search([
+            contract = self.env['hr.version'].search([
                 ('employee_id', '=', emp_id),
-                ('date_start', '<=', today),
-                '|',
-                ('date_end', '=', False),
-                ('date_end', '>=', today)
-            ], limit=1)
+                ('contract_date_start', '<=', today),
+                '|', ('contract_date_end', '>=', today), ('contract_date_end', '=', False)
+            ], limit=1, order='contract_date_start desc')
+
             calendar = contract.resource_calendar_id if contract else None
             hours_per_day = calendar.hours_per_day if calendar and calendar.hours_per_day else 8.25
             diff_days = total_hours / hours_per_day

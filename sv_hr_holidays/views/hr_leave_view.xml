@@ -225,6 +225,125 @@
         </field>
     </record>
 
+    <record id="hr_leave_view_form_special" model="ir.ui.view">
+        <field name="name">hr.leave.view.form.special</field>
+        <field name="model">hr.leave</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form class="o_hr_leave_form">
+            <field name="code" invisible="1"/>
+            <header>
+<!--                <button string="Tính lại tất cả trường" name="action_recompute_fields" type="object"/>-->
+<!--                <button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not can_approve or not id"/>-->
+<!--                <button string="Validate" name="action_approve" invisible="not can_validate or can_approve or not id" type="object" class="oe_highlight"/>-->
+<!--                <button string="Back to Approval" name="action_back_to_approval" type="object" invisible="not can_back_to_approve or not id"/>-->
+<!--                <button string="Refuse" name="action_refuse" type="object" invisible="not can_refuse or not id"/>-->
+<!--                <button string="Cancel" name="action_cancel" type="object" invisible="not can_cancel or not id"/>-->
+                <field name="state" widget="statusbar"/>
+            </header>
+            <sheet>
+                <field name="leave_type_request_unit" invisible="1"/>
+                <group colspan="2">
+                    <group>
+                        <field name="type" invisible="1" readonly="1"/>
+                        <field name="employee_code"/>
+                        <field name="employee_id" readonly="state=='validate'"/>
+                        <field name="division_id"/>
+                        <field name="department_id" readonly="1"/>
+                        <field name="group_id"/>
+                        <field name="job_id"/>
+                        <field name="resource_calendar_id" required="1" string="Ca làm việc" readonly="state not in ('confirm', 'validate1')"/>
+<!--                        <field name="allocation_remaining"/>-->
+                        <field name="remaining_days_display"/>
+                    </group>
+                    <group name="col_left">
+                            <field name="employee_id" invisible="1" readonly="1" force_save="1"/>
+                            <field name="employee_company_id" invisible="1"/>
+                            <field name="type" readonly="1" invisible="0"/>
+                            <field name="holiday_status_id" force_save="1"
+                                domain="[ ('type', '=', type),
+                                    '|',
+                                        ('requires_allocation', '=', 'no'),
+                                        '&amp;',
+                                            ('has_valid_allocation', '=', True),
+                                            '|',
+                                                ('allows_negative', '=', True),
+                                                '&amp;',
+                                                    ('virtual_remaining_leaves', '&gt;', 0),
+                                                    ('allows_negative', '=', False),
+                                ]"
+                                context="{'employee_id': employee_id, 'default_date_from': date_from, 'default_date_to': date_to}"
+                                options="{'no_create': True, 'no_open': True, 'request_type': 'leave'}"
+                                readonly="state in ['cancel', 'refuse', 'validate']"/>
+                            <field name="date_from" invisible="1"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="request_date_from" invisible="1"/>
+                            <field name="request_date_to" invisible="1"/>
+                            <!-- half day or custom hours: only show one date -->
+                            <label for="request_date_from" invisible="not request_unit_half and not request_unit_hours" string="Ngày" />
+                            <label for="request_date_from" invisible="request_unit_half or request_unit_hours" string="Ngày" />
+                            <div class="o_row" invisible="not request_unit_half and not request_unit_hours">
+                                <field name="request_date_from" class="oe_inline" string="Date" readonly="state not in ('confirm', 'validate1')" />
+                                <field name="request_date_from_period" invisible="not request_unit_half" required="request_unit_half"
+                                       readonly="state not in ('confirm', 'validate1')"/>
+                            </div>
+                            <!-- full days: show date start/end with daterange -->
+                            <div class="o_row" invisible="request_unit_half or request_unit_hours">
+                                <field
+                                    name="request_date_from"
+                                    widget="daterange"
+                                    readonly="state not in ('confirm', 'validate1')"
+                                    required="not date_from or not date_to"
+                                    options="{'end_date_field': 'request_date_to'}"/>
+                                <field name="request_date_to" invisible="1" />
+                            </div>
+                            <label for="request_unit_half" string="" invisible="leave_type_request_unit == 'day'"/>
+                            <div class="o_row o_row_readonly oe_edit_only" style="margin-left: -2px;" invisible="leave_type_request_unit == 'day'">
+                                <field name="request_unit_half" class="oe_inline" invisible="leave_type_request_unit == 'day'" readonly="state not in ('confirm', 'validate1')" />
+                                <label for="request_unit_half" invisible="leave_type_request_unit == 'day'" />
+                                <field name="request_unit_hours" invisible="leave_type_request_unit != 'hour'" readonly="state not in ('confirm', 'validate1')" class="ms-5" />
+                                <label for="request_unit_hours" invisible="leave_type_request_unit != 'hour'" />
+                            </div>
+                            <label for="request_hour_from" string="" invisible="not request_unit_hours"/>
+                            <div class="o_row o_row_readonly" invisible="not request_unit_hours">
+                                <label for="request_hour_from" string="From" />
+                                <field name="request_hour_from" invisible="not request_unit_hours" readonly="state == 'validate'" required="request_unit_hours" widget="float_time_selection" placeholder="00:00"/>
+                                <label for="request_hour_to" string="To" />
+                                <field name="request_hour_to" invisible="not request_unit_hours" readonly="state == 'validate'" required="request_unit_hours" widget="float_time_selection"/>
+                            </div>
+                            <field name="number_of_days" invisible="1"/>
+                            <field name="number_of_hours" invisible="1"/>
+                            <field name="duration_display" readonly="1" invisible="0"/>
+                            <field name="is_nb_leave"  invisible="1"/>
+                            <field name="leave_hours" force_save="1" invisible="not is_nb_leave" readonly="state=='validate'" required="1"/>
+                            <field name="real_number_work" force_save="1" readonly="1" required="1"/>
+                        </group>
+                </group>
+                <group>
+                    <field name="supported_attachment_ids" widget="many2many_binary" nolabel="1" invisible="state != 'confirm'" colspan="2"/>
+                </group>
+                <notebook>
+                    <page string="Tiến trình duyệt" name="x_approval_progress_ids">
+                        <field name="x_approval_progress_ids" nolabel="1" context="{'purchase_approval': True}" invisible="state in ('draft')">
+                                <list editable="bottom" create="0" delete="0" decoration-success="progress_status in ['approved',]" decoration-info="progress_status in ['approving']" decoration-bf="progress_status == 'approving' and {'color': 'green', 'font-weight': 'bold'}">
+                                    <field name="approval_template_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="step_approval_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="approval_user_ids" readonly="1" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="approve_user_id" readonly="1"/>
+                                    <field name="description"/>
+                                    <field name="progress_check" readonly="1"/>
+                                    <field name="progress_status" column_invisible="1"/>
+                                </list>
+                            </field>
+                    </page>
+                </notebook>
+            </sheet>
+            <div class="o_attachment_preview"/>
+            <chatter reload_on_post="True" reload_on_attachment="True"/>
+            </form>
+        </field>
+    </record>
+
     <record id="hr_leave_action_my_custom" model="ir.actions.act_window">
         <field name="name">Đơn xin nghỉ (Phép, Bù, KL, CĐ)</field>
         <field name="res_model">hr.leave</field>
@@ -233,7 +352,7 @@
         <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_manager"/>
         <field name="view_ids" eval="[(5, 0, 0),
                 (0, 0, {'view_mode': 'list', 'view_id': ref('sv_hr_holidays.hr_leave_view_list_custom')}),
-                (0, 0, {'view_mode': 'form', 'view_id': ref('hr_holidays.hr_leave_view_form')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('sv_hr_holidays.hr_leave_view_form_special')}),
                 (0, 0, {'view_mode': 'kanban', 'view_id': ref('hr_holidays.hr_leave_view_kanban_my')})]"/>
         <field name="domain">[ ('type', '=', 'leave')]</field>
     </record>

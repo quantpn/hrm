@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <menuitem id="menu_revenue_data_warehouse" name="Revenue From Data Warehouse"
-              parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"
+              parent="hr_work_entry_enterprise.menu_hr_payroll_root"
               sequence="80"
               groups="hr_payroll.group_hr_payroll_manager">
     </menuitem>

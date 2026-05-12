@@ -62,8 +62,8 @@
             <search>
                 <field name="name"/>
                 <field name="year"/>
-                <group expand="0" string="Nhóm theo">
-                    <filter string="Năm" name="group_by_year" context="{'group_by':'year'}"/>
+                <group>
+                    <filter name="group_by_year" context="{'group_by':'year'}"/>
                 </group>
             </search>
         </field>

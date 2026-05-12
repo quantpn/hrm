@@ -94,29 +94,30 @@ class HrEmployee(models.Model):
         ('other', 'Other')
     ], string='Giới tính', tracking=True)
 
-    @api.depends('overtime_ids.duration', 'attendance_ids', 'attendance_ids.overtime_status')
+    @api.depends('attendance_ids', 'attendance_ids.overtime_status', 'attendance_ids.validated_overtime_hours')
     def _compute_total_overtime(self):
         mapped_validated_overtimes = dict(self.env['hr.attendance']._read_group(
-            domain=[('overtime_status', '=', 'approved')],
+            domain=[('overtime_status', '=', 'approved'), ('employee_id', 'in', self.ids)],
             groupby=['employee_id'],
             aggregates=['validated_overtime_hours:sum']
         ))
 
-        mapped_overtime_adjustments = dict(self.env['hr.attendance.overtime']._read_group(
-            domain=[('adjustment', '=', True)],
+        mapped_overtime_adjustments = dict(self.env['hr.attendance.overtime.line']._read_group(
+            domain=[('employee_id', 'in', self.ids)],
             groupby=['employee_id'],
-            aggregates=['duration:sum']
+            aggregates=['manual_duration:sum']
         ))
-
         mapped_ot_explanations = dict(self.env['hr.attendance.explanation']._read_group(
-            domain=[('state', '=', 'approved')],  # chỉ lấy giải trình công đã duyệt
+            domain=[('state', '=', 'approved'), ('employee_id', 'in', self.ids)],
             groupby=['employee_id'],
             aggregates=['timeoff_hours:sum']
         ))
 
         for employee in self:
-            employee.total_overtime = (mapped_validated_overtimes.get(employee, 0) + mapped_overtime_adjustments.get(employee, 0) +
-                                       mapped_ot_explanations.get(employee, 0)) + 99999
+            actual_ot = mapped_validated_overtimes.get(employee, 0)
+            adj_ot = mapped_overtime_adjustments.get(employee, 0)
+            expl_ot = mapped_ot_explanations.get(employee, 0)
+            employee.total_overtime = actual_ot + adj_ot + expl_ot
 
     @api.depends('name')
     def _compute_account_holder(self):

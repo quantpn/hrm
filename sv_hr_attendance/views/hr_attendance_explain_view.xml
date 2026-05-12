@@ -175,8 +175,8 @@
                 <filter string="Hủy bỏ" name="cancelled" domain="[('state', '=', 'cancel')]"/>
                 <separator/>
                 <filter name="filter_current_year" date="explanation_date" default_period="year" string="Năm hiện hành"/>
-                <group expand="0" string="Nhóm theo">
-                    <filter string="Nhóm/ Chi nhánh" name="group_by_group_id" context="{'group_by': 'group_id'}"/>
+                <group>
+                    <filter name="group_by_group_id" context="{'group_by': 'group_id'}"/>
                 </group>
             </search>
         </field>
