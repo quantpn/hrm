@@ -4,10 +4,12 @@ import json
 from odoo import api, http, SUPERUSER_ID
 from odoo.modules.registry import Registry
 from odoo.http import request
+import base64
+
 _logger = logging.getLogger(__name__)
 
 
-class RecheckController(http.Controller):
+class MainController(http.Controller):
 
     @http.route('/recheck/image/<int:attachment_id>', type='http', auth='none')
     def get_recheck_image(self, attachment_id, **kwargs):
@@ -113,3 +115,124 @@ class RecheckController(http.Controller):
             }
         except Exception as e:
             return {"status": False, "message": f"Lỗi hệ thống khi gửi mail: {str(e)}"}
+
+
+    @http.route('/api/models/hr-employee/execute/get_employee_infor', type='json', auth='user', methods=['POST'], csrf=False)
+    def api_execute_get_employee_infor(self):
+        try:
+            current_user = request.env.user
+            if not current_user:
+                return {
+                    'status': 'error',
+                    'message': 'Invalid or expired session.'
+                }
+            employee_model = request.env['hr.employee']
+            employee_data = employee_model.get_employee_infor()
+            if not employee_data:
+                return {
+                    'status': 'error',
+                    'message': 'This user account is not linked to any employee record.'
+                }
+            return {
+                'status': 'success',
+                'data': employee_data
+            }
+        except Exception as e:
+            return {
+                'status': 'error',
+                'message': f'System error during API execution: {str(e)}'
+            }
+
+    @http.route('/api/app/login-logo', type='http', auth='public', methods=['GET'], csrf=False)
+    def get_mobile_login_logo(self):
+        try:
+            company = request.env['res.company'].sudo().search([], order='id asc', limit=1)
+            if not company or not company.logo:
+                return request.make_response(b'', headers=[('Content-Type', 'image/png')])
+
+            logo_base64 = company.logo
+            image_data = base64.b64decode(logo_base64)
+            if image_data.startswith(b'\x89PNG'):
+                mime_type = 'image/png'
+            elif image_data.startswith(b'\xff\xd8\xff'):
+                mime_type = 'image/jpeg'
+            elif image_data.startswith(b'GIF8'):
+                mime_type = 'image/gif'
+            elif image_data.startswith(b'RIFF') and image_data[8:12] == b'WEBP':
+                mime_type = 'image/webp'
+            else:
+                mime_type = 'application/octet-stream'
+            return request.make_response(
+                image_data,
+                headers=[
+                    ('Content-Type', mime_type),
+                    ('Content-Length', str(len(image_data))),
+                    ('Cache-Control', 'max-age=86400, public')
+                ]
+            )
+        except Exception:
+            return request.make_response(b'', headers=[('Content-Type', 'image/png')])
+
+    @http.route('/api/models/resource-calendar/execute/get_infor_calendar', type='json', auth='user', methods=['POST'], csrf=False)
+    def get_employee_resource_calendar_info(self):
+        try:
+            resource_model = request.env['resource.calendar']
+            result = resource_model.get_infor_calendar()
+            return {
+                'status': 'success',
+                'data': result
+            }
+        except Exception as exc:
+            _logger.error("Error occurred while fetching calendar info: %s", str(exc))
+            return {
+                'status': 'error',
+                'message': str(exc)
+            }
+
+    @http.route('/api/models/sv-division/execute/get_infor_employee_division', type='json', auth='user', methods=['POST'], csrf=False)
+    def get_infor_employee_division(self):
+        try:
+            division_model = request.env['sv.division']
+            result = division_model.get_infor_employee_division()
+            return {
+                'status': 'success',
+                'data': result
+            }
+        except Exception as exc:
+            _logger.error("Error occurred while fetching division info: %s", str(exc))
+            return {
+                'status': 'error',
+                'message': str(exc)
+            }
+
+    @http.route('/api/models/sv-employee-group/execute/get_infor_employee_group', type='json', auth='user', methods=['POST'], csrf=False)
+    def get_infor_employee_group(self):
+        try:
+            group_model = request.env['sv.employee.group']
+            result = group_model.get_infor_employee_group()
+            return {
+                'status': 'success',
+                'data': result
+            }
+        except Exception as exc:
+            _logger.error("Error occurred while fetching group info: %s", str(exc))
+            return {
+                'status': 'error',
+                'message': str(exc)
+            }
+
+    @http.route('/api/models/hr-department/execute/get_infor_employee_department', type='json', auth='user', methods=['POST'], csrf=False)
+    def get_infor_employee_department(self):
+        try:
+            department_model = request.env['hr.department']
+            result = department_model.get_infor_employee_department()
+            return {
+                'status': 'success',
+                'data': result
+            }
+        except Exception as exc:
+            _logger.error("Error occurred while fetching department info: %s", str(exc))
+            return {
+                'status': 'error',
+                'message': str(exc)
+            }

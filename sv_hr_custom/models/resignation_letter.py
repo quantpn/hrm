@@ -191,11 +191,8 @@ class ResignationLetter(models.Model):
             raise ValidationError('Không được hủy phiếu "Đã phê duyệt"')
 
         if  'state' in vals and vals['state'] == 'approved':
-            # cập nhật ngày nghỉ việc vào hợp đồng (ngày thanh lý hợp đồng)
             if self.contract_id:
                 self.contract_id.terminate_contract_date = self.day_off
-                if self.day_off <= date.today():
-                    self.contract_id.state = 'close'
             if self.day_off <= date.today():
                 self.employee_quited()
             self.create_work_status_history()

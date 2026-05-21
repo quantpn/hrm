@@ -707,6 +707,27 @@ class HrEmployee(models.Model):
             })
         return data
 
+
+    @api.model
+    def change_avatar(self, employee_id, file_data_list):
+        file_data = file_data_list[0] or []
+        if not employee_id or not file_data:
+            raise UserError("Thiếu dữ liệu nhân viên hoặc file.")
+
+        employee = self.sudo().browse(employee_id)
+        if not employee.exists():
+            raise UserError(f"Không tìm thấy nhân viên với ID: {employee_id}.")
+
+        base64_data = file_data.get('datas')
+        if not base64_data:
+            raise UserError("Thiếu dữ liệu ảnh (base64).")
+
+        try:
+            employee.write({'image_1920': base64_data})
+            return True
+        except Exception as exc:
+            raise UserError("Không thể upload avatar, vui lòng thử lại.") from exc
+
     @api.model
     def get_employee_infor(self):
         employee = self.sudo().search([('user_id', '=', self._uid)], limit=1)
@@ -961,79 +982,34 @@ class HrEmployee(models.Model):
 
     @api.model
     def get_approval_infor(self):
-        user_id = self._uid
-        approve_attendance_explanation = False
-        approve_hr_leave = False
-        approve_resignation_letter = False
-        approve_staff_transfer = False
-        data = {
-            "approve_hr_attendance_explanation": approve_attendance_explanation,
-            'approve_hr_leave': approve_hr_leave,
-            "approve_resignation_letter": approve_resignation_letter,
-            "approve_staff_transfer": approve_staff_transfer,
+        current_user_id = self._uid
+        approval_data = {
+            "approve_hr_attendance_explanation": False,
+            "approve_hr_leave": False,
+            "approve_resignation_letter": False,
+            "approve_staff_transfer": False,
         }
-
-        # Tìm các template duyệt áp dụng cho giải trình công
+        model_mapping = {
+            'hr.attendance.explanation': 'approve_hr_attendance_explanation',
+            'hr.leave': 'approve_hr_leave',
+            'resignation.letter': 'approve_resignation_letter',
+            'staff.transfer': 'approve_staff_transfer'
+        }
         templates = self.env['approval.template'].sudo().search([
-            ('model_name', '=', 'hr.attendance.explanation')
+            ('model_name', 'in', list(model_mapping.keys()))
         ])
         for template in templates:
-            for template_stage in template.stages:
-                stage = template_stage.stage_id
-                if not stage:
-                    continue
-                if user_id in template_stage.users.ids:
-                    data["approve_hr_attendance_explanation"] = True
-                    break
-            if data["approve_hr_attendance_explanation"]:
-                break
-
-        # Tìm các template duyệt áp dụng cho nghỉ phép
-        leave_templates = self.env['approval.template'].sudo().search([
-            ('model_name', '=', 'hr.leave')
-        ])
-        for template in leave_templates:
-            for template_stage in template.stages:
-                stage = template_stage.stage_id
-                if not stage:
-                    continue
-                if user_id in template_stage.users.ids:
-                    data["approve_hr_leave"] = True
-                    break
-            if data["approve_hr_leave"]:
-                break
-
-        # Tìm các template duyệt áp dụng cho Đơn xin nghỉ việc.
-        templates = self.env['approval.template'].sudo().search([
-            ('model_name', '=', 'resignation.letter')
-        ])
-        for template in templates:
-            for template_stage in template.stages:
-                stage = template_stage.stage_id
-                if not stage:
-                    continue
-                if user_id in template_stage.users.ids:
-                    data["approve_resignation_letter"] = True
-                    break
-            if data["approve_resignation_letter"]:
-                break
-
-        # Tìm các template duyệt áp dụng cho Đơn xin nghỉ việc.
-        templates = self.env['approval.template'].sudo().search([
-            ('model_name', '=', 'staff.transfer')
-        ])
-        for template in templates:
-            for template_stage in template.stages:
-                stage = template_stage.stage_id
-                if not stage:
-                    continue
-                if user_id in template_stage.users.ids:
-                    data["approve_staff_transfer"] = True
-                    break
-            if data["approve_staff_transfer"]:
-                break
-
-        return data
+            target_key = model_mapping.get(template.model_name)
+            if approval_data[target_key]:
+                continue
+            has_permission = any(
+                current_user_id in stage.users.ids
+                for stage in template.stages
+                if stage.stage_id
+            )
+            if has_permission:
+                approval_data[target_key] = True
+        return approval_data
 
     def recompute_employee_infor(self):
         employees = self.search([])

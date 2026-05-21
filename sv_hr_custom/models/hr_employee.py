@@ -345,25 +345,6 @@ class HrEmployee(models.Model):
         user_ids.sudo().write({'active': False})
 
 
-    @api.model
-    def change_avatar(self, employee_id, file_data_list):
-        file_data = file_data_list[0] or []
-        if not employee_id or not file_data:
-            raise UserError("Thiếu dữ liệu nhân viên hoặc file.")
-
-        employee = self.sudo().browse(employee_id)
-        if not employee.exists():
-            raise UserError(f"Không tìm thấy nhân viên với ID: {employee_id}.")
-
-        base64_data = file_data.get('datas')
-        if not base64_data:
-            raise UserError("Thiếu dữ liệu ảnh (base64).")
-
-        try:
-            employee.write({'image_1920': base64_data})
-            return True
-        except Exception as exc:
-            raise UserError("Không thể upload avatar, vui lòng thử lại.") from exc
 
     @api.model
     def get_employee_social_insurance(self):
