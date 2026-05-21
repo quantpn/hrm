@@ -93,6 +93,7 @@ class HrEmployee(models.Model):
         ('female', 'Female'),
         ('other', 'Other')
     ], string='Giới tính', tracking=True)
+    fcm_token = fields.Char(string='Firebase Device Token')
 
     @api.depends('attendance_ids', 'attendance_ids.overtime_status', 'attendance_ids.validated_overtime_hours')
     def _compute_total_overtime(self):

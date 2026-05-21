@@ -109,15 +109,10 @@ class ResUsers(models.Model):
         self.ensure_one()
         if self.env.company not in self.company_ids:
             raise AccessError(_("You are not allowed to create an employee because the user does not have access rights for %s", self.env.company.name))
-        department = self.env['hr.department'].search([('code', '=', 'KHOTONG')], limit=1)
-        area_category = self.env['area.category'].search([('type', '=', 'inventory')], limit=1)
         employee_code = f"{self.login}_{datetime.now().strftime('%Y%m%d%H%M%S')}"
         self.env['hr.employee'].create(dict(
             name=self.name,
             company_id=self.env.company.id,
-            department_id=department.id if department else False,
-            marital='single',
-            area_category_id=area_category.id if area_category else False,
             employee_code=employee_code,
             **self.env['hr.employee']._sync_user(self)
         ))
