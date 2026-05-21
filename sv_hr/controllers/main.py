@@ -5,11 +5,156 @@ from odoo import api, http, SUPERUSER_ID
 from odoo.modules.registry import Registry
 from odoo.http import request
 import base64
-
+import odoo
 _logger = logging.getLogger(__name__)
 
 
 class MainController(http.Controller):
+
+    def _sanitize_and_get_model(self, model_name):
+        sanitized_model = model_name.replace('-', '.')
+        if sanitized_model not in request.env:
+            return None
+        return request.env[sanitized_model]
+
+    @http.route('/api/models/<string:model_name>/execute/<string:func_name>', type='json', auth='user', methods=['POST'], csrf=False)
+    def api_generic_execute_func(self, model_name, func_name):
+        try:
+            model_env = self._sanitize_and_get_model(model_name)
+            if model_env is None:
+                return {'status': 'error', 'message': f"Model '{model_name}' not found."}
+
+            body_data = request.dispatcher.jsonrequest or {}
+            args = body_data.get('args', [])
+            func_kwargs = body_data.get('kwargs', body_data)
+            context = body_data.get('context', {})
+
+            if context:
+                model_env = model_env.with_context(**context)
+
+            if not hasattr(model_env, func_name):
+                return {'status': 'error', 'message': f"Function '{func_name}' not found on model '{model_name}'."}
+
+            res = getattr(model_env, func_name)(*args, **func_kwargs)
+            return {'status': 'success', 'data': res}
+
+        except Exception as exc:
+            _logger.error("Error executing %s on %s: %s", func_name, model_name, str(exc))
+            return {'status': 'error', 'message': str(exc)}
+
+    @http.route('/api/models/<string:model_name>/upload_files/<string:func_name>', type='http', auth='user', methods=['POST'], csrf=False)
+    def api_generic_upload_files(self, model_name, func_name):
+        try:
+            model_env = self._sanitize_and_get_model(model_name)
+            if model_env is None:
+                return request.make_response('{"status": "error", "message": "Model not found."}', headers=[('Content-Type', 'application/json')])
+
+            params = request.params
+            res_id = int(params.get('res_id', 0))
+            context_str = params.get('context', '{}')
+
+            try:
+                context = json.loads(context_str)
+            except Exception:
+                context = {}
+
+            file_data_list = []
+            files = request.httprequest.files.getlist('files')
+
+            for upload_file in files:
+                file_content = upload_file.read()
+                base64_content = base64.b64encode(file_content).decode('utf-8')
+                file_data_list.append({
+                    'name': upload_file.filename,
+                    'datas': base64_content,
+                    'mimetype': upload_file.content_type,
+                    'res_id': res_id,
+                    'res_model': model_env._name,
+                })
+
+            if not hasattr(model_env, func_name):
+                return request.make_response('{"status": "error", "message": "Function not found."}', headers=[('Content-Type', 'application/json')])
+
+            if context:
+                model_env = model_env.with_context(**context)
+
+            res = getattr(model_env, func_name)(res_id, file_data_list)
+            return request.make_response(
+                json.dumps({'status': 'success', 'data': res, 'message': 'Upload success'}),
+                headers=[('Content-Type', 'application/json')]
+            )
+
+        except Exception as exc:
+            _logger.error("Error in upload files to %s: %s", model_name, str(exc))
+            return request.make_response(f'{{"status": "error", "message": "{str(exc)}"}}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/api/models/<string:model_name>/download_file/<int:attachment_id>', type='http', auth='user', methods=['GET'], csrf=False)
+    def api_generic_download_file(self, attachment_id):
+        try:
+            attachment = request.env['ir.attachment'].sudo().browse(attachment_id)
+            if not attachment.exists() or not attachment.datas:
+                return request.make_response('File Not Found', status=404)
+
+            file_content = base64.b64decode(attachment.datas)
+            mimetype = attachment.mimetype or 'application/octet-stream'
+            file_name = attachment.name or 'file'
+
+            return request.make_response(
+                file_content,
+                headers=[
+                    ('Content-Type', mimetype),
+                    ('Content-Length', str(len(file_content))),
+                    ('Content-Disposition', f'attachment; filename="{file_name}"')
+                ]
+            )
+        except Exception as exc:
+            _logger.error("Error downloading attachment %s: %s", attachment_id, str(exc))
+            return request.make_response('Internal Server Error', status=500)
+
+
+    @http.route('/api/models/search/<string:model_name>', type='json', auth='user', methods=['POST'], csrf=False)
+    def generic_model_search(self, model_name):
+        try:
+            sanitized_model = model_name.replace('-', '.')
+            if sanitized_model not in request.env:
+                return {
+                    'status': 'error',
+                    'message': f"Model '{sanitized_model}' does not exist."
+                }
+            body_data = request.dispatcher.jsonrequest or {}
+            domain = body_data.get('domain', [])
+            fields_list = body_data.get('fields', [])
+            offset = body_data.get('offset', 0)
+            limit = body_data.get('limit', 0)
+            order = body_data.get('order', False) or None
+            count = body_data.get('count', False)
+            context = body_data.get('context', {})
+            model_env = request.env[sanitized_model].with_context(**context)
+            res = model_env.search_read(
+                domain=domain,
+                fields=fields_list,
+                offset=int(offset),
+                limit=int(limit) if limit else None,
+                order=order
+            )
+            if count:
+                total = model_env.search_count(domain)
+                return {
+                    'status': 'success',
+                    'data': res,
+                    'total': total
+                }
+            return {
+                'status': 'success',
+                'data': res
+            }
+        except Exception as exc:
+            _logger.error("Error during generic search on model %s: %s", model_name, str(exc))
+            return {
+                'status': 'error',
+                'message': str(exc)
+            }
+
 
     @http.route('/recheck/image/<int:attachment_id>', type='http', auth='none')
     def get_recheck_image(self, attachment_id, **kwargs):
@@ -41,48 +186,78 @@ class MainController(http.Controller):
 
     @http.route('/app/signup/user', type='http', auth='none', methods=['POST'], csrf=False)
     def app_signup_user(self):
-        payload = json.loads(request.httprequest.data or '{}')
-        name = payload.get('name')
-        email = payload.get('email')
-        login = payload.get('login') or email
-        password = payload.get('pass_wd')
-        phone = payload.get('phone')
-        if not name or not email or not password:
+        try:
+            payload = json.loads(request.httprequest.data or '{}')
+            name = payload.get('name')
+            email = payload.get('email')
+            login = payload.get('login') or email
+            password = payload.get('pass_wd')
+            phone = payload.get('phone')
+            if not name or not email or not password:
+                return request.make_json_response({
+                    "result": False,
+                    "message": "Missing required fields."
+                }, status=400)
+            db_name = request.session.db or request.httprequest.headers.get('X-Odoo-Db-Filter')
+            if not db_name:
+                dbs = odoo.service.db.list_dbs()
+                db_name = dbs[0] if dbs else False
+            if not db_name:
+                return request.make_json_response({
+                    "result": False,
+                    "message": "Database could not be resolved."
+                }, status=400)
+
+            registry = odoo.modules.registry.Registry(db_name)
+            with registry.cursor() as cr:
+                sudo_env = api.Environment(cr, odoo.SUPERUSER_ID, {})
+                existed = sudo_env['res.users'].search([('login', '=', login)], limit=1)
+                if existed:
+                    return request.make_json_response({
+                        "result": False,
+                        "message": "Login or Email already exists."
+                    }, status=400)
+                employee_fields = sudo_env['hr.employee'].fields_get()
+                required_fields = [
+                    fname for fname, field in employee_fields.items()
+                    if field.get('required') and not field.get('readonly')
+                ]
+                partner = sudo_env['res.partner'].create({
+                    'name': name,
+                    'email': email,
+                    'phone': phone
+                })
+                company = sudo_env['res.company'].search([], limit=1)
+                user = sudo_env['res.users'].create({
+                    'name': name,
+                    'login': login,
+                    'email': email,
+                    'password': password,
+                    'partner_id': partner.id,
+                    'company_id': company.id,
+                    'company_ids': [(6, 0, [company.id])],
+                })
+                if user:
+                    try:
+                        user.with_company(company).action_create_employee()
+                    except Exception as exc:
+                        _logger.error("Failed to execute action_create_employee: %s", str(exc))
+                        return request.make_json_response({
+                            "result": True,
+                            "user_id": user.id,
+                            "message": f"Employee profile creation failed: {str(exc)}. Please check required fields: {required_fields}"
+                        })
+                return request.make_json_response({
+                    "result": True,
+                    "user_id": user.id,
+                    "message": "User and employee profile registered successfully."
+                })
+        except Exception as global_exc:
+            _logger.error("Global system error during signup execution: %s", str(global_exc))
             return request.make_json_response({
                 "result": False,
-                "message": "Thiếu dữ liệu bắt buộc"
-            }, status=400)
-
-        existed = request.env['res.users'].sudo().search([('login', '=', login)], limit=1)
-        if existed:
-            return request.make_json_response({
-                "result": False,
-                "message": "Email hoặc tài khoản đăng nhập đã tồn tại."
-            }, status=400)
-
-        partner = request.env['res.partner'].sudo().create({
-            'name': name,
-            'email': email,
-            'phone': phone
-        })
-        company = request.env['res.company'].sudo().search([], limit=1)
-        admin_env = request.env(user=SUPERUSER_ID)
-        user = admin_env['res.users'].sudo().create({
-            'name': name,
-            'login': login,
-            'email': email,
-            'password': password,
-            'partner_id': partner.id,
-            'company_id': company.id,
-            'company_ids': [(6, 0, [company.id])],
-        })
-        user.sudo().action_create_employee()
-
-        return request.make_json_response({
-            "result": True,
-            "user_id": user.id,
-            "message": "Đăng ký tài khoản thành công."
-        })
+                "message": f"Internal server error: {str(global_exc)}"
+            }, status=500)
 
     @http.route('/app/forgot-password', type='jsonrpc', auth='none', methods=['POST'], csrf=False)
     def app_forgot_password(self):
@@ -117,32 +292,6 @@ class MainController(http.Controller):
             return {"status": False, "message": f"Lỗi hệ thống khi gửi mail: {str(e)}"}
 
 
-    @http.route('/api/models/hr-employee/execute/get_employee_infor', type='json', auth='user', methods=['POST'], csrf=False)
-    def api_execute_get_employee_infor(self):
-        try:
-            current_user = request.env.user
-            if not current_user:
-                return {
-                    'status': 'error',
-                    'message': 'Invalid or expired session.'
-                }
-            employee_model = request.env['hr.employee']
-            employee_data = employee_model.get_employee_infor()
-            if not employee_data:
-                return {
-                    'status': 'error',
-                    'message': 'This user account is not linked to any employee record.'
-                }
-            return {
-                'status': 'success',
-                'data': employee_data
-            }
-        except Exception as e:
-            return {
-                'status': 'error',
-                'message': f'System error during API execution: {str(e)}'
-            }
-
     @http.route('/api/app/login-logo', type='http', auth='public', methods=['GET'], csrf=False)
     def get_mobile_login_logo(self):
         try:
@@ -172,67 +321,3 @@ class MainController(http.Controller):
             )
         except Exception:
             return request.make_response(b'', headers=[('Content-Type', 'image/png')])
-
-    @http.route('/api/models/resource-calendar/execute/get_infor_calendar', type='json', auth='user', methods=['POST'], csrf=False)
-    def get_employee_resource_calendar_info(self):
-        try:
-            resource_model = request.env['resource.calendar']
-            result = resource_model.get_infor_calendar()
-            return {
-                'status': 'success',
-                'data': result
-            }
-        except Exception as exc:
-            _logger.error("Error occurred while fetching calendar info: %s", str(exc))
-            return {
-                'status': 'error',
-                'message': str(exc)
-            }
-
-    @http.route('/api/models/sv-division/execute/get_infor_employee_division', type='json', auth='user', methods=['POST'], csrf=False)
-    def get_infor_employee_division(self):
-        try:
-            division_model = request.env['sv.division']
-            result = division_model.get_infor_employee_division()
-            return {
-                'status': 'success',
-                'data': result
-            }
-        except Exception as exc:
-            _logger.error("Error occurred while fetching division info: %s", str(exc))
-            return {
-                'status': 'error',
-                'message': str(exc)
-            }
-
-    @http.route('/api/models/sv-employee-group/execute/get_infor_employee_group', type='json', auth='user', methods=['POST'], csrf=False)
-    def get_infor_employee_group(self):
-        try:
-            group_model = request.env['sv.employee.group']
-            result = group_model.get_infor_employee_group()
-            return {
-                'status': 'success',
-                'data': result
-            }
-        except Exception as exc:
-            _logger.error("Error occurred while fetching group info: %s", str(exc))
-            return {
-                'status': 'error',
-                'message': str(exc)
-            }
-
-    @http.route('/api/models/hr-department/execute/get_infor_employee_department', type='json', auth='user', methods=['POST'], csrf=False)
-    def get_infor_employee_department(self):
-        try:
-            department_model = request.env['hr.department']
-            result = department_model.get_infor_employee_department()
-            return {
-                'status': 'success',
-                'data': result
-            }
-        except Exception as exc:
-            _logger.error("Error occurred while fetching department info: %s", str(exc))
-            return {
-                'status': 'error',
-                'message': str(exc)
-            }

@@ -1669,45 +1669,7 @@ class AttendanceExplanation(models.Model):
         }
 
 
-    # Hàm tiện ích được gọi từ Controller
-    def add_evidence_attachments(self, files_info):
-        """
-        Tạo và liên kết các file đính kèm (dưới dạng Base64) vào phiếu giải trình.
-        :param files_info: List of dicts, format: [{'filename': str, 'data_base64': str}]
-        :return: True nếu thành công
-        """
-        self.ensure_one()
-        attachment_model = self.env['ir.attachment'].sudo()
-        new_attachment_ids = []
 
-        if self.state not in ('draft', 'waiting'):
-            raise UserError("Chỉ có thể thêm bằng chứng vào phiếu ở trạng thái Dự thảo hoặc Chờ duyệt.")
-
-        for file_info in files_info:
-            filename = file_info.get('filename')
-            base64_data = file_info.get('data_base64')
-
-            if not filename or not base64_data:
-                continue
-
-            # Tạo bản ghi ir.attachment
-            attachment = attachment_model.create({
-                'name': filename,
-                'res_model': 'hr.attendance.explanation',
-                'res_id': self.id,
-                'datas': base64_data,
-                'type': 'binary',  # Lưu dưới dạng dữ liệu nhị phân
-            })
-            new_attachment_ids.append(attachment.id)
-
-        # Liên kết các file mới vào trường evidence_attachment (Many2many)
-        if new_attachment_ids:
-            current_attachments = self.evidence_attachment.ids
-            self.write({
-                'evidence_attachment': [(6, 0, current_attachments + new_attachment_ids)]
-            })
-
-        return True
 
     @api.model
     def app_approval_submit(self, **kwargs):

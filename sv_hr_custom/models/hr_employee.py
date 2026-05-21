@@ -56,7 +56,7 @@ class HrEmployee(models.Model):
     coach_id = fields.Many2one('hr.employee', string='Quản lý cấp trên', compute='compute_coach_id', store=True, readonly=False, tracking=True)
     salary_history_ids = fields.One2many('contract.salary.history', 'employee_id', 'Lịch sử điều chỉnh lương')
     mobile_phone = fields.Char(tracking=True)
-    fcm_token = fields.Char(string='Firebase Device Token', index=True)
+
 
 
     @api.depends('group_id', 'group_id.manager_id')
