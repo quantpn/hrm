@@ -17,14 +17,17 @@ class MainController(http.Controller):
             return None
         return request.env[sanitized_model]
 
-    @http.route('/api/models/<string:model_name>/execute/<string:func_name>', type='json', auth='user', methods=['POST'], csrf=False)
+    @http.route('/api/models/<string:model_name>/execute/<string:func_name>', type='http', auth='user', methods=['POST'], csrf=False)
     def api_generic_execute_func(self, model_name, func_name):
         try:
             model_env = self._sanitize_and_get_model(model_name)
             if model_env is None:
-                return {'status': 'error', 'message': f"Model '{model_name}' not found."}
+                return request.make_json_response({
+                    "status": "error",
+                    "message": f"Model '{model_name}' not found."
+                })
 
-            body_data = request.dispatcher.jsonrequest or {}
+            body_data = json.loads(request.httprequest.data or '{}')
             args = body_data.get('args', [])
             func_kwargs = body_data.get('kwargs', body_data)
             context = body_data.get('context', {})
@@ -33,14 +36,23 @@ class MainController(http.Controller):
                 model_env = model_env.with_context(**context)
 
             if not hasattr(model_env, func_name):
-                return {'status': 'error', 'message': f"Function '{func_name}' not found on model '{model_name}'."}
+                return request.make_json_response({
+                    "status": "error",
+                    "message": f"Function '{func_name}' not found on model '{model_name}'."
+                })
 
             res = getattr(model_env, func_name)(*args, **func_kwargs)
-            return {'status': 'success', 'data': res}
+            return request.make_json_response({
+                "status": "success",
+                "data": res
+            })
 
         except Exception as exc:
             _logger.error("Error executing %s on %s: %s", func_name, model_name, str(exc))
-            return {'status': 'error', 'message': str(exc)}
+            return request.make_json_response({
+                "status": "error",
+                "message": str(exc)
+            })
 
     @http.route('/api/models/<string:model_name>/upload_files/<string:func_name>', type='http', auth='user', methods=['POST'], csrf=False)
     def api_generic_upload_files(self, model_name, func_name):
@@ -57,7 +69,6 @@ class MainController(http.Controller):
                 context = json.loads(context_str)
             except Exception:
                 context = {}
-
             file_data_list = []
             files = request.httprequest.files.getlist('files')
 
@@ -111,21 +122,21 @@ class MainController(http.Controller):
             _logger.error("Error downloading attachment %s: %s", attachment_id, str(exc))
             return request.make_response('Internal Server Error', status=500)
 
-
-    @http.route('/api/models/search/<string:model_name>', type='json', auth='user', methods=['POST'], csrf=False)
+    @http.route('/api/models/search/<string:model_name>', type='http', auth='user', methods=['POST'], csrf=False)
     def generic_model_search(self, model_name):
         try:
             sanitized_model = model_name.replace('-', '.')
             if sanitized_model not in request.env:
-                return {
-                    'status': 'error',
-                    'message': f"Model '{sanitized_model}' does not exist."
-                }
-            body_data = request.dispatcher.jsonrequest or {}
+                return request.make_json_response({
+                    "status": "error",
+                    "message": f"Model '{sanitized_model}' does not exist."
+                })
+            body_data = json.loads(request.httprequest.data or '{}')
             domain = body_data.get('domain', [])
             fields_list = body_data.get('fields', [])
-            offset = body_data.get('offset', 0)
-            limit = body_data.get('limit', 0)
+            offset = int(body_data.get('offset', 0))
+            limit_val = body_data.get('limit', 0)
+            limit = int(limit_val) if limit_val else None
             order = body_data.get('order', False) or None
             count = body_data.get('count', False)
             context = body_data.get('context', {})
@@ -133,27 +144,27 @@ class MainController(http.Controller):
             res = model_env.search_read(
                 domain=domain,
                 fields=fields_list,
-                offset=int(offset),
-                limit=int(limit) if limit else None,
+                offset=offset,
+                limit=limit,
                 order=order
             )
             if count:
                 total = model_env.search_count(domain)
-                return {
-                    'status': 'success',
-                    'data': res,
-                    'total': total
-                }
-            return {
-                'status': 'success',
-                'data': res
-            }
+                return request.make_json_response({
+                    "status": "success",
+                    "data": res,
+                    "total": total
+                })
+            return request.make_json_response({
+                "status": "success",
+                "data": res
+            })
         except Exception as exc:
             _logger.error("Error during generic search on model %s: %s", model_name, str(exc))
-            return {
-                'status': 'error',
-                'message': str(exc)
-            }
+            return request.make_json_response({
+                "status": "error",
+                "message": str(exc)
+            })
 
 
     @http.route('/recheck/image/<int:attachment_id>', type='http', auth='none')
