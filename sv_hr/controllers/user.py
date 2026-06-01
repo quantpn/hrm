@@ -14,12 +14,10 @@ class MobileAuth(http.Controller):
         password = data.get('password')
         if not db or not login or not password:
             return request.make_json_response({
-                "status": "error",
                 "message": "Login information is missing."
             }, status=400)
         if not http.db_filter([db]):
             return request.make_json_response({
-                "status": "error",
                 "message": "Database does not exist."
             }, status=400)
         try:
@@ -44,6 +42,5 @@ class MobileAuth(http.Controller):
                 return {'error': 'Incorrect login information'}
         except Exception as e:
             return request.make_json_response({
-                "status": "error",
                 "message": f"Internal server error: {str(e)}"
             }, status=500)
