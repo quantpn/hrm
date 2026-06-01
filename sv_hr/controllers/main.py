@@ -23,7 +23,7 @@ class MainController(http.Controller):
             model_env = self._sanitize_and_get_model(model_name)
             if model_env is None:
                 return request.make_json_response({
-                    "status": "error",
+
                     "message": f"Model '{model_name}' not found."
                 })
 
@@ -37,20 +37,20 @@ class MainController(http.Controller):
 
             if not hasattr(model_env, func_name):
                 return request.make_json_response({
-                    "status": "error",
+
                     "message": f"Function '{func_name}' not found on model '{model_name}'."
                 })
 
             res = getattr(model_env, func_name)(*args, **func_kwargs)
             return request.make_json_response({
-                "status": "success",
+
                 "data": res
             })
 
         except Exception as exc:
             _logger.error("Error executing %s on %s: %s", func_name, model_name, str(exc))
             return request.make_json_response({
-                "status": "error",
+
                 "message": str(exc)
             })
 
@@ -59,7 +59,7 @@ class MainController(http.Controller):
         try:
             model_env = self._sanitize_and_get_model(model_name)
             if model_env is None:
-                return request.make_response('{"status": "error", "message": "Model not found."}', headers=[('Content-Type', 'application/json')])
+                return request.make_response('{"message": "Model not found."}', headers=[('Content-Type', 'application/json')])
 
             params = request.params
             res_id = int(params.get('res_id', 0))
@@ -84,20 +84,20 @@ class MainController(http.Controller):
                 })
 
             if not hasattr(model_env, func_name):
-                return request.make_response('{"status": "error", "message": "Function not found."}', headers=[('Content-Type', 'application/json')])
+                return request.make_response('{"message": "Function not found."}', headers=[('Content-Type', 'application/json')])
 
             if context:
                 model_env = model_env.with_context(**context)
 
             res = getattr(model_env, func_name)(res_id, file_data_list)
             return request.make_response(
-                json.dumps({'status': 'success', 'data': res, 'message': 'Upload success'}),
+                json.dumps({'data': res, 'message': 'Upload success'}),
                 headers=[('Content-Type', 'application/json')]
             )
 
         except Exception as exc:
             _logger.error("Error in upload files to %s: %s", model_name, str(exc))
-            return request.make_response(f'{{"status": "error", "message": "{str(exc)}"}}', headers=[('Content-Type', 'application/json')])
+            return request.make_response(f'{{"message": "{str(exc)}"}}', headers=[('Content-Type', 'application/json')])
 
     @http.route('/api/models/<string:model_name>/download_file/<int:attachment_id>', type='http', auth='user', methods=['GET'], csrf=False)
     def api_generic_download_file(self, attachment_id):
@@ -128,7 +128,7 @@ class MainController(http.Controller):
             sanitized_model = model_name.replace('-', '.')
             if sanitized_model not in request.env:
                 return request.make_json_response({
-                    "status": "error",
+
                     "message": f"Model '{sanitized_model}' does not exist."
                 })
             body_data = json.loads(request.httprequest.data or '{}')
@@ -151,18 +151,18 @@ class MainController(http.Controller):
             if count:
                 total = model_env.search_count(domain)
                 return request.make_json_response({
-                    "status": "success",
+
                     "data": res,
                     "total": total
                 })
             return request.make_json_response({
-                "status": "success",
+
                 "data": res
             })
         except Exception as exc:
             _logger.error("Error during generic search on model %s: %s", model_name, str(exc))
             return request.make_json_response({
-                "status": "error",
+
                 "message": str(exc)
             })
 
@@ -296,11 +296,11 @@ class MainController(http.Controller):
             )
 
             return {
-                "status": True,
+
                 "message": "Link đặt lại mật khẩu đã được gửi đến email của bạn"
             }
         except Exception as e:
-            return {"status": False, "message": f"Lỗi hệ thống khi gửi mail: {str(e)}"}
+            return { "message": f"Lỗi hệ thống khi gửi mail: {str(e)}"}
 
 
     @http.route('/api/app/login-logo', type='http', auth='public', methods=['GET'], csrf=False)
