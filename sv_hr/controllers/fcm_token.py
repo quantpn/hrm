@@ -3,7 +3,7 @@ import os
 from odoo import http
 from odoo.http import request
 from odoo.tools.misc import file_path
-
+import json
 _logger = logging.getLogger(__name__)
 
 
@@ -36,31 +36,31 @@ _initialize_firebase()
 
 class SavaniFcmTokenController(http.Controller):
 
-    @http.route('/api/update-device-token', type='json', auth='user', methods=['POST'], csrf=False)
+    @http.route('/api/update-device-token', type='http', auth='user', methods=['POST'], csrf=False)
     def update_device_token(self):
         try:
-            body_data = request.dispatcher.jsonrequest or {}
+            body_data = json.loads(request.httprequest.data or '{}')
             fcm_token = body_data.get('fcm_token')
             employee_id = body_data.get('employee_id')
             if not fcm_token or not employee_id:
-                return {
+                return request.make_json_response({
                     "code": 0,
                     "message": "Missing mandatory fields: fcm_token or employee_id."
-                }
+                })
             employee = request.env['hr.employee'].browse(int(employee_id))
             if not employee.exists():
-                return {
+                return request.make_json_response({
                     "code": 0,
                     "message": f"Employee record with ID {employee_id} does not exist."
-                }
+                })
             employee.write({'fcm_token': fcm_token})
-            return {
+            return request.make_json_response({
                 "code": 1,
                 "message": "Device token updated successfully."
-            }
+            })
         except Exception as exc:
             _logger.error("Failed to update FCM token for employee ID %s: %s", employee_id, str(exc))
-            return {
+            return request.make_json_response({
                 "code": 0,
                 "message": f"Internal server error occurred: {str(exc)}"
-            }
+            })
