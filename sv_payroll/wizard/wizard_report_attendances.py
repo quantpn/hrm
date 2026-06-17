@@ -3,14 +3,15 @@ from odoo import models, fields
 
 
 class WizardReportAttendances(models.TransientModel):
-    _name = 'wizard.report.attendances'
-    _description = 'Wizard Report Attendances'
+    _name = "wizard.report.attendances"
+    _description = "Wizard Report Attendances"
 
-    filter_date = fields.Date(string='From Date', required=True)
+    filter_date = fields.Date(string="From Date", required=True)
 
     def print_report(self):
-        report = self.env.ref('sv_payroll.wizard_report_attendances_payroll_action').report_action(self)
-        return report
+        return self.env.ref(
+            "sv_payroll.wizard_report_attendances_payroll_action"
+        ).report_action(self)
 
     def get_data_for_attendances_report(self):
         result = {}
@@ -97,14 +98,16 @@ class WizardReportAttendances(models.TransientModel):
                        cal_salary_time,
                        department ->>'vi_VN'  AS department_name,
                        allowance_meal as allowance_meal
-                FROM AttendanceSummary; 
+                FROM AttendanceSummary;
                 """
 
         self.env.cr.execute(query)
         raw_results = self.env.cr.dictfetchall()
-        result.update({
-            'data': raw_results,
-            'filter_date': self.filter_date.strftime("%m-%Y"),
-            'date_now': datetime.now().strftime("%d-%m-%Y %H:%M:%S")
-        })
+        result.update(
+            {
+                "data": raw_results,
+                "filter_date": self.filter_date.strftime("%m-%Y"),
+                "date_now": datetime.now().strftime("%d-%m-%Y %H:%M:%S"),
+            }
+        )
         return result

@@ -129,7 +129,7 @@ import os
 import selectors
 import threading
 import time
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, suppress
 
 import psycopg2
 import requests
@@ -240,10 +240,8 @@ class Database:
         # if close fail for any reason, it's either because it's already closed
         # and we don't care, or for any reason but anyway it will be closed on
         # del
-        try:
+        with suppress(Exception):
             self.conn.close()
-        except Exception:
-            pass
         self.conn = None
 
     def _acquire_master_lock(self):
@@ -293,11 +291,7 @@ class Database:
         # the checker thinks we are injecting values but we are not, we are
         # adding the where conditions, values are added later properly with
         # parameters
-        query = (
-            "SELECT channel, uuid, id as seq, date_created, "
-            "priority, EXTRACT(EPOCH FROM eta), state "
-            f"FROM queue_job WHERE {where}"
-        )
+        query = f"SELECT channel, uuid, id as seq, date_created, priority, EXTRACT(EPOCH FROM eta), state FROM queue_job WHERE {where}"
         with closing(self.conn.cursor("select_jobs", withhold=True)) as cr:
             cr.execute(query, args)
             yield cr
@@ -310,10 +304,7 @@ class Database:
     def set_job_enqueued(self, uuid):
         with closing(self.conn.cursor()) as cr:
             cr.execute(
-                "UPDATE queue_job SET state=%s, "
-                "date_enqueued=date_trunc('seconds', "
-                "                         now() at time zone 'utc') "
-                "WHERE uuid=%s",
+                "UPDATE queue_job SET state=%s, date_enqueued=date_trunc('seconds',                          now() at time zone 'utc') WHERE uuid=%s",
                 (ENQUEUED, uuid),
             )
 
@@ -442,14 +433,10 @@ class QueueJobRunner:
 
     def __del__(self):
         # pylint: disable=except-pass
-        try:
+        with suppress(OSError):
             os.close(self._stop_pipe[0])
-        except OSError:
-            pass
-        try:
+        with suppress(OSError):
             os.close(self._stop_pipe[1])
-        except OSError:
-            pass
 
     @classmethod
     def from_environ_or_config(cls):
@@ -472,14 +459,13 @@ class QueueJobRunner:
         password = os.environ.get(
             "ODOO_QUEUE_JOB_HTTP_AUTH_PASSWORD"
         ) or queue_job_config.get("http_auth_password")
-        runner = cls(
+        return cls(
             scheme=scheme or "http",
             host=host or "localhost",
             port=port or 8069,
             user=user,
             password=password,
         )
-        return runner
 
     def get_db_names(self):
         db_names = config["db_name"]
@@ -577,17 +563,16 @@ class QueueJobRunner:
         # if timeout remains a large negative number, it is most
         # probably a bug
         _logger.debug("select() timeout: %.2f sec", timeout)
-        if timeout > 0:
-            if conns and not self._stop:
-                with select() as sel:
-                    for conn in conns:
-                        sel.register(conn, selectors.EVENT_READ)
-                    events = sel.select(timeout=timeout)
-                    for key, _mask in events:
-                        if key.fileobj == self._stop_pipe[0]:
-                            # stop-pipe is not a conn so doesn't need poll()
-                            continue
-                        key.fileobj.poll()
+        if timeout > 0 and conns and not self._stop:
+            with select() as sel:
+                for conn in conns:
+                    sel.register(conn, selectors.EVENT_READ)
+                events = sel.select(timeout=timeout)
+                for key, _mask in events:
+                    if key.fileobj == self._stop_pipe[0]:
+                        # stop-pipe is not a conn so doesn't need poll()
+                        continue
+                    key.fileobj.poll()
 
     def stop(self):
         _logger.info("graceful stop requested")

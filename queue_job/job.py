@@ -333,7 +333,7 @@ class Job:
 
     def job_record_with_same_identity_key(self):
         """Check if a job to be executed with the same key exists."""
-        existing = (
+        return (
             self.env["queue.job"]
             .sudo()
             .search(
@@ -344,7 +344,6 @@ class Job:
                 limit=1,
             )
         )
-        return existing
 
     @staticmethod
     def db_records_from_uuids(env, job_uuids):
@@ -460,10 +459,7 @@ class Job:
         self.exc_message = None
         self.exc_info = None
 
-        if "company_id" in env.context:
-            company_id = env.context["company_id"]
-        else:
-            company_id = env.company.id
+        company_id = env.context.get("company_id", env.company.id)
         self.company_id = company_id
         self._eta = None
         self.eta = eta
@@ -493,9 +489,9 @@ class Job:
             if err.ignore_retry:
                 self.retry -= 1
                 raise
-            elif not self.max_retries:  # infinite retries
+            if not self.max_retries:  # infinite retries
                 raise
-            elif self.retry >= self.max_retries:
+            if self.retry >= self.max_retries:
                 type_, value, traceback = sys.exc_info()
                 # change the exception type but keep the original
                 # traceback and message:
@@ -678,9 +674,8 @@ class Job:
 
     @property
     def identity_key(self):
-        if self._identity_key is None:
-            if self._identity_key_func:
-                self._identity_key = self._identity_key_func(self)
+        if self._identity_key is None and self._identity_key_func:
+            self._identity_key = self._identity_key_func(self)
         return self._identity_key
 
     @identity_key.setter
@@ -712,10 +707,9 @@ class Job:
     def description(self):
         if self._description:
             return self._description
-        elif self.func.__doc__:
+        if self.func.__doc__:
             return self.func.__doc__.splitlines()[0].strip()
-        else:
-            return f"{self.model_name}.{self.func.__name__}"
+        return f"{self.model_name}.{self.func.__name__}"
 
     @property
     def uuid(self):

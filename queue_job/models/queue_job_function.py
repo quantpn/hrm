@@ -23,12 +23,7 @@ class QueueJobFunction(models.Model):
 
     JobConfig = namedtuple(
         "JobConfig",
-        "channel "
-        "retry_pattern "
-        "related_action_enable "
-        "related_action_func_name "
-        "related_action_kwargs "
-        "job_function_id ",
+        "channel retry_pattern related_action_enable related_action_func_name related_action_kwargs job_function_id ",
     )
 
     def _default_channel(self):
@@ -165,9 +160,7 @@ class QueueJobFunction(models.Model):
                     retry_pattern[int(try_count)] = tuple(postpone_value)
         except ValueError:
             _logger.error(
-                "Invalid retry pattern for job function %s,"
-                " keys could not be parsed as integers, fallback"
-                " to the default retry pattern.",
+                "Invalid retry pattern for job function %s, keys could not be parsed as integers, fallback to the default retry pattern.",
                 self.name,
             )
             retry_pattern = {}
@@ -223,10 +216,7 @@ class QueueJobFunction(models.Model):
 
     def _related_action_format_error_message(self):
         return self.env._(
-            "Unexpected format of Related Action for %s.\n"
-            "Example of valid format:\n"
-            '{{"enable": True, "func_name": "related_action_foo",'
-            ' "kwargs" {{"limit": 10}}}}',
+            'Unexpected format of Related Action for %s.\nExample of valid format:\n{{"enable": True, "func_name": "related_action_foo", "kwargs" {{"limit": 10}}}}',
             self.name,
         )
 

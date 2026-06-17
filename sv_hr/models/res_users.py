@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from odoo import api, models, SUPERUSER_ID, _
 from odoo.exceptions import AccessDenied, UserError, AccessError
 import logging
@@ -8,7 +7,7 @@ _logger = logging.getLogger(__name__)
 
 
 class ResUsers(models.Model):
-    _inherit = 'res.users'
+    _inherit = "res.users"
 
     @api.model
     def app_change_password(self, **kwargs):
@@ -20,8 +19,8 @@ class ResUsers(models.Model):
         :raise: AccessDenied nếu mật khẩu cũ sai, UserError nếu mật khẩu mới trống.
         """
         user = self.env.user
-        old_passwd = kwargs.get('old_passwd')
-        new_passwd = kwargs.get('new_passwd')
+        old_passwd = kwargs.get("old_passwd")
+        new_passwd = kwargs.get("new_passwd")
 
         if not old_passwd:
             _logger.warning("API Change Password bị gọi nhưng không có mật khẩu cũ.")
@@ -29,14 +28,10 @@ class ResUsers(models.Model):
         if not new_passwd or len(new_passwd) < 1:
             raise UserError("Mật khẩu mới không được để trống.")
 
-        credential = {
-            'login': user.login,
-            'password': old_passwd,
-            'type': 'password'
-        }
+        credential = {"login": user.login, "password": old_passwd, "type": "password"}
 
         try:
-            user._check_credentials(credential, {'interactive': True})
+            user._check_credentials(credential, {"interactive": True})
 
         except AccessDenied as exc:
             _logger.warning("Người dùng %s nhập sai mật khẩu cũ qua API.", user.login)
@@ -48,11 +43,10 @@ class ResUsers(models.Model):
 
         user._change_password(new_passwd)
         self.env.invalidate_all()
-        _logger.info("Người dùng %s đã đổi mật khẩu thành công qua API mobile.", user.login)
-        return {
-            "result": True,
-            "message": "Đổi mật khẩu thành công."
-        }
+        _logger.info(
+            "Người dùng %s đã đổi mật khẩu thành công qua API mobile.", user.login
+        )
+        return {"result": True, "message": "Đổi mật khẩu thành công."}
 
     @api.model
     def app_delete_account(self, **kwargs):
@@ -71,12 +65,8 @@ class ResUsers(models.Model):
         # Xác thực mật khẩu
         try:
             user._check_credentials(
-                {
-                    "login": user.login,
-                    "password": password,
-                    "type": "password"
-                },
-                {"interactive": True}
+                {"login": user.login, "password": password, "type": "password"},
+                {"interactive": True},
             )
         except AccessDenied as exc:
             raise AccessDenied("Mật khẩu không đúng. Không thể xóa tài khoản.") from exc
@@ -85,11 +75,13 @@ class ResUsers(models.Model):
 
         # Xóa tài khoản bằng superuser
         admin_env = self.env(user=SUPERUSER_ID)
-        user_admin = admin_env['res.users'].browse(user.id)
+        user_admin = admin_env["res.users"].browse(user.id)
         partner_admin = user_admin.partner_id
 
         try:
-            employee = admin_env['hr.employee'].sudo().search([('user_id', '=', user.id)])
+            employee = (
+                admin_env["hr.employee"].sudo().search([("user_id", "=", user.id)])
+            )
             if employee:
                 employee.unlink()
             if user_admin.exists():
@@ -99,20 +91,23 @@ class ResUsers(models.Model):
         except Exception as exc:
             raise UserError("Không thể xóa tài khoản. Vui lòng thử lại sau.") from exc
 
-        return {
-            "result": True,
-            "message": "Tài khoản của bạn đã được xóa thành công."
-        }
-
+        return {"result": True, "message": "Tài khoản của bạn đã được xóa thành công."}
 
     def action_create_employee(self):
         self.ensure_one()
         if self.env.company not in self.company_ids:
-            raise AccessError(_("You are not allowed to create an employee because the user does not have access rights for %s", self.env.company.name))
+            raise AccessError(
+                _(
+                    "You are not allowed to create an employee because the user does not have access rights for %s",
+                    self.env.company.name,
+                )
+            )
         employee_code = f"{self.login}_{datetime.now().strftime('%Y%m%d%H%M%S')}"
-        self.env['hr.employee'].create(dict(
-            name=self.name,
-            company_id=self.env.company.id,
-            employee_code=employee_code,
-            **self.env['hr.employee']._sync_user(self)
-        ))
+        self.env["hr.employee"].create(
+            dict(
+                name=self.name,
+                company_id=self.env.company.id,
+                employee_code=employee_code,
+                **self.env["hr.employee"]._sync_user(self),
+            )
+        )

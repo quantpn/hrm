@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="sv_action_org_chart_company_client" model="ir.actions.client">
+            <field name="name">Danh sách công ty</field>
+            <field name="tag">sv_hr_org_chart.org_chart</field>
+        </record>
+
+        <record id="sv_action_org_chart_division_client" model="ir.actions.client">
+            <field name="name">Danh sách khối</field>
+            <field name="tag">sv_hr_org_chart.org_chart_division</field>
+        </record>
+
+        <record id="sv_action_org_chart_department_client" model="ir.actions.client">
+            <field name="name">Danh sách phòng ban</field>
+            <field name="tag">sv_hr_org_chart.org_chart_department</field>
+        </record>
+
+        <record id="sv_action_org_chart_department_chart_client" model="ir.actions.client">
+            <field name="name">Sơ đồ tổ chức phòng ban</field>
+            <field name="tag">sv_hr_org_chart.org_chart_department_chart</field>
+        </record>
+
+         <record id="sv_action_hr_job_org_chart_owl_client" model="ir.actions.client">
+            <field name="name">Sơ đồ chức danh</field>
+            <field name="tag">sv_hr_org_chart.hr_job_org_chart_owl</field>
+        </record>
+
+    </data>
+</odoo>

@@ -37,9 +37,7 @@ def _prevent_commit(cr):
 
     def forbidden_commit(*args, **kwargs):
         raise RuntimeError(
-            "Commit is forbidden in queue jobs. "
-            "If the current job is a cron running as queue job, "
-            "modify it to run as a normal cron."
+            "Commit is forbidden in queue jobs. If the current job is a cron running as queue job, modify it to run as a normal cron."
         )
 
     original_commit = cr.commit
@@ -64,14 +62,12 @@ class RunJobController(http.Controller):
         already locked by another worker.
         """
         env.cr.execute(
-            "SELECT uuid FROM queue_job WHERE uuid=%s AND state=%s "
-            "FOR NO KEY UPDATE SKIP LOCKED",
+            "SELECT uuid FROM queue_job WHERE uuid=%s AND state=%s FOR NO KEY UPDATE SKIP LOCKED",
             (job_uuid, ENQUEUED),
         )
         if not env.cr.fetchone():
             _logger.warning(
-                "was requested to run job %s, but it does not exist, "
-                "or is not in state %s, or is being handled by another worker",
+                "was requested to run job %s, but it does not exist, or is not in state %s, or is being handled by another worker",
                 job_uuid,
                 ENQUEUED,
             )

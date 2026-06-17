@@ -29,10 +29,9 @@ try:
     # by OCA's server_environment addon.
     from odoo.addons.server_environment import serv_config
 
-    if serv_config.has_section("report_py3o"):
-        report_py3o_config = serv_config["report_py3o"]
-    else:
-        report_py3o_config = {}
+    report_py3o_config = (
+        serv_config["report_py3o"] if serv_config.has_section("report_py3o") else {}
+    )
 except ImportError:
     # No server_environment: try to read a [report_py3o] section from odoo.conf
     report_py3o_config = {}
@@ -114,9 +113,7 @@ class Py3oReport(models.TransientModel):
             root_path = os.path.realpath(root_path.strip()).rstrip(os.path.sep)
         if not root_path:
             logger.warning(
-                "You must provide a root template path into odoo.cfg to be "
-                "able to use py3o template configured with an absolute path "
-                "%s",
+                "You must provide a root template path into odoo.cfg to be able to use py3o template configured with an absolute path %s",
                 real_path,
             )
             return False
@@ -312,8 +309,7 @@ class Py3oReport(models.TransientModel):
         if not lo_bin:
             raise RuntimeError(
                 self.env._(
-                    "Libreoffice runtime not available. "
-                    "Please contact your administrator."
+                    "Libreoffice runtime not available. Please contact your administrator."
                 )
             )
         cmd = [
@@ -383,8 +379,7 @@ class Py3oReport(models.TransientModel):
             return path_list[0], filetype
         if filetype == formats.FORMAT_PDF:
             return self._merge_pdf(path_list), formats.FORMAT_PDF
-        else:
-            return self._zip_results(reports_path), "zip"
+        return self._zip_results(reports_path), "zip"
 
     @api.model
     def _cleanup_tempfiles(self, temporary_files):

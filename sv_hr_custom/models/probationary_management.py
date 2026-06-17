@@ -1,5 +1,3 @@
-# -*- coding:utf-8 -*-
-
 from odoo import api, fields, models, _, SUPERUSER_ID
 from datetime import datetime, date, timedelta
 from calendar import monthrange
@@ -13,69 +11,161 @@ import io
 import os
 import html
 
+
 class ProbationaryManagement(models.Model):
-    _name = 'probationary.management'
-    _description = 'Đánh giá thử việc QLCN khối kinh doanh'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
-    _order = 'id desc'
+    _name = "probationary.management"
+    _description = "Đánh giá thử việc QLCN khối kinh doanh"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _order = "id desc"
 
-    name = fields.Char('Số chứng từ', required=True, copy=False, readonly=True, default='New')
-    employee_id = fields.Many2one('hr.employee', 'Nhân viên', required=True)
-    employee_code = fields.Char(related='employee_id.employee_code', string='Mã nhân viên', store=True)
-    department_id = fields.Many2one('hr.department', 'Phòng ban', related='employee_id.department_id')
-    group_id = fields.Many2one(related='employee_id.group_id', string='Chi nhánh/ Nhóm')
-    division_id = fields.Many2one('sv.division', 'Khối', related='department_id.division_id')
-    job_id = fields.Many2one('hr.job', 'Chức danh', related='employee_id.job_id')
-    parent_id = fields.Many2one('hr.employee', 'Cấp trên quản lý', related='employee_id.parent_id')
-    content = fields.Char('Nội dung(Lý do)')
-    date_start = fields.Date('Ngày bắt đầu', help='Ngày bắt đầu của hợp đồng thử việc', compute='compute_date_start', store=True)
-    date_end = fields.Date('Ngày kết thúc', help='Ngày kết thúc của hợp đồng thử việc', compute='compute_date_start', store=True)
-    score = fields.Integer('Điểm số')
-    result = fields.Selection([('pass', 'Đạt'), ('not_pass', 'Không đạt')], default='pass', string='Kết quả')
+    name = fields.Char(
+        "Số chứng từ", required=True, copy=False, readonly=True, default="New"
+    )
+    employee_id = fields.Many2one("hr.employee", "Nhân viên", required=True)
+    employee_code = fields.Char(
+        related="employee_id.employee_code", string="Mã nhân viên", store=True
+    )
+    department_id = fields.Many2one(
+        "hr.department", "Phòng ban", related="employee_id.department_id"
+    )
+    group_id = fields.Many2one(related="employee_id.group_id", string="Chi nhánh/ Nhóm")
+    division_id = fields.Many2one(
+        "sv.division", "Khối", related="department_id.division_id"
+    )
+    job_id = fields.Many2one("hr.job", "Chức danh", related="employee_id.job_id")
+    parent_id = fields.Many2one(
+        "hr.employee", "Cấp trên quản lý", related="employee_id.parent_id"
+    )
+    content = fields.Char("Nội dung(Lý do)")
+    date_start = fields.Date(
+        "Ngày bắt đầu",
+        help="Ngày bắt đầu của hợp đồng thử việc",
+        compute="compute_date_start",
+        store=True,
+    )
+    date_end = fields.Date(
+        "Ngày kết thúc",
+        help="Ngày kết thúc của hợp đồng thử việc",
+        compute="compute_date_start",
+        store=True,
+    )
+    score = fields.Integer("Điểm số")
+    result = fields.Selection(
+        [("pass", "Đạt"), ("not_pass", "Không đạt")], default="pass", string="Kết quả"
+    )
     state = fields.Selection(
-        [('draft', 'Dự thảo'), ('waiting', 'Chờ duyệt'), ('approved', 'Đã duyệt'), ('refused', 'Từ chối'),
-         ('cancel', 'Hủy')], default='draft', string='Trạng thái', tracking=True)
+        [
+            ("draft", "Dự thảo"),
+            ("waiting", "Chờ duyệt"),
+            ("approved", "Đã duyệt"),
+            ("refused", "Từ chối"),
+            ("cancel", "Hủy"),
+        ],
+        default="draft",
+        string="Trạng thái",
+        tracking=True,
+    )
     rules_hr = fields.Selection(
-        [('pass', 'Đạt'), ('need_improvement', 'Cần cải thiện'), ('not_pass', 'Không đạt')], default='pass',
-        string='Chấp hành nội quy', help='Ý thức chấp hành nội quy do HR đánh giá')
-    rules_hr_note = fields.Char('Ghi chú')
+        [
+            ("pass", "Đạt"),
+            ("need_improvement", "Cần cải thiện"),
+            ("not_pass", "Không đạt"),
+        ],
+        default="pass",
+        string="Chấp hành nội quy",
+        help="Ý thức chấp hành nội quy do HR đánh giá",
+    )
+    rules_hr_note = fields.Char("Ghi chú")
     morality_hr = fields.Selection(
-        [('pass', 'Đạt'), ('need_improvement', 'Cần cải thiện'), ('not_pass', 'Không đạt')], default='pass',
-        string='Tác phong, đạo đức', help='Tác phong, đạo đức do HR đánh giá')
-    morality_hr_note = fields.Char('Ghi chú')
+        [
+            ("pass", "Đạt"),
+            ("need_improvement", "Cần cải thiện"),
+            ("not_pass", "Không đạt"),
+        ],
+        default="pass",
+        string="Tác phong, đạo đức",
+        help="Tác phong, đạo đức do HR đánh giá",
+    )
+    morality_hr_note = fields.Char("Ghi chú")
     cooperate_hr = fields.Selection(
-        [('pass', 'Đạt'), ('need_improvement', 'Cần cải thiện'), ('not_pass', 'Không đạt')], default='pass',
-        string='Đào tạo hội nhập', help='Đào tạo hội nhập do HR đánh giá')
-    cooperate_hr_note = fields.Char('Ghi chú')
+        [
+            ("pass", "Đạt"),
+            ("need_improvement", "Cần cải thiện"),
+            ("not_pass", "Không đạt"),
+        ],
+        default="pass",
+        string="Đào tạo hội nhập",
+        help="Đào tạo hội nhập do HR đánh giá",
+    )
+    cooperate_hr_note = fields.Char("Ghi chú")
 
-    reception = fields.Boolean('Tiếp nhận chính thức', default=False)
-    social_insu = fields.Boolean('Tham gia BHXH', default=False)
-    not_social_insu = fields.Boolean('Không tham gia BHXH', default=False)
-    end_contract = fields.Boolean('Dừng thử việc', default=False)
-    something_else = fields.Boolean('Khác', default=False)
-    note = fields.Char('Khác', )
-    hr_comment = fields.Text('Nhận xét')
-    contract_id = fields.Many2one('hr.version', 'Hợp đồng liên quan')
+    reception = fields.Boolean("Tiếp nhận chính thức", default=False)
+    social_insu = fields.Boolean("Tham gia BHXH", default=False)
+    not_social_insu = fields.Boolean("Không tham gia BHXH", default=False)
+    end_contract = fields.Boolean("Dừng thử việc", default=False)
+    something_else = fields.Boolean("Khác", default=False)
+    note = fields.Char(
+        "Khác",
+    )
+    hr_comment = fields.Text("Nhận xét")
+    contract_id = fields.Many2one("hr.version", "Hợp đồng liên quan")
 
-    x_approval_progress_ids = fields.One2many('approval.progress', 'management_id', 'Tiến trình phê duyệt', copy=False)
-    x_current_approver_ids = fields.Many2many('res.users', 'current_approver_management_rel', string='Bước phê duyệt',
-                                              store=True, copy=False)
-    format_file = fields.Many2many('ir.attachment', 'management_format_file_rel', 'format_file_id', 'attachment_id',
-                                   'Biểu mẫu đánh giá')
-    employee_file = fields.Many2many('ir.attachment','management_employee_file_rel', 'employee_file_id', 'attachment_id',
-                                     'Nhân viên đánh giá')
-    employee_email = fields.Char('Email nhân viên', related='employee_id.work_email')
-    manager_file = fields.Many2many('ir.attachment', 'management_manager_file_rel', 'manager_file', 'attachment_id',
-                                    'Quản lý đánh giá')
-    manager_email = fields.Char('Email quản lý')
+    x_approval_progress_ids = fields.One2many(
+        "approval.progress", "management_id", "Tiến trình phê duyệt", copy=False
+    )
+    x_current_approver_ids = fields.Many2many(
+        "res.users",
+        "current_approver_management_rel",
+        string="Bước phê duyệt",
+        store=True,
+        copy=False,
+    )
+    format_file = fields.Many2many(
+        "ir.attachment",
+        "management_format_file_rel",
+        "format_file_id",
+        "attachment_id",
+        "Biểu mẫu đánh giá",
+    )
+    employee_file = fields.Many2many(
+        "ir.attachment",
+        "management_employee_file_rel",
+        "employee_file_id",
+        "attachment_id",
+        "Nhân viên đánh giá",
+    )
+    employee_email = fields.Char("Email nhân viên", related="employee_id.work_email")
+    manager_file = fields.Many2many(
+        "ir.attachment",
+        "management_manager_file_rel",
+        "manager_file",
+        "attachment_id",
+        "Quản lý đánh giá",
+    )
+    manager_email = fields.Char("Email quản lý")
     token = fields.Char(string="Upload Token", readonly=True)
     employee_token = fields.Char(string="Employee Upload Token", readonly=True)
     manager_token = fields.Char(string="Manager Upload Token", readonly=True)
-    time_contract = fields.Selection([('1', '30 ngày'), ('2', '60 ngày'), ('6', '6 tháng'), ('12', '12 tháng'), ('24', '24 tháng'), ('36', '36 tháng'),
-                                      ('unlimit', 'Không xác định thời hạn')], 'Thời hạn hợp đồng', default='1')
-    new_date_start = fields.Date('Ngày bắt đầu', store=True)
-    new_date_end = fields.Date('Ngày kết thúc', compute='compute_new_date_end', store=True)
-    reject_reason = fields.Char(string='Lý do từ chối', )
+    time_contract = fields.Selection(
+        [
+            ("1", "30 ngày"),
+            ("2", "60 ngày"),
+            ("6", "6 tháng"),
+            ("12", "12 tháng"),
+            ("24", "24 tháng"),
+            ("36", "36 tháng"),
+            ("unlimit", "Không xác định thời hạn"),
+        ],
+        "Thời hạn hợp đồng",
+        default="1",
+    )
+    new_date_start = fields.Date("Ngày bắt đầu", store=True)
+    new_date_end = fields.Date(
+        "Ngày kết thúc", compute="compute_new_date_end", store=True
+    )
+    reject_reason = fields.Char(
+        string="Lý do từ chối",
+    )
 
     @api.depends("date_end")
     def compute_new_date_start(self):
@@ -84,33 +174,46 @@ class ProbationaryManagement(models.Model):
             if rec.date_end and rec.reception:
                 rec.new_date_start = rec.date_end + timedelta(days=1)
 
-    @api.depends('new_date_start', 'time_contract')
+    @api.depends("new_date_start", "time_contract")
     def compute_new_date_end(self):
         for rec in self:
             rec.new_date_end = False
             if not rec.new_date_start or not rec.time_contract:
                 continue
-            if rec.time_contract == 'unlimit':
+            if rec.time_contract == "unlimit":
                 rec.new_date_end = False
                 continue
             try:
-                if rec.time_contract in ('1', '2'):
-                    temp_date = rec.new_date_start + relativedelta(days=int(rec.time_contract) * 30) - timedelta(days=1)
+                if rec.time_contract in ("1", "2"):
+                    temp_date = (
+                        rec.new_date_start
+                        + relativedelta(days=int(rec.time_contract) * 30)
+                        - timedelta(days=1)
+                    )
                 else:
-                    temp_date = rec.new_date_start + relativedelta(months=int(rec.time_contract)) - timedelta(days=1)
+                    temp_date = (
+                        rec.new_date_start
+                        + relativedelta(months=int(rec.time_contract))
+                        - timedelta(days=1)
+                    )
                 last_day = monthrange(temp_date.year, temp_date.month)[1]
                 rec.new_date_end = date(temp_date.year, temp_date.month, last_day)
             except (ValueError, TypeError):
                 rec.new_date_end = False
 
-    @api.depends('employee_id')
+    @api.depends("employee_id")
     def compute_date_start(self):
         for rec in self:
             rec.date_start = False
             rec.date_end = False
             if rec.employee_id:
-                contract = self.env['hr.version'].search([('employee_id', '=', rec.employee_id.id),
-                                                           ('contract_type_id.code_contract_type', '=', 'trial')], limit=1)
+                contract = self.env["hr.version"].search(
+                    [
+                        ("employee_id", "=", rec.employee_id.id),
+                        ("contract_type_id.code_contract_type", "=", "trial"),
+                    ],
+                    limit=1,
+                )
                 if contract:
                     rec.date_start = contract.date_start
                     rec.date_end = contract.date_end
@@ -119,35 +222,41 @@ class ProbationaryManagement(models.Model):
         for rec in self:
             for attachment in rec.format_file:
                 if not attachment.res_model or not attachment.res_id:
-                    attachment.write({
-                        'res_model': rec._name,
-                        'res_id': rec.id,
-                    })
+                    attachment.write(
+                        {
+                            "res_model": rec._name,
+                            "res_id": rec.id,
+                        }
+                    )
             for attachment in rec.employee_file:
                 if not attachment.res_model or not attachment.res_id:
-                    attachment.write({
-                        'res_model': rec._name,
-                        'res_id': rec.id,
-                    })
+                    attachment.write(
+                        {
+                            "res_model": rec._name,
+                            "res_id": rec.id,
+                        }
+                    )
             for attachment in rec.manager_file:
                 if not attachment.res_model or not attachment.res_id:
-                    attachment.write({
-                        'res_model': rec._name,
-                        'res_id': rec.id,
-                    })
+                    attachment.write(
+                        {
+                            "res_model": rec._name,
+                            "res_id": rec.id,
+                        }
+                    )
 
     @api.model_create_multi
     def create(self, vals_list):
-        sequence_code = 'probationary.management.sequence'
+        sequence_code = "probationary.management.sequence"
         current_year = datetime.now().year
         for vals in vals_list:
-            if vals.get('name', 'New') == 'New':
-                next_seq = self.env['ir.sequence'].next_by_code(sequence_code)
-                vals['name'] = next_seq or f'ĐGTVQLCN/{current_year}/0000'
-        if not vals.get('employee_token', ''):
-            vals['employee_token'] = str(uuid.uuid4())
-        if not vals.get('manager_token', ''):
-            vals['manager_token'] = str(uuid.uuid4())
+            if vals.get("name", "New") == "New":
+                next_seq = self.env["ir.sequence"].next_by_code(sequence_code)
+                vals["name"] = next_seq or f"ĐGTVQLCN/{current_year}/0000"
+        if not vals.get("employee_token", ""):
+            vals["employee_token"] = str(uuid.uuid4())
+        if not vals.get("manager_token", ""):
+            vals["manager_token"] = str(uuid.uuid4())
         records = super().create(vals_list)
         records._mark_employee_attachments_show_in_chatter()
         return records
@@ -155,56 +264,62 @@ class ProbationaryManagement(models.Model):
     def create_contract(self):
         self.ensure_one()
         return {
-            'name': 'Tạo Hợp Đồng',
-            'type': 'ir.actions.act_window',
-            'res_model': 'hr.version',
-            'view_mode': 'form',
-            'target': 'current',
-            'context': {
-                'default_employee_id': self.employee_id.id,
-
-            }
+            "name": "Tạo Hợp Đồng",
+            "type": "ir.actions.act_window",
+            "res_model": "hr.version",
+            "view_mode": "form",
+            "target": "current",
+            "context": {
+                "default_employee_id": self.employee_id.id,
+            },
         }
 
     def create_insurance(self):
         self.ensure_one()
         return {
-            'name': 'Tăng BHXH',
-            'type': 'ir.actions.act_window',
-            'res_model': 'sv.social.insurance',
-            'view_mode': 'form',
-            'target': 'current',
-            'context': {
-                'default_employee_id': self.employee_id.id,
-
-            }
+            "name": "Tăng BHXH",
+            "type": "ir.actions.act_window",
+            "res_model": "sv.social.insurance",
+            "view_mode": "form",
+            "target": "current",
+            "context": {
+                "default_employee_id": self.employee_id.id,
+            },
         }
 
     def cancel(self):
-        self.write({'state': 'cancel'})
+        self.write({"state": "cancel"})
 
     def draft(self):
-        self.write({'state': 'draft'})
+        self.write({"state": "draft"})
 
     def send_mail(self):
-        mail_server = self.env['ir.mail_server'].sudo().search([], limit=1)
+        mail_server = self.env["ir.mail_server"].sudo().search([], limit=1)
         email_from = mail_server.smtp_user
         for record in self:
             employee_upload_link = f"{request.httprequest.host_url}management/upload/{record.employee_token}"
             manager_upload_link = f"{request.httprequest.host_url}management/upload/{record.manager_token}"
             upload_link = employee_upload_link
-            template = self.env.ref('sv_hr_custom.probationary_management_email_template')
+            template = self.env.ref(
+                "sv_hr_custom.probationary_management_email_template"
+            )
             attachment_ids = [record.format_file.id] if record.format_file else []
             email_to = record.employee_id.work_email
             if record.employee_file:
                 upload_link = manager_upload_link
                 if record.manager_file:
-                    raise ValidationError('Nhân viên và quản lý đều đã gửi file đánh giá rồi!')
+                    raise ValidationError(
+                        "Nhân viên và quản lý đều đã gửi file đánh giá rồi!"
+                    )
                 email_to = record.manager_email
                 if not email_to:
-                    raise ValidationError('Thiếu email quản lý trực tiếp!')
-                template = self.env.ref('sv_hr_custom.probationary_management_email_template_manager')
-                attachment_ids = [record.employee_file.id] if record.employee_file else []
+                    raise ValidationError("Thiếu email quản lý trực tiếp!")
+                template = self.env.ref(
+                    "sv_hr_custom.probationary_management_email_template_manager"
+                )
+                attachment_ids = (
+                    [record.employee_file.id] if record.employee_file else []
+                )
             record_sudo = record.sudo()
             ctx = {
                 "upload_link": upload_link,
@@ -212,37 +327,45 @@ class ProbationaryManagement(models.Model):
                 "employee_code": record.employee_id.employee_code or "",
                 "job_title": record.job_id.name if record.job_id else "",
                 "department": record.department_id.name if record.department_id else "",
-                "date_end": record.date_end.strftime('%d/%m/%Y') if record.date_end else "",
-                "manager_name": record_sudo.parent_id.name if record_sudo.parent_id else "",
-                "manager_job_title": record_sudo.parent_id.job_id.name if record_sudo.parent_id and record_sudo.parent_id.job_id else "",
-                'email_to': email_to,
+                "date_end": record.date_end.strftime("%d/%m/%Y")
+                if record.date_end
+                else "",
+                "manager_name": record_sudo.parent_id.name
+                if record_sudo.parent_id
+                else "",
+                "manager_job_title": record_sudo.parent_id.job_id.name
+                if record_sudo.parent_id and record_sudo.parent_id.job_id
+                else "",
+                "email_to": email_to,
             }
 
-            template.with_context(**ctx).send_mail(record.id, force_send=True,
-                       email_values={
-                                     'email_from': email_from,
-                                     'email_to': email_to,
-                                     'attachment_ids': [(4, att_id) for att_id
-                                                        in attachment_ids],})
+            template.with_context(**ctx).send_mail(
+                record.id,
+                force_send=True,
+                email_values={
+                    "email_from": email_from,
+                    "email_to": email_to,
+                    "attachment_ids": [(4, att_id) for att_id in attachment_ids],
+                },
+            )
 
         return {
-            'type': 'ir.actions.client',
-            'tag': 'display_notification',
-            'params': {
-                'title': 'Đã thực hiện gửi mail',
-                'message': 'Đã thực hiện gửi mail',
-                'sticky': False,
-                'type': 'success'
-            }
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": "Đã thực hiện gửi mail",
+                "message": "Đã thực hiện gửi mail",
+                "sticky": False,
+                "type": "success",
+            },
         }
 
     def _notify_manager_employee_files(self):
-
         """Gửi noti khi nhân viên upload file đánh giá"""
         for rec in self:
-            message = _("Nhân viên đã gửi file Đánh giá thử việc QLCN khối kinh doanh ở số chứng từ %s") % (
-                rec.name
-            )
+            message = _(
+                "Nhân viên đã gửi file Đánh giá thử việc QLCN khối kinh doanh ở số chứng từ %s"
+            ) % (rec.name)
             rec_sudo = rec.sudo()
             partner_ids = []
             if rec_sudo.employee_id.parent_id.user_id:
@@ -256,71 +379,103 @@ class ProbationaryManagement(models.Model):
             odoobot_id = self.env.ref("base.partner_root").id
             rec.sudo().message_subscribe(partner_ids=partner_ids)
             for partner in partner_ids:
-                channel_id = self.env['discuss.channel'].with_user(SUPERUSER_ID).channel_get(partners_to=[partner])
+                channel_id = (
+                    self.env["discuss.channel"]
+                    .with_user(SUPERUSER_ID)
+                    .channel_get(partners_to=[partner])
+                )
                 channel_id.message_post(body=message, author_id=odoobot_id)
 
     def write(self, vals):
         res = super().write(vals)
         self._mark_employee_attachments_show_in_chatter()
-        if 'employee_file' in vals and self.employee_file:
+        if "employee_file" in vals and self.employee_file:
             self._notify_manager_employee_files()
             # --- Bổ sung: Ghi lại hành động lên Chatter ---
-            current_time_str = (fields.Datetime.now() + timedelta(hours=7)).strftime("%Y-%m-%d %H:%M:%S")
-            message = _("Nhân viên **%s** đã hoàn thành việc upload file đánh giá gia hạn hợp đồng vào lúc: **%s**.") % (
-                self.employee_id.name,
-                current_time_str
+            current_time_str = (fields.Datetime.now() + timedelta(hours=7)).strftime(
+                "%Y-%m-%d %H:%M:%S"
             )
-            self.message_post(body=message, subtype_xmlid='mail.mt_note')
+            message = _(
+                "Nhân viên **%s** đã hoàn thành việc upload file đánh giá gia hạn hợp đồng vào lúc: **%s**."
+            ) % (self.employee_id.name, current_time_str)
+            self.message_post(body=message, subtype_xmlid="mail.mt_note")
 
-        if 'manager_file' in vals and self.manager_file:
-            current_time_str = (fields.Datetime.now() + timedelta(hours=7)).strftime("%Y-%m-%d %H:%M:%S")
-            message = _("Quản lý đã hoàn thành việc upload file đánh giá gia hạn hợp đồng vào lúc: **%s**.") % (
-                current_time_str
+        if "manager_file" in vals and self.manager_file:
+            current_time_str = (fields.Datetime.now() + timedelta(hours=7)).strftime(
+                "%Y-%m-%d %H:%M:%S"
             )
-            self.message_post(body=message, subtype_xmlid='mail.mt_note')
+            message = _(
+                "Quản lý đã hoàn thành việc upload file đánh giá gia hạn hợp đồng vào lúc: **%s**."
+            ) % (current_time_str)
+            self.message_post(body=message, subtype_xmlid="mail.mt_note")
 
         return res
 
     def action_print_acceptance(self):
         module_path = os.path.dirname(os.path.abspath(__file__))
-        template_path = os.path.join(module_path, '..', 'static', 'template', 'QD_tiep_nhan_chinh_thuc_kinh_doanh.docx')
+        template_path = os.path.join(
+            module_path,
+            "..",
+            "static",
+            "template",
+            "QD_tiep_nhan_chinh_thuc_kinh_doanh.docx",
+        )
         tpl = DocxTemplate(template_path)
-        current_title = self.job_id.name if self.job_id else ''
-        current_level_str = ''
+        current_title = self.job_id.name if self.job_id else ""
+        current_level_str = ""
         if self.employee_id.job_title_id and self.employee_id.job_title_id.level_id:
-            current_level_str = f'{self.employee_id.job_title_id.level_id.code}'
-        current_department_str = ''
+            current_level_str = f"{self.employee_id.job_title_id.level_id.code}"
+        current_department_str = ""
         if self.employee_id.department_id:
-            current_department_str = f'{self.employee_id.department_id.name}'
-        current_group_str = ''
+            current_department_str = f"{self.employee_id.department_id.name}"
+        current_group_str = ""
         if self.employee_id.group_id:
-            current_group_str = f'{self.employee_id.group_id.name}'
+            current_group_str = f"{self.employee_id.group_id.name}"
         eff_date = self.new_date_start if self.new_date_start else date.today()
-        effective_date_obj = self.date_end + timedelta(days=1) if self.date_end else date.today()
-        effective_date_str = effective_date_obj.strftime('%d/%m/%Y')
+        effective_date_obj = (
+            self.date_end + timedelta(days=1) if self.date_end else date.today()
+        )
+        effective_date_str = effective_date_obj.strftime("%d/%m/%Y")
         context = {
-            'employee_name': self.employee_id.name,
-            'employee_code': self.employee_id.employee_code,
-            'current_title': current_title,
-            'current_level': current_level_str,
-            'name': self.name,
-            'day': eff_date.day,
-            'month': eff_date.month,
-            'year': eff_date.year,
-            'effective_date': effective_date_str,
-            'current_department_str': current_department_str,
-            'current_group_str': current_group_str,
+            "employee_name": self.employee_id.name,
+            "employee_code": self.employee_id.employee_code,
+            "current_title": current_title,
+            "current_level": current_level_str,
+            "name": self.name,
+            "day": eff_date.day,
+            "month": eff_date.month,
+            "year": eff_date.year,
+            "effective_date": effective_date_str,
+            "current_department_str": current_department_str,
+            "current_group_str": current_group_str,
             # 'allowance': "{:,.0f}".format(self.suggested_allowance),
-            'wage': "{:,.0f}".format(self.contract_id.wage) if self.contract_id else '0',
-            'performance_salary': "{:,.0f}".format(self.contract_id.performance_salary) if self.contract_id else '0',
-            'shift_meal_allowance': "{:,.0f}".format(self.contract_id.shift_meal_allowance) if self.contract_id else '0',
-            'fuel_allowance': "{:,.0f}".format(self.contract_id.fuel_allowance) if self.contract_id else '0',
-            'phone_allowance': "{:,.0f}".format(self.contract_id.phone_allowance) if self.contract_id else '0',
-            'travel_allowance': "{:,.0f}".format(self.contract_id.travel_allowance) if self.contract_id else '0',
-            'performance_bonus': "{:,.0f}".format(self.contract_id.performance_bonus) if self.contract_id else '0',
-            'negotiable_income': "{:,.0f}".format(self.contract_id.negotiable_income) if self.contract_id else '0',
+            "wage": f"{self.contract_id.wage:,.0f}" if self.contract_id else "0",
+            "performance_salary": f"{self.contract_id.performance_salary:,.0f}"
+            if self.contract_id
+            else "0",
+            "shift_meal_allowance": f"{self.contract_id.shift_meal_allowance:,.0f}"
+            if self.contract_id
+            else "0",
+            "fuel_allowance": f"{self.contract_id.fuel_allowance:,.0f}"
+            if self.contract_id
+            else "0",
+            "phone_allowance": f"{self.contract_id.phone_allowance:,.0f}"
+            if self.contract_id
+            else "0",
+            "travel_allowance": f"{self.contract_id.travel_allowance:,.0f}"
+            if self.contract_id
+            else "0",
+            "performance_bonus": f"{self.contract_id.performance_bonus:,.0f}"
+            if self.contract_id
+            else "0",
+            "negotiable_income": f"{self.contract_id.negotiable_income:,.0f}"
+            if self.contract_id
+            else "0",
         }
-        context = {k: html.escape(str(v)) if isinstance(v, str) else v for k, v in context.items()}
+        context = {
+            k: html.escape(str(v)) if isinstance(v, str) else v
+            for k, v in context.items()
+        }
 
         tpl.render(context)
 
@@ -331,25 +486,27 @@ class ProbationaryManagement(models.Model):
         file_data = base64.b64encode(temp_stream.read())
         file_name = f"QD_tiep_nhan_chinh_thuc_{self.employee_id.name}.docx"
 
-        attachment_id = self.env['ir.attachment'].create({
-            'name': file_name,
-            'type': 'binary',
-            'datas': file_data,
-            'res_model': self._name,
-            'res_id': self.id,
-            'mimetype': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        })
+        attachment_id = self.env["ir.attachment"].create(
+            {
+                "name": file_name,
+                "type": "binary",
+                "datas": file_data,
+                "res_model": self._name,
+                "res_id": self.id,
+                "mimetype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            }
+        )
 
         return attachment_id.id
 
     def print_decision(self):
         return {
-            'name': 'Quyết định tiếp nhận chính thức',
-            'type': 'ir.actions.act_window',
-            'context': {
-                'default_probationary_management_id': self.id,
+            "name": "Quyết định tiếp nhận chính thức",
+            "type": "ir.actions.act_window",
+            "context": {
+                "default_probationary_management_id": self.id,
             },
-            'res_model': 'probationary.management.wizard',
-            'view_mode': 'form',
-            'target': 'new',
+            "res_model": "probationary.management.wizard",
+            "view_mode": "form",
+            "target": "new",
         }

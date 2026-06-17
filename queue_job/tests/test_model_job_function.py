@@ -38,9 +38,7 @@ class TestJobFunction(common.TransactionCase):
                 "channel_id": channel.id,
                 "edit_retry_pattern": "{1: 2, 3: 4}",
                 "edit_related_action": (
-                    '{"enable": True,'
-                    ' "func_name": "related_action_foo",'
-                    ' "kwargs": {"b": 1}}'
+                    '{"enable": True, "func_name": "related_action_foo", "kwargs": {"b": 1}}'
                 ),
             }
         )

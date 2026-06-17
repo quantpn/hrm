@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <!-- Component cha để render cây -->
+  <t t-name="sv_hr_org_chart.OrgChartJobRendererTemplate" owl="1">
+    <div class="org-container">
+      <ul class="org-chart">
+        <t t-call="sv_hr_org_chart.JobNode">
+          <t t-set="props" t-value="{'node': props.node}"/>
+        </t>
+      </ul>
+    </div>
+  </t>
+
+  <!-- Component node cho mỗi employee -->
+  <t t-name="sv_hr_org_chart.JobNode" owl="1">
+    <li>
+      <div class="org-node-employee"
+           t-on-click="() => this.viewDetail(props.node.id, props.node.type)">
+
+        <div class="node-title">
+          <t t-esc="props.node.name"/>
+        </div>
+        <div class="node-job">
+          <strong>Mã:</strong>
+          <t t-if="props.node.position_code">
+            <t t-esc="props.node.position_code"/>
+          </t>
+        </div>
+
+        <div class="node-job">
+          <strong>Phòng ban:</strong>
+          <t t-if="props.node.department_id">
+            <t t-esc="props.node.department_id"/>
+          </t>
+        </div>
+
+        <div class="node-job">
+          <strong>Nhóm:</strong>
+          <t t-if="props.node.group_id">
+            <t t-esc="props.node.group_id"/>
+          </t>
+        </div>
+
+        <t t-if="props.node and props.node.children and props.node.children.length > 0">
+          <button class="btn btn-sm btn-outline-secondary toggle-btn mt-2"
+                  t-on-click.stop="() => this.toggleNode(props.node.id)">
+            <t t-esc="this.isExpanded(props.node.id) ? '-' : '+'"/>
+          </button>
+        </t>
+      </div>
+
+      <!-- Đệ quy render employee con -->
+      <t t-if="this.isExpanded(props.node.id)">
+        <ul>
+          <t t-foreach="props.node.children" t-as="child" t-key="child.type + '-' + child.id">
+            <t t-call="sv_hr_org_chart.JobNode">
+              <t t-set="props" t-value="{'node': child}"/>
+            </t>
+          </t>
+        </ul>
+      </t>
+    </li>
+  </t>
+</templates>

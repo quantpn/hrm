@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="sv_hr_org_chart.OrgChartDivisionTemplate" owl="1">
+      <div class="o_content d-flex justify-content-center w-100">
+        <div class="o_hierarchy_renderer d-flex flex-column w-100 pt-5 px-2">
+
+            <!-- Tiêu đề chính -->
+            <div class="text-center mb-4">
+                <h2 class="text-xl font-bold text-gray-900">DANH SÁCH KHỐI</h2>
+            </div>
+
+            <!-- danh sách khối-->
+            <div class="o_hierarchy_row row justify-content-center flex-wrap row-cols-2 row-cols-lg-5 g-2 g-lg-3 mb-5">
+                <t t-foreach="state.divisions" t-as="division" t-key="division.id">
+                    <div    t-attf-style="background-color: #{colors[division.color]};"
+                            class="card border shadow-sm p-3 text-center align-items-center cursor-pointer">
+                        <div>
+                            <h5>
+                                <t t-esc="division.name"/>
+                            </h5>
+                        </div>
+                        <t t-if="division.has_children != False">
+                            <button class="hierarchy_button btn btn-primary"
+                                    t-on-click="() => this.ViewDivisionTree(division.id, division.type)">
+                                Xem sơ đồ
+                            </button>
+                        </t>
+                    </div>
+                </t>
+            </div>
+            <!-- Sơ đồ tổ chức -->
+            <div class="org-tree border-top pt-4 mt-3">
+                <t t-if="state.tree">
+                  <div class="org-tree-scroll">
+                    <OrgChartRenderer node="state.tree"/>
+                  </div>
+                </t>
+            </div>
+        </div>
+      </div>
+  </t>
+
+
+</templates>

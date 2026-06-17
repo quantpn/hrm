@@ -1,5 +1,6 @@
 from . import attendance_rate
 from . import hr_attendance
+
 # from . import hr_work_entry
 from . import hr_payslip
 from . import res_config_setting

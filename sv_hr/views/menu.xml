@@ -69,6 +69,9 @@
             <menuitem name="Danh mục hộ kinh doanh" id="menu_household_category_action" parent="menu_employee_management_config" sequence="6" action="household_category_action"/>
             <menuitem name="Vùng đóng bhxh" id="menu_social_insurance_area" parent="menu_employee_management_config" sequence="8" action="social_insurance_area_action"/>
 
+        <record id="hr.menu_hr_root" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
 
 
 </odoo>
