@@ -9,9 +9,9 @@ ENV LC_ALL=en_US.UTF-8
 
 RUN update-locale LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
 
-RUN mkdir -p /usr/share/fonts/truetype/times-new-roman
-COPY ./fonts/times-new-roman.ttf /usr/share/fonts/truetype/times-new-roman/
-RUN fc-cache -f -v
+#RUN mkdir -p /usr/share/fonts/truetype/times-new-roman
+#COPY ./fonts/times-new-roman.ttf /usr/share/fonts/truetype/times-new-roman/
+#RUN fc-cache -f -v
 
 COPY ./requirements.txt /etc/odoo/requirements.txt
 
