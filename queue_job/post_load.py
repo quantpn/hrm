@@ -7,8 +7,7 @@ _logger = logging.getLogger(__name__)
 
 def post_load():
     _logger.info(
-        "Apply Request._get_session_and_dbname monkey patch to capture db"
-        " from request with multiple databases"
+        "Apply Request._get_session_and_dbname monkey patch to capture db from request with multiple databases"
     )
     _get_session_and_dbname_orig = http.Request._get_session_and_dbname
 

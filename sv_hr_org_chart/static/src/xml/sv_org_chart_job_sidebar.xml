@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="sv_hr_org_chart.HrJobOrgChartOwlSidebar" owl="1">
+        <div class="d-flex" style="height: 100vh;">
+            <!-- Sidebar -->
+            <div class="org-division-sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3>Phòng ban</h3>
+                </div>
+                <div class="sidebar-content">
+                    <t t-foreach="state.departments" t-as="department" t-key="department.id">
+                        <div class="mb-3">
+                            <div t-attf-style="border: 1px solid #{colors[department.color]};"
+                                    class="division-item">
+                                <span class="division-name" t-esc="department.name"></span>
+                                <div class="action-buttons">
+                                    <div class="division-children">
+                                        <span class="count-children" t-esc="department.count_children"></span>
+                                    </div>
+                                    <t t-if="department.has_children">
+                                        <button class="btn btn-sm toggle-btn"
+                                                t-on-click="() => this.toggleNodedepartment(department.id)">
+                                            <t t-esc="this.isExpandeddepartment(department.id)? '-':'+'"/>
+                                        </button>
+<!--                                        <button class="btn btn-sm toggle-btn"-->
+<!--                                                t-on-click="() => this.ViewJobTree(department.id)">-->
+<!--                                            <i class="fa fa-eye"></i>-->
+<!--                                        </button>-->
+                                    </t>
+                                </div>
+
+                            </div>
+                            <t t-if="this.isExpandeddepartment(department.id)">
+                                <div class="o_treeConnector">
+                                    <t t-foreach="department.jobs" t-as="job" t-key="job.id">
+                                        <div class="o_treeEntry">
+                                            <div class="child-wrapper">
+                                                <div t-attf-style="border: 1px solid #{colors[job.color]};"
+                                                        class="division-item">
+                                                    <span class="child-name" t-esc="job.name"></span>
+                                                    <t t-if="job.has_children">
+                                                        <div class="action-buttons">
+                                                            <div class="division-children">
+                                                                <span class="count-children" t-esc="job.count_children"></span>
+                                                            </div>
+                                                            <t t-if="job.has_children">
+                                                                <button class="btn btn-sm toggle-btn"
+                                                                        t-on-click="() => this.ViewJobTree(job.id)">
+                                                                    <i class="fa fa-eye"></i>
+                                                                </button>
+                                                            </t>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                    <div class="department-border">
+                        <div class="sidebar-header">
+                            <h3>Nhóm</h3>
+                        </div>
+                        <t t-foreach="state.groups" t-as="group" t-key="group.id">
+                            <div class="mb-3">
+                                <div t-attf-style="border: 1px solid #{colors[group.color]};"
+                                        class="division-item">
+                                    <span class="division-name" t-esc="group.name"></span>
+                                    <div class="action-buttons">
+                                        <div class="division-children">
+                                            <span class="count-children" t-esc="group.count_children"></span>
+                                        </div>
+                                        <t t-if="group.has_children">
+                                            <button class="btn btn-sm toggle-btn"
+                                                    t-on-click="() => this.toggleNodedegroup(group.id)">
+                                                    <t t-esc="this.isExpandedgroup(group.id)? '-':'+'"/>
+                                            </button>
+                                        </t>
+<!--                                        <button class="btn btn-sm toggle-btn"-->
+<!--                                                t-on-click="() => this.ViewJobTree(group.id)">-->
+<!--                                            <i class="fa fa-eye"></i>-->
+<!--                                        </button>-->
+                                    </div>
+
+                                </div>
+                                <t t-if="this.isExpandedgroup(group.id)">
+                                    <div class="o_treeConnector">
+                                        <t t-foreach="group.jobs" t-as="job" t-key="job.id">
+                                            <div class="o_treeEntry">
+                                                <div class="child-wrapper">
+                                                    <div t-attf-style="border: 1px solid #{colors[job.color]};"
+                                                            class="division-item">
+                                                        <span class="child-name" t-esc="job.name"></span>
+                                                        <t t-if="job.has_children">
+                                                            <div class="action-buttons">
+                                                                <div class="division-children">
+                                                                    <span class="count-children" t-esc="job.count_children"></span>
+                                                                </div>
+                                                                <t t-if="job.has_children">
+                                                                    <button class="btn btn-sm toggle-btn"
+                                                                            t-on-click="() => this.ViewJobTree(job.id)">
+                                                                        <i class="fa fa-eye"></i>
+                                                                    </button>
+                                                                </t>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <!-- resizer handle -->
+                <div class="resizer" id="resizer"></div>
+            </div>
+<!--             Chart Content -->
+            <div class="org-chart-content flex-grow-1 p-4">
+                <t t-if="state.tree">
+                  <div class="org-tree-scroll-sidebar-content">
+                    <OrgChartJobRenderer node="state.tree"/>
+                  </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

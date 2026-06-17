@@ -218,10 +218,7 @@ class DelayableGraph(Graph):
         :func:`odoo.addons.queue_job.tests.common.trap_jobs`.
         """
         envs = {vertex.recordset.env for vertex in vertices}
-        for env in envs:
-            if must_run_without_delay(env):
-                return True
-        return False
+        return any(must_run_without_delay(env) for env in envs)
 
     @staticmethod
     def _ensure_same_graph_uuid(jobs):
@@ -229,7 +226,7 @@ class DelayableGraph(Graph):
         jobs_count = len(jobs)
         if jobs_count == 0:
             raise ValueError("Expecting jobs")
-        elif jobs_count == 1:
+        if jobs_count == 1:
             if jobs[0].graph_uuid:
                 raise ValueError(
                     f"Job {jobs[0]} is a single job, it should not have a graph uuid"
@@ -238,10 +235,9 @@ class DelayableGraph(Graph):
             graph_uuids = {job.graph_uuid for job in jobs if job.graph_uuid}
             if len(graph_uuids) > 1:
                 raise ValueError("Jobs cannot have dependencies between several graphs")
-            elif len(graph_uuids) == 1:
-                graph_uuid = graph_uuids.pop()
-            else:
-                graph_uuid = str(uuid.uuid4())
+            graph_uuid = (
+                graph_uuids.pop() if len(graph_uuids) == 1 else str(uuid.uuid4())
+            )
             for job in jobs:
                 job.graph_uuid = graph_uuid
 
@@ -483,11 +479,7 @@ class Delayable:
         return [self]
 
     def __repr__(self):
-        return (
-            f"Delayable({self.recordset}."
-            f"{self._job_method.__name__ if self._job_method else ''}"
-            f"({self._job_args}, {self._job_kwargs}))"
-        )
+        return f"Delayable({self.recordset}.{self._job_method.__name__ if self._job_method else ''}({self._job_args}, {self._job_kwargs}))"
 
     def __del__(self):
         if not self._generated_job:
@@ -656,9 +648,6 @@ class DelayableRecordset:
         return _delay_delayable
 
     def __str__(self):
-        return (
-            f"DelayableRecordset({self.delayable.recordset._name}"
-            f"{getattr(self.delayable.recordset, '_ids', '')})"
-        )
+        return f"DelayableRecordset({self.delayable.recordset._name}{getattr(self.delayable.recordset, '_ids', '')})"
 
     __repr__ = __str__

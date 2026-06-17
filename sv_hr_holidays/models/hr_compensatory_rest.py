@@ -5,15 +5,25 @@ _logger = logging.getLogger(__name__)
 
 
 class HrCompensatoryRest(models.Model):
-    _name = 'hr.compensatory.rest'
-    _description = 'Theo dõi số dư nghỉ bù tồn đọng'
+    _name = "hr.compensatory.rest"
+    _description = "Theo dõi số dư nghỉ bù tồn đọng"
 
-    allocation_id = fields.Many2one('hr.leave.allocation', string='Đơn phân bổ', index=True)
-    year = fields.Integer(string='Năm tồn', required=True, default=lambda self: fields.Date.today().year - 1)
-    rest_hours = fields.Float(string='Số giờ tồn', default=0.0)
+    allocation_id = fields.Many2one(
+        "hr.leave.allocation", string="Đơn phân bổ", index=True
+    )
+    year = fields.Integer(
+        string="Năm tồn",
+        required=True,
+        default=lambda self: fields.Date.today().year - 1,
+    )
+    rest_hours = fields.Float(string="Số giờ tồn", default=0.0)
 
     _sql_constraints = [
-        ('allocation_year_unique', 'unique(allocation_id, year)', 'Mỗi Đơn phân bổ chỉ có một bản ghi tồn đọng cho mỗi năm!')
+        (
+            "allocation_year_unique",
+            "unique(allocation_id, year)",
+            "Mỗi Đơn phân bổ chỉ có một bản ghi tồn đọng cho mỗi năm!",
+        )
     ]
 
     @api.model
@@ -51,7 +61,7 @@ class HrCompensatoryRest(models.Model):
                       AND holiday_status_id IN (SELECT id FROM hr_leave_type WHERE x_leave_type_code = 'NB')
                     ORDER BY employee_id, id DESC
                 )
-                SELECT 
+                SELECT
                     ta.id as allocation_id,
                     ta.employee_id,
                     GREATEST(0, COALESCE(al.total_allocated, 0) - COALESCE(us.total_used, 0)) as final_rest
@@ -70,14 +80,18 @@ class HrCompensatoryRest(models.Model):
         to_create = []
         for row in results:
             # Luôn tạo bản ghi tồn (kể cả bằng 0) để làm mốc lịch sử cho năm đó
-            to_create.append({
-                'allocation_id': row['allocation_id'],
-                'year': year_to_close,
-                'rest_hours': round(row['final_rest'], 2)
-            })
+            to_create.append(
+                {
+                    "allocation_id": row["allocation_id"],
+                    "year": year_to_close,
+                    "rest_hours": round(row["final_rest"], 2),
+                }
+            )
 
         if to_create:
             # Xóa các bản ghi trùng năm nếu chạy lại cron
-            self.search([('year', '=', year_to_close)]).unlink()
+            self.search([("year", "=", year_to_close)]).unlink()
             self.create(to_create)
-            _logger.info("Đã chốt tồn nghỉ bù thành công cho %s nhân viên.", len(to_create))
+            _logger.info(
+                "Đã chốt tồn nghỉ bù thành công cho %s nhân viên.", len(to_create)
+            )

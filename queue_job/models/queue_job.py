@@ -113,9 +113,7 @@ class QueueJob(models.Model):
     retry = fields.Integer(string="Current try")
     max_retries = fields.Integer(
         string="Max. retries",
-        help="The job will fail if the number of tries reach the "
-        "max. retries.\n"
-        "Retries are infinite when empty.",
+        help="The job will fail if the number of tries reach the max. retries.\nRetries are infinite when empty.",
     )
     # FIXME the name of this field is very confusing
     channel_method_name = fields.Char(string="Complete Method Name", readonly=True)
@@ -139,8 +137,7 @@ class QueueJob(models.Model):
             "queue_job",
             ["identity_key"],
             where=(
-                "state in ('pending','enqueued','wait_dependencies') "
-                "AND identity_key IS NOT NULL"
+                "state in ('pending','enqueued','wait_dependencies') AND identity_key IS NOT NULL"
             ),
             comment=("Queue Job: partial index for identity_key on active states"),
         )
@@ -214,8 +211,7 @@ class QueueJob(models.Model):
         return {
             "id": self.id,
             "title": (
-                f"<strong>{html_escape(self.display_name)}</strong><br/>"
-                f"{html_escape(self.func_string)}"
+                f"<strong>{html_escape(self.display_name)}</strong><br/>{html_escape(self.func_string)}"
             ),
             "color": colors.get(self.state, default)[0],
             "border": colors.get(self.state, default)[1],
@@ -224,16 +220,17 @@ class QueueJob(models.Model):
 
     def _compute_graph_jobs_count(self):
         graph_uuids = [uuid for uuid in self.mapped("graph_uuid") if uuid]
-        if graph_uuids:
-            count_per_graph_uuid = dict(
+        count_per_graph_uuid = (
+            dict(
                 self.env["queue.job"]._read_group(
                     [("graph_uuid", "in", graph_uuids)],
                     groupby=["graph_uuid"],
                     aggregates=["__count"],
                 )
             )
-        else:
-            count_per_graph_uuid = {}
+            if graph_uuids
+            else {}
+        )
         for record in self:
             record.graph_jobs_count = count_per_graph_uuid.get(record.graph_uuid) or 0
 
@@ -386,8 +383,7 @@ class QueueJob(models.Model):
         """
         self.ensure_one()
         return self.env._(
-            "Something bad happened during the execution of the job. "
-            "More details in the 'Exception Information' section."
+            "Something bad happened during the execution of the job. More details in the 'Exception Information' section."
         )
 
     def _needaction_domain_get(self):

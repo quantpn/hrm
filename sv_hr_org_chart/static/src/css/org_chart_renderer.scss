@@ -1,0 +1,260 @@
+// CSS gốc cho sơ đồ ngang
+.org-container {
+  overflow: auto;
+  padding: 20px;
+  max-height: 100vh;
+}
+
+.toggle-btn {
+  font-size: 12px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.org-chart {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.org-chart ul {
+  padding-top: 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-left: 0;
+}
+
+.org-chart ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-left: 1px solid #ccc;
+  width: 0;
+  height: 20px;
+}
+
+.org-chart li {
+  list-style-type: none;
+  text-align: center;
+  position: relative;
+  padding: 20px 5px 0 5px;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.org-chart li::before,
+.org-chart li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  border-top: 1px solid #ccc;
+  width: 50%;
+  height: 20px;
+}
+
+.org-chart li::after {
+  right: auto;
+  left: 50%;
+  border-left: 1px solid #ccc;
+}
+
+.org-chart li:only-child::before,
+.org-chart li:only-child::after {
+  display: none;
+}
+
+.org-chart li:only-child {
+  padding-top: 0;
+}
+
+.org-chart li:first-child::before,
+.org-chart li:last-child::after {
+  border: none;
+}
+
+.org-chart li:last-child::before {
+  border-right: 1px solid #ccc;
+  border-radius: 0 5px 0 0;
+}
+
+.org-chart li:first-child::after {
+  border-radius: 5px 0 0 0;
+}
+
+.org-node {
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  min-width: 160px;
+  display: inline-block;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.org-node-department {
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  min-width: 160px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+
+.org-node:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.node-title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.node-meta {
+  font-size: 13px;
+  color: #666;
+}
+
+.org-node.has-products {
+  background-color: #ffffb3;
+  cursor: pointer;
+}
+
+.org-node.has-products:hover {
+  background-color: #ffff00 !important;
+}
+
+// CSS mới cho layout dọc của employee groups
+.employee-groups-vertical {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  // Đường kết nối từ node cha xuống
+//   &::before {
+//     content: '';
+//     position: absolute;
+//     top: -20px;
+//     left: 6%;
+// //     transform: translateX(-50%);
+//     border-left: 1px solid #ccc;
+//     height: 50px;
+//   }
+}
+
+.employee-group-item {
+  position: relative;
+  margin: 8px 0;
+}
+
+.employee-group-node {
+  min-width: 140px;
+  margin-right: 40px;
+  border-color: #2ca02c;
+  
+  .node-title {
+    font-size: 14px;
+  }
+  
+  .node-meta {
+    font-size: 12px;
+  }
+}
+
+// CSS cho layout hỗn hợp
+.mixed-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  position: relative;
+  
+  // Đường kết nối từ node cha
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 1px solid #ccc;
+    height: 20px;
+  }
+}
+
+.departments-horizontal {
+  padding: 0;
+  margin: 0 0 30px 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  
+  // Đường ngang kết nối departments
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1px solid #ccc;
+    width: 0;
+    height: 20px;
+  }
+}
+
+.mixed-employee-groups {
+  border-top: 2px dashed #ccc;
+  padding-top: 20px;
+  margin-top: 20px;
+  
+  .employee-groups-title {
+    background-color: #f8f9fa;
+    padding: 8px 16px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 15px;
+    border: 1px solid #dee2e6;
+  }
+  
+  &::before {
+    display: none; // Ẩn đường kết nối vì đã có border-top
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .org-container {
+    padding: 10px;
+  }
+  
+  .org-node {
+    min-width: 120px;
+    padding: 8px 12px;
+  }
+  
+  .employee-group-node {
+    min-width: 100px;
+  }
+  
+  .node-title {
+    font-size: 14px !important;
+  }
+  
+  .node-meta {
+    font-size: 11px !important;
+  }
+}
+
+.org-node,
+.org-node-department,
+.employee-group-node {
+  cursor: pointer;
+}

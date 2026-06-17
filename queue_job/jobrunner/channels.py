@@ -351,10 +351,11 @@ class ChannelQueue:
 
     def get_wakeup_time(self, wakeup_time=0):
         if self._eta_queue:
-            if not wakeup_time:
-                wakeup_time = self._eta_queue[0].eta
-            else:
-                wakeup_time = min(wakeup_time, self._eta_queue[0].eta)
+            wakeup_time = (
+                self._eta_queue[0].eta
+                if not wakeup_time
+                else min(wakeup_time, self._eta_queue[0].eta)
+            )
         return wakeup_time
 
 
@@ -448,18 +449,14 @@ class Channel:
         """The full name of the channel, in dot separated notation."""
         if self.parent:
             return self.parent.fullname + "." + self.name
-        else:
-            return self.name
+        return self.name
 
     def get_subchannel_by_name(self, subchannel_name):
         return self.children.get(subchannel_name)
 
     def __str__(self):
         capacity = "∞" if self.capacity is None else str(self.capacity)
-        return (
-            f"{self.fullname}(C:{capacity},Q:{len(self._queue)},"
-            f"R:{len(self._running)},F:{len(self._failed)})"
-        )
+        return f"{self.fullname}(C:{capacity},Q:{len(self._queue)},R:{len(self._running)},F:{len(self._failed)})"
 
     def remove(self, job):
         """Remove a job from the channel."""
@@ -548,8 +545,7 @@ class Channel:
             if now < self._pause_until:
                 if self.has_capacity():
                     _logger.debug(
-                        "channel %s paused until %s because "
-                        "of throttle delay between jobs",
+                        "channel %s paused until %s because of throttle delay between jobs",
                         self,
                         self._pause_until,
                     )
@@ -579,14 +575,14 @@ class Channel:
             return wakeup_time
         if self._pause_until:
             # this channel is paused, request wakeup at the end of the pause
-            if not wakeup_time:
-                wakeup_time = self._pause_until
-            else:
-                wakeup_time = min(wakeup_time, self._pause_until)
+            return (
+                self._pause_until
+                if not wakeup_time
+                else min(wakeup_time, self._pause_until)
+            )
             # since this channel is paused, no need to look at the
             # wakeup time of children nor eta jobs, as such jobs would not
             # run anyway because they would end up in this paused channel
-            return wakeup_time
         wakeup_time = self._queue.get_wakeup_time(wakeup_time)
         for child in self.children.values():
             wakeup_time = child.get_wakeup_time(wakeup_time)
@@ -876,8 +872,7 @@ class ChannelManager:
                     config["capacity"] = int(capacity)
                 except Exception as ex:
                     raise ValueError(
-                        f"Invalid channel config {config_string}: "
-                        f"invalid capacity {capacity}"
+                        f"Invalid channel config {config_string}: invalid capacity {capacity}"
                     ) from ex
                 for config_item in config_items[2:]:
                     kv = split_strip(config_item, "=")
@@ -887,8 +882,7 @@ class ChannelManager:
                         k, v = kv
                     else:
                         raise ValueError(
-                            f"Invalid channel config {config_string}: "
-                            f"incorrect config item {config_item}"
+                            f"Invalid channel config {config_string}: incorrect config item {config_item}"
                         )
                     if k in config:
                         raise ValueError(

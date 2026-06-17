@@ -2,15 +2,16 @@ from odoo import models, fields, api
 from datetime import date, timedelta
 from calendar import monthrange
 
+
 class HrContract(models.Model):
-    _inherit = 'hr.version'
+    _inherit = "hr.version"
 
     adjust_salary_transfer_ids = fields.One2many(
-        'staff.transfer',
-        'contract_id',
-        string='Tờ trình điều chỉnh lương đã duyệt',
-        domain=[('type', '=', 'adjust_salary'), ('state', '=', 'approved')],
-        help='Danh sách các tờ trình điều chỉnh lương đã duyệt thuộc hợp đồng này'
+        "staff.transfer",
+        "contract_id",
+        string="Tờ trình điều chỉnh lương đã duyệt",
+        domain=[("type", "=", "adjust_salary"), ("state", "=", "approved")],
+        help="Danh sách các tờ trình điều chỉnh lương đã duyệt thuộc hợp đồng này",
     )
 
     def get_social_insurance_wage(self, month, year):
@@ -21,11 +22,16 @@ class HrContract(models.Model):
         """
         self.ensure_one()
         target_day = date(year, month, 15)
-        valid_transfers = self.adjust_salary_transfer_ids.filtered(lambda t:
-                                                                   t.state == 'approved' and
-                                                                   t.effective_date and
-                                                                   t.effective_date <= target_day)
-        sorted_transfers = valid_transfers.sorted(key=lambda t: t.effective_date, reverse=True)
+        valid_transfers = self.adjust_salary_transfer_ids.filtered(
+            lambda t: (
+                t.state == "approved"
+                and t.effective_date
+                and t.effective_date <= target_day
+            )
+        )
+        sorted_transfers = valid_transfers.sorted(
+            key=lambda t: t.effective_date, reverse=True
+        )
         if sorted_transfers:
             return sorted_transfers[0].wage or 0.0
         return self.wage or 0.0
@@ -44,19 +50,26 @@ class HrContract(models.Model):
 
         result = {}
         if contract_id:
-            contracts = self.env['hr.version'].browse(contract_id)
+            contracts = self.env["hr.version"].browse(contract_id)
             for rec in contracts:
-                if rec.employee_id and rec.employee_id.insurance_status == 'paying':
-                # insurance = self.env['sv.social.insurance'].search([('employee_id', '=', rec.employee_id.id), ('date_start', '<=', target_day)], order='date_start desc', limit=1)
-                # if insurance and insurance.insurance_status == 'paying':
+                if rec.employee_id and rec.employee_id.insurance_status == "paying":
+                    # insurance = self.env['sv.social.insurance'].search([('employee_id', '=', rec.employee_id.id), ('date_start', '<=', target_day)], order='date_start desc', limit=1)
+                    # if insurance and insurance.insurance_status == 'paying':
                     valid_transfers = rec.adjust_salary_transfer_ids.filtered(
-                        lambda t: t.state == 'approved' and t.effective_date and t.effective_date <= target_day
+                        lambda t: (
+                            t.state == "approved"
+                            and t.effective_date
+                            and t.effective_date <= target_day
+                        )
                     )
-                    sorted_transfers = valid_transfers.sorted(key=lambda t: t.effective_date, reverse=True)
-                    if sorted_transfers:
-                        wage_bhxh = sorted_transfers[0].wage or 0.0
-                    else:
-                        wage_bhxh = rec.wage or 0.0
+                    sorted_transfers = valid_transfers.sorted(
+                        key=lambda t: t.effective_date, reverse=True
+                    )
+                    wage_bhxh = (
+                        sorted_transfers[0].wage or 0.0
+                        if sorted_transfers
+                        else rec.wage or 0.0
+                    )
                 else:
                     wage_bhxh = 0.0
                 result[rec.id] = wage_bhxh
@@ -67,20 +80,25 @@ class HrContract(models.Model):
         """
         Hàm phụ trợ đếm tổng công thực tế từ hr.attendance trong một khoảng thời gian.
         """
-        attendances = self.env['hr.attendance'].sudo().search([
-            ('employee_id', '=', employee_id),
-            ('attendance_date', '>=', start_date),
-            ('attendance_date', '<=', end_date)
-        ])
+        attendances = (
+            self.env["hr.attendance"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", employee_id),
+                    ("attendance_date", ">=", start_date),
+                    ("attendance_date", "<=", end_date),
+                ]
+            )
+        )
         # Tổng hợp các loại công tính lương
-        total_work = sum(
-            (att.work_normal or 0.0) + (att.is_holiday or 0.0) +
-            (att.leave_day or 0.0) + (att.off_day or 0.0)
+        return sum(
+            (att.work_normal or 0.0)
+            + (att.is_holiday or 0.0)
+            + (att.leave_day or 0.0)
+            + (att.off_day or 0.0)
             for att in attendances
         )
-        return total_work
-
-
 
     @api.model
     def count_salary_components(self, contract_ids=None, month=None, year=None):
@@ -91,27 +109,42 @@ class HrContract(models.Model):
         month_start = date(year, month, 1)
         month_end = date(year, month, days_in_month)
         # 1. Lấy công chuẩn để làm mẫu số
-        standard_work_map = self.env['hr.version'].count_standard_work(contract_ids, month=month, year=year)
+        standard_work_map = self.env["hr.version"].count_standard_work(
+            contract_ids, month=month, year=year
+        )
         result = {}
-        contracts = self.env['hr.version'].browse(contract_ids) if contract_ids else []
+        contracts = self.env["hr.version"].browse(contract_ids) if contract_ids else []
         fields_map = [
-            ("Lương cơ bản", "wage"), ("Lương hiệu suất", "performance_salary"),
-            ("Hỗ trợ ăn ca", "shift_meal_allowance"), ("Hỗ trợ xăng xe", "fuel_allowance"),
-            ("Hỗ trợ điện thoại", "phone_allowance"), ("Hỗ trợ đi lại", "travel_allowance"),
-            ("Thưởng hiệu quả công việc", "performance_bonus"), ("Phụ cấp Máy tính", "computer_allowance"),
-            ("Phụ cấp CCDC khác", "tools_allowance"), ("PC kiêm nhiệm", "concurrent_allowance"),
-            ("PC đặc thù", "special_allowance"), ("Phụ cấp khác 1", "other_one_allowance"),
-            ("Phụ cấp khác 2", "other_two_allowance"), ("Phụ cấp khác 3", "other_three_allowance"),
-            ("Phụ cấp ca đêm", "night_shift_allowance"), ("Phụ cấp lưu trú", "accommodation_allowance"),
-            ("Phụ cấp cung đường", "road_allowance"), ("PC thu ngân", "cashier_allowance"),
+            ("Lương cơ bản", "wage"),
+            ("Lương hiệu suất", "performance_salary"),
+            ("Hỗ trợ ăn ca", "shift_meal_allowance"),
+            ("Hỗ trợ xăng xe", "fuel_allowance"),
+            ("Hỗ trợ điện thoại", "phone_allowance"),
+            ("Hỗ trợ đi lại", "travel_allowance"),
+            ("Thưởng hiệu quả công việc", "performance_bonus"),
+            ("Phụ cấp Máy tính", "computer_allowance"),
+            ("Phụ cấp CCDC khác", "tools_allowance"),
+            ("PC kiêm nhiệm", "concurrent_allowance"),
+            ("PC đặc thù", "special_allowance"),
+            ("Phụ cấp khác 1", "other_one_allowance"),
+            ("Phụ cấp khác 2", "other_two_allowance"),
+            ("Phụ cấp khác 3", "other_three_allowance"),
+            ("Phụ cấp ca đêm", "night_shift_allowance"),
+            ("Phụ cấp lưu trú", "accommodation_allowance"),
+            ("Phụ cấp cung đường", "road_allowance"),
+            ("PC thu ngân", "cashier_allowance"),
             ("PC tăng ca", "overtime_allowance"),
         ]
 
         for rec in contracts:
             # 2. Xác định các giai đoạn (Periods) trong tháng dựa trên tờ trình thay đổi lương
             transfers = rec.adjust_salary_transfer_ids.filtered(
-                lambda t: t.state == 'approved' and t.effective_date and t.effective_date <= month_end
-                          and (not t.expiration_date or t.expiration_date >= month_start)
+                lambda t: (
+                    t.state == "approved"
+                    and t.effective_date
+                    and t.effective_date <= month_end
+                    and (not t.expiration_date or t.expiration_date >= month_start)
+                )
             ).sorted(key=lambda t: t.effective_date)
             periods = []
             current_date = month_start
@@ -142,7 +175,7 @@ class HrContract(models.Model):
             actual_values = {f"actual_{field}": 0.0 for _, field in fields_map}
             std_work = standard_work_map.get(rec.id, 0.0)
             # Lưu mức thỏa thuận cao nhất cho các trường có biến động 0-X
-            max_contract_val = {field: 0.0 for field in fields_to_calc_by_work}
+            max_contract_val = dict.fromkeys(fields_to_calc_by_work, 0.0)
             for start, end, source in periods:
                 num_days_in_period = (end - start).days + 1
                 for _, field in fields_map:
@@ -153,18 +186,26 @@ class HrContract(models.Model):
                             max_contract_val[field] = current_val
                         # Tính toán số tiền thực hưởng dựa trên ngày CÔNG thực tế trong giai đoạn
                         if std_work > 0:
-                            actual_work = self._get_actual_work_days(rec.employee_id.id, start, end)
-                            actual_values[f"actual_{field}"] += (current_val * actual_work) / std_work
+                            actual_work = self._get_actual_work_days(
+                                rec.employee_id.id, start, end
+                            )
+                            actual_values[f"actual_{field}"] += (
+                                current_val * actual_work
+                            ) / std_work
                     else:
                         # Trường hợp cố định: Tính tỉ lệ theo NGÀY LỊCH và cộng vào key gốc
-                        values[field] += (current_val * num_days_in_period) / days_in_month
+                        values[field] += (
+                            current_val * num_days_in_period
+                        ) / days_in_month
             # 5. Làm tròn và Gộp kết quả cuối cùng
             final_values = {}
             for _, field in fields_map:
                 if field in fields_to_calc_by_work:
                     # Phụ cấp biến động: Key gốc là mức Max, actual_ là số thực tính
                     final_values[field] = round(max_contract_val[field], 0)
-                    final_values[f"actual_{field}"] = round(actual_values[f"actual_{field}"], 0)
+                    final_values[f"actual_{field}"] = round(
+                        actual_values[f"actual_{field}"], 0
+                    )
                 else:
                     # Phụ cấp ổn định: Key gốc là số thực tính theo ngày lịch, actual_ mặc định 0
                     final_values[field] = round(values[field], 0)
@@ -174,13 +215,20 @@ class HrContract(models.Model):
 
     def action_create_salary_adjustment(self):
         self.ensure_one()
-        action = self.env['ir.actions.act_window']._for_xml_id('sv_hr_custom.action_staff_transfer_adjust_salary')
-        action['view_mode'] = 'form'
-        action['views'] = [(self.env.ref('sv_hr_custom.view_staff_transfer_form_adjust_salary').id, 'form')]
-        action['target'] = 'current'
-        action['context'] = {
-            'default_employee_id': self.employee_id.id,
-            'default_type': 'adjust_salary',
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "sv_hr_custom.action_staff_transfer_adjust_salary"
+        )
+        action["view_mode"] = "form"
+        action["views"] = [
+            (
+                self.env.ref("sv_hr_custom.view_staff_transfer_form_adjust_salary").id,
+                "form",
+            )
+        ]
+        action["target"] = "current"
+        action["context"] = {
+            "default_employee_id": self.employee_id.id,
+            "default_type": "adjust_salary",
             # 'default_contract_id': self.id,
         }
 

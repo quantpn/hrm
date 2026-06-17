@@ -63,9 +63,7 @@ class IrActionsReport(models.Model):
         "Fallback",
         size=128,
         help=(
-            "If the user does not provide a template this will be used "
-            "it should be a relative path to root of YOUR module "
-            "or an absolute path on your server."
+            "If the user does not provide a template this will be used it should be a relative path to root of YOUR module or an absolute path on your server."
         ),
     )
     py3o_multi_in_one = fields.Boolean(
@@ -119,7 +117,7 @@ class IrActionsReport(models.Model):
         fmt = Formats()
         for rec in self:
             rec.is_py3o_native_format = False
-            if not rec.report_type == "py3o" or not rec.py3o_filetype:
+            if rec.report_type != "py3o" or not rec.py3o_filetype:
                 continue
             filetype = rec.py3o_filetype
             rec.is_py3o_native_format = fmt.get_format(filetype).native
@@ -134,7 +132,7 @@ class IrActionsReport(models.Model):
         for rec in self:
             rec.is_py3o_report_not_available = False
             rec.msg_py3o_report_not_available = ""
-            if not rec.report_type == "py3o":
+            if rec.report_type != "py3o":
                 continue
             if not rec.is_py3o_native_format and not rec.lo_bin_path:
                 rec.is_py3o_report_not_available = True
@@ -160,8 +158,7 @@ class IrActionsReport(models.Model):
         report = self._get_report(report_ref)
         if report.report_type != "py3o":
             raise RuntimeError(
-                "py3o rendition is only available on py3o report.\n"
-                f"(current: '{report.report_type}', expected 'py3o'"
+                f"py3o rendition is only available on py3o report.\n(current: '{report.report_type}', expected 'py3o'"
             )
         return (
             self.env["py3o.report"]

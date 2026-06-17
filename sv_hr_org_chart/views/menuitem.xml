@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="sv_org_chart_menu_company"
+              name="Sơ đồ công ty"
+              parent="sv_hr.menu_organizational_chart"
+              action="sv_action_org_chart_company_client"
+              sequence="1"/>
+
+    <menuitem id="sv_org_chart_menu_department_chart"
+              name="Sơ đồ tổ chức phòng ban"
+              parent="sv_hr.menu_organizational_chart"
+              action="sv_action_org_chart_department_chart_client"
+              sequence="2"/>
+
+        <menuitem id="sv_menu_hr_job_org_chart_owl"
+            name="Sơ đồ chức danh"
+            action="sv_action_hr_job_org_chart_owl_client"
+            parent="sv_hr.menu_organizational_chart"
+            sequence="3"
+        />
+<!--    <menuitem id="sv_menu_hr_employee_org_chart_owl"-->
+<!--        name="Sơ đồ chức danh (OWL)"-->
+<!--        action="sv_action_hr_employee_org_chart_owl_client"-->
+<!--        parent="sv_hr.menu_organizational_chart"-->
+<!--        sequence="3"-->
+
+<!--    />-->
+<!--    <menuitem id="sv_menu_hr_employee_org_chart"-->
+<!--        name="Sơ đồ chức danh"-->
+<!--        action="hr_org_chart.action_hr_employee_org_chart"-->
+<!--        groups="hr.group_hr_user"-->
+<!--        parent="sv_hr.menu_organizational_chart"-->
+<!--        sequence="4"-->
+<!--    />-->
+</odoo>

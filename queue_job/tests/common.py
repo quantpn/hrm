@@ -93,13 +93,15 @@ def trap_jobs():
             # to the database)
             jobs_tester.perform_enqueued_jobs()
     """
-    with mock.patch(
-        "odoo.addons.queue_job.delay.Job",
-        name="Job Class",
-        unsafe=True,
-    ) as job_cls_mock:
-        with JobsTrap(job_cls_mock) as trap:
-            yield trap
+    with (
+        mock.patch(
+            "odoo.addons.queue_job.delay.Job",
+            name="Job Class",
+            unsafe=True,
+        ) as job_cls_mock,
+        JobsTrap(job_cls_mock) as trap,
+    ):
+        yield trap
 
 
 class JobCall(typing.NamedTuple):
@@ -213,10 +215,7 @@ class JobsTrap:
             actual_lines = "\n".join(
                 f" * {self._format_job_call(call)}" for call in actual_calls
             )
-            msg = (
-                f"Job {self._format_job_call(expected_call)} was not enqueued.\n"
-                f"Actual enqueued jobs:\n{actual_lines}"
-            )
+            msg = f"Job {self._format_job_call(expected_call)} was not enqueued.\nActual enqueued jobs:\n{actual_lines}"
             raise AssertionError(msg)
 
     def perform_enqueued_jobs(self):
@@ -288,13 +287,12 @@ class JobsTrap:
             patcher.stop()
 
     def _filtered_enqueued_jobs(self, job_method):
-        enqueued_jobs = [
+        return [
             job
             for job in self.enqueued_jobs
             if job.func.__self__ == job_method.__self__
             and job.func.__func__ == job_method.__func__
         ]
-        return enqueued_jobs
 
     def _format_job_call(self, call):
         # Build method argument string (positional and keyword) separately
@@ -312,11 +310,7 @@ class JobsTrap:
             f"{key}={value}" for key, value in call.properties.items()
         )
 
-        return (
-            f"<{call.method.__self__}>."
-            f"{call.method.__name__}({method_args}) "
-            f"with properties ({props_str})"
-        )
+        return f"<{call.method.__self__}>.{call.method.__name__}({method_args}) with properties ({props_str})"
 
     def __repr__(self):
         return repr(self.calls)

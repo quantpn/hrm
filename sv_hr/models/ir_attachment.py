@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # pylint: disable=super-with-arguments
 import logging
 import os
@@ -11,10 +10,10 @@ _logger = logging.getLogger(__name__)
 
 
 class IrAttachment(models.Model):
-    _inherit = 'ir.attachment'
+    _inherit = "ir.attachment"
 
-    def _to_http_stream_with_db(self, db_name, default_mimetype='image/jpeg'):
-        """ Clone _to_http_stream method and adding db_name param """
+    def _to_http_stream_with_db(self, db_name, default_mimetype="image/jpeg"):
+        """Clone _to_http_stream method and adding db_name param"""
         self.ensure_one()
 
         stream = Stream(
@@ -24,34 +23,32 @@ class IrAttachment(models.Model):
             public=self.public,
         )
         if self.store_fname:
-            stream.type = 'path'
+            stream.type = "path"
             stream.path = werkzeug.security.safe_join(
-                os.path.abspath(config.filestore(db_name)),
-                self.store_fname
+                os.path.abspath(config.filestore(db_name)), self.store_fname
             )
 
             stat = os.stat(stream.path)
             stream.last_modified = stat.st_mtime
             stream.size = stat.st_size
         elif self.db_datas:
-            stream.type = 'data'
+            stream.type = "data"
             stream.data = self.raw
             stream.last_modified = self.write_date
             stream.size = len(stream.data)
 
         elif self.url:
             static_path = root.get_static_file(
-                self.url,
-                host=request.httprequest.environ.get('HTTP_HOST', '')
+                self.url, host=request.httprequest.environ.get("HTTP_HOST", "")
             )
             if static_path:
                 stream = Stream.from_path(static_path, public=True)
             else:
-                stream.type = 'url'
+                stream.type = "url"
                 stream.url = self.url
         else:
-            stream.type = 'data'
-            stream.data = b''
+            stream.type = "data"
+            stream.data = b""
             stream.size = 0
         return stream
 
@@ -77,9 +74,9 @@ class IrAttachment(models.Model):
             except Exception:  # pylint: disable=broad-except
                 self.env.cr.rollback()
                 if self.env.registry.has_trigram:
-                    query = SQL('''
+                    query = SQL("""
                         CREATE INDEX IF NOT EXISTS ir_attachment_index_content_applicant_trgm_idx
                         ON ir_attachment USING gin (index_content gin_trgm_ops)
                         WHERE res_model = 'hr.applicant'
-                    ''')
+                    """)
                     self.env.cr.execute(query)
