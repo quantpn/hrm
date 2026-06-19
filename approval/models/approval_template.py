@@ -251,7 +251,7 @@ for record in self:
         if not model_id:
             return
 
-        state_field = model_id.state_field
+        state_field = model_id.state_field or 'state'
         state_draft = model_id.state_draft
         state_cancel = model_id.state_cancel
 

@@ -160,29 +160,52 @@ class Approve(models.Model):
 
             odoobot_id = self.env.ref("base.partner_root").id
 
-            # Gửi tin nhắn cho người lập phiếu
-            channel_id = (
-                self.env["discuss.channel"]
-                .with_user(SUPERUSER_ID)
-                .channel_get(partners_to=[approve_id.pic_user_id.partner_id.id])
-            )
-            channel_id.message_post(
-                body=Markup(self._get_todo_message_body(record_id, approve_id)),
-                author_id=odoobot_id,
-            )
+            if approve_id.pic_user_id.partner_id:
+                partner_id = approve_id.pic_user_id.partner_id.id
 
-            # Gửi tin cho người cần duyệt
-            for line in approve_id.lines[0].stage_id.lines:
-                partner_id = line.user_id.partner_id
-                channel_id = (
-                    self.env["discuss.channel"]
-                    .with_user(SUPERUSER_ID)
-                    .channel_get(partners_to=[partner_id.id])
-                )
-                channel_id.message_post(
+                # Bước 1: Tìm xem đã có kênh chat riêng (chat) giữa User hiện tại và người lập phiếu chưa
+                # Kênh loại 'chat' trong Odoo là kênh giữa 2 người
+                channel_pic = self.env["discuss.channel"].with_user(SUPERUSER_ID).search([
+                    ('channel_type', '=', 'chat'),
+                    ('channel_partner_ids', 'in', [partner_id])
+                ], limit=1)
+
+                # Bước 2: Nếu chưa có kênh chat, tiến hành tạo mới
+                if not channel_pic:
+                    channel_pic = self.env["discuss.channel"].with_user(SUPERUSER_ID).create({
+                        'channel_type': 'chat',
+                        'name': approve_id.pic_user_id.name,
+                        'channel_partner_ids': [(4, partner_id)]
+                    })
+
+                # Bước 3: Bắn tin nhắn vào kênh
+                channel_pic.message_post(
                     body=Markup(self._get_todo_message_body(record_id, approve_id)),
-                    author_id=self.env.user.partner_id.id,
+                    author_id=odoobot_id,
                 )
+
+                # Gửi tin cho người cần duyệt
+            if approve_id.lines and approve_id.lines[0].stage_id.lines:
+                for line in approve_id.lines[0].stage_id.lines:
+                    approver_partner = line.user_id.partner_id
+                    if approver_partner:
+                        # Tìm kênh chat với người duyệt
+                        channel_approver = self.env["discuss.channel"].with_user(SUPERUSER_ID).search([
+                            ('channel_type', '=', 'chat'),
+                            ('channel_partner_ids', 'in', [approver_partner.id])
+                        ], limit=1)
+
+                        if not channel_approver:
+                            channel_approver = self.env["discuss.channel"].with_user(SUPERUSER_ID).create({
+                                'channel_type': 'chat',
+                                'name': line.user_id.name,
+                                'channel_partner_ids': [(4, approver_partner.id)]
+                            })
+
+                        channel_approver.message_post(
+                            body=Markup(self._get_todo_message_body(record_id, approve_id)),
+                            author_id=self.env.user.partner_id.id,
+                        )
 
             # tạo bản ghi tiến trình duyệt
             if record_id._name == "purchase.order":
@@ -515,69 +538,76 @@ class Approve(models.Model):
                             )
                         line.write(vals)
 
-                        # Gửi tin nhắn cho người lập phiếu
-                        channel_id = (
-                            self.env["discuss.channel"]
-                            .with_user(SUPERUSER_ID)
-                            .channel_get(
-                                partners_to=[approve_id.pic_user_id.partner_id.id]
+                        # Gửi tin nhắn cho người lập phiếu (Sửa cho Odoo 19)
+                        if approve_id.pic_user_id.partner_id:
+                            partner_id = approve_id.pic_user_id.partner_id.id
+                            channel_pic = self.env["discuss.channel"].with_user(SUPERUSER_ID).search([
+                                ('channel_type', '=', 'chat'),
+                                ('channel_partner_ids', 'in', [partner_id])
+                            ], limit=1)
+
+                            if not channel_pic:
+                                channel_pic = self.env["discuss.channel"].with_user(SUPERUSER_ID).create({
+                                    'channel_type': 'chat',
+                                    'name': approve_id.pic_user_id.name,
+                                    'channel_partner_ids': [(4, partner_id)]
+                                })
+
+                            channel_pic.message_post(
+                                body=Markup(
+                                    self._get_notify_message_body(record_id, approve_id)
+                                ),
+                                author_id=odoobot_id,
                             )
-                        )
-                        channel_id.message_post(
-                            body=Markup(
-                                self._get_notify_message_body(record_id, approve_id)
-                            ),
-                            author_id=odoobot_id,
-                        )
 
                         # Ghi log
                         if hasattr(record_id, "message_post"):
                             body = _("%s đã phê duyệt") % self.env.user.name
                             record_id.message_post(body=body)
 
-                        # Nếu cấp duyệt này xong => gửi thông báo cho người duyệt ở cấp tiếp theo
-                        if line.approved:
-                            next_stage = True
-                            remaining_users = line.stage_id.lines.mapped("user_id").ids
-                            self._clear_approval_activities(
-                                record_id, user_ids=remaining_users
-                            )
+                            # Nếu cấp duyệt này xong => gửi thông báo cho người duyệt ở cấp tiếp theo
+                            if line.approved:
+                                next_stage = True
+                                remaining_users = line.stage_id.lines.mapped("user_id").ids
+                                self._clear_approval_activities(
+                                    record_id, user_ids=remaining_users
+                                )
 
-                            des_vals = {}
-                            # Xóa toàn bộ người duyệt nếu phê duyệt xong
-                            if _current_approval_user_field in record_id._fields:
-                                des_vals = {_current_approval_user_field: False}
-                            if self.env.user.id in line.stage_id.lines.user_id.ids:
-                                if "x_current_stage_id" in record_id._fields:
-                                    des_vals.update({"x_current_stage_id": False})
-                                if "x_approval_progress_ids" in record_id._fields:
-                                    filter_func = partial(
-                                        lambda x, stage_id: (
-                                            x.step_approval_id.id == stage_id
-                                            and x.progress_status != "rejected"
-                                        ),
-                                        stage_id=line.stage_id.id,
-                                    )
-                                    current_approval_progress = (
-                                        record_id.x_approval_progress_ids.filtered(
-                                            filter_func
+                                des_vals = {}
+                                # Xóa toàn bộ người duyệt nếu phê duyệt xong
+                                if _current_approval_user_field in record_id._fields:
+                                    des_vals = {_current_approval_user_field: False}
+                                if self.env.user.id in line.stage_id.lines.user_id.ids:
+                                    if "x_current_stage_id" in record_id._fields:
+                                        des_vals.update({"x_current_stage_id": False})
+                                    if "x_approval_progress_ids" in record_id._fields:
+                                        filter_func = partial(
+                                            lambda x, stage_id: (
+                                                    x.step_approval_id.id == stage_id
+                                                    and x.progress_status != "rejected"
+                                            ),
+                                            stage_id=line.stage_id.id,
                                         )
-                                    )
-
-                                    if current_approval_progress:
-                                        current_approval_progress.write(
-                                            {
-                                                "progress_check": False,
-                                                "progress_status": "approved",
-                                                "approve_user_id": self.env.user.id,
-                                                "description": "Đã duyệt",
-                                            }
+                                        current_approval_progress = (
+                                            record_id.x_approval_progress_ids.filtered(
+                                                filter_func
+                                            )
                                         )
 
-                                if des_vals:
-                                    record_id.with_context(
-                                        approval_ignore_write_check=True
-                                    ).write(des_vals)
+                                        if current_approval_progress:
+                                            current_approval_progress.write(
+                                                {
+                                                    "progress_check": False,
+                                                    "progress_status": "approved",
+                                                    "approve_user_id": self.env.user.id,
+                                                    "description": "Đã duyệt",
+                                                }
+                                            )
+
+                                    if des_vals:
+                                        record_id.with_context(
+                                            approval_ignore_write_check=True
+                                        ).write(des_vals)
 
                     # Break tại đây để không xét cấp duyệt tiếp theo nếu cấp duyệt hiện tại chưa xong
                     break
@@ -657,19 +687,26 @@ class Approve(models.Model):
                         continue
 
                     for _line in line.stage_id.lines:
-                        partner_id = _line.user_id.partner_id
-                        channel_id = (
-                            self.env["discuss.channel"]
-                            .with_user(SUPERUSER_ID)
-                            .channel_get(partners_to=[partner_id.id])
-                        )
-                        channel_id.message_post(
-                            body=Markup(
-                                self._get_todo_message_body(record_id, approve_id)
-                            ),
-                            author_id=odoobot_id,
-                        )
+                        next_approver_partner = _line.user_id.partner_id
+                        if next_approver_partner:
+                            channel_next = self.env["discuss.channel"].with_user(SUPERUSER_ID).search([
+                                ('channel_type', '=', 'chat'),
+                                ('channel_partner_ids', 'in', [next_approver_partner.id])
+                            ], limit=1)
 
+                            if not channel_next:
+                                channel_next = self.env["discuss.channel"].with_user(SUPERUSER_ID).create({
+                                    'channel_type': 'chat',
+                                    'name': _line.user_id.name,
+                                    'channel_partner_ids': [(4, next_approver_partner.id)]
+                                })
+
+                            channel_next.message_post(
+                                body=Markup(
+                                    self._get_todo_message_body(record_id, approve_id)
+                                ),
+                                author_id=odoobot_id,
+                            )
         else:
             raise UserError(
                 "Không tìm thấy luồng phê duyệt nào cho bản ghi này. Hãy thử tải lại trang"
@@ -732,22 +769,30 @@ class Approve(models.Model):
                                 )
 
                         # Gửi tin nhắn cho người lập phiếu
-                        odoobot_id = self.env.ref("base.partner_root").id
-                        channel_id = (
-                            self.env["discuss.channel"]
-                            .with_user(SUPERUSER_ID)
-                            .channel_get(
-                                partners_to=[approve_id.pic_user_id.partner_id.id]
+                        if approve_id.pic_user_id.partner_id:
+                            odoobot_id = self.env.ref("base.partner_root").id
+                            partner_id = approve_id.pic_user_id.partner_id.id
+
+                            channel_pic = self.env["discuss.channel"].with_user(SUPERUSER_ID).search([
+                                ('channel_type', '=', 'chat'),
+                                ('channel_partner_ids', 'in', [partner_id])
+                            ], limit=1)
+
+                            if not channel_pic:
+                                channel_pic = self.env["discuss.channel"].with_user(SUPERUSER_ID).create({
+                                    'channel_type': 'chat',
+                                    'name': approve_id.pic_user_id.name,
+                                    'channel_partner_ids': [(4, partner_id)]
+                                })
+
+                            channel_pic.message_post(
+                                body=Markup(
+                                    self._get_notify_message_body(
+                                        record, approve_id, is_accept=False
+                                    )
+                                ),
+                                author_id=odoobot_id,
                             )
-                        )
-                        channel_id.message_post(
-                            body=Markup(
-                                self._get_notify_message_body(
-                                    record, approve_id, is_accept=False
-                                )
-                            ),
-                            author_id=odoobot_id,
-                        )
 
                         # Ghi log
                         if hasattr(record, "message_post"):
