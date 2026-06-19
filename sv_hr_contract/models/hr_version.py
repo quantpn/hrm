@@ -885,11 +885,7 @@ class HrContract(models.Model):
                 rec.name = rec._compute_name()
         return res
 
-    def unlink(self):
-        for rec in self:
-            if rec.state not in ("draft"):
-                raise ValidationError('Chỉ được xóa bản ghi ở trạng thái "Nháp"!')
-        return super().unlink()
+
 
     @api.depends("department_id", "job_position_id")
     def _compute_allowance(self):
