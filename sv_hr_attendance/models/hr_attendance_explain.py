@@ -2223,7 +2223,7 @@ class AttendanceExplanation(models.Model):
                 if "employee_id" not in vals:
                     vals["employee_id"] = employee.id
                 rec = self.sudo().create(vals)
-                rec.approval_submit()
+                # rec.approval_submit()
             else:
                 existing = self.browse(rec_id)
                 if existing:
@@ -2238,6 +2238,7 @@ class AttendanceExplanation(models.Model):
                         f"Không tồn tại giải trình công với ID {rec_id}."
                     )
         except Exception as exc:
+
             raise ValidationError("Lỗi khi tạo hoặc cập nhật giải trình công.") from exc
 
         return {
@@ -2245,6 +2246,30 @@ class AttendanceExplanation(models.Model):
             "state": rec.state,
             "name": rec.name,
         }
+
+    @api.model
+    def app_approval_submit(self, **kwargs):
+        """
+        API Mobile: Trình duyệt giải trình công
+        """
+        vals = kwargs.copy()
+        rec_id = vals.get('id')
+        if not rec_id:
+            raise ValidationError("Thiếu ID giải trình công.")
+        explanation = self.sudo().browse(rec_id)
+        if not explanation.exists():
+            raise ValidationError("Không tồn tại giải trình công với ID %s." % rec_id)
+        if explanation.state != 'draft':
+            raise ValidationError("Chỉ có thể trình duyệt giải trình công đang ở trạng thái Nháp.")
+        explanation.approval_submit()
+        self.env.invalidate_all()
+
+        return {
+            "id": explanation.id,
+            "state": explanation.state,
+            "name": explanation.name,
+        }
+
 
     @api.model
     def app_delete_hr_attendance_explanation(self, **kwargs):
