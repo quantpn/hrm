@@ -4,7 +4,7 @@ from odoo import http
 from odoo.http import request
 from odoo.tools.misc import file_path
 import json
-
+from .main import api_exception_handler
 _logger = logging.getLogger(__name__)
 
 
@@ -41,6 +41,7 @@ _initialize_firebase()
 
 
 class SavaniFcmTokenController(http.Controller):
+
     @http.route(
         "/api/update-device-token",
         type="http",
@@ -78,6 +79,4 @@ class SavaniFcmTokenController(http.Controller):
                 employee_id,
                 str(exc),
             )
-            return request.make_json_response(
-                {"code": 0, "message": f"Internal server error occurred: {str(exc)}"}
-            )
+            return api_exception_handler(exc)

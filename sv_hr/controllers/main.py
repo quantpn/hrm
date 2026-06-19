@@ -5,16 +5,87 @@ from odoo.modules.registry import Registry
 from odoo.http import request
 import base64
 import odoo
+from odoo import api, http, SUPERUSER_ID
+from odoo.modules.registry import Registry
+from odoo.http import request
+
+from odoo.exceptions import ValidationError, UserError, MissingError, AccessError, AccessDenied
+from .exceptions import APIException, UnauthorizedException, DisallowedHost, DecryptionError
 
 _logger = logging.getLogger(__name__)
 
 
+def api_exception_handler(exc):
+    """
+    Hàm xử lý lỗi tập trung được map tương đương với @app.exception_handler của FastAPI.
+    Nhận vào đối tượng Exception và trả về JSON Response với mã lỗi HTTP chính xác.
+    """
+    try:
+        if request and request.env and request.env.cr:
+            request.env.cr.rollback()
+    except Exception:
+        pass
+
+    if (
+            isinstance(exc, (UnauthorizedException, AccessError, AccessDenied))
+            or "Access Denied" in getattr(exc, 'message', str(exc))
+            or "AccessDenied" in exc.__class__.__name__
+    ):
+        return request.make_json_response({
+            "message": getattr(exc, 'message', "Thông tin xác thực không chính xác hoặc không có quyền."),
+            "data": None,
+            "code": 0
+        }, status=401)
+
+    if isinstance(exc, DisallowedHost):
+        return request.make_json_response({
+            "message": getattr(exc, 'message', str(exc)),
+            "data": None,
+            "code": 0
+        }, status=403)
+
+    if isinstance(exc, (APIException, DecryptionError)):
+        return request.make_json_response({
+            "message": getattr(exc, 'message', exc.args[0] if exc.args else str(exc)),
+            "data": None,
+            "code": 0
+        }, status=400)
+
+    if isinstance(exc, (ValidationError, UserError)):
+        return request.make_json_response({
+            "message": str(exc),
+            "data": None,
+            "code": 0
+        }, status=422)
+
+    if isinstance(exc, MissingError):
+        return request.make_json_response({
+            "message": "Dữ liệu không tồn tại hoặc đã bị xóa trên hệ thống.",
+            "data": None,
+            "code": 0
+        }, status=404)
+
+    if isinstance(exc, json.JSONDecodeError):
+        return request.make_json_response({
+            "message": f"Dữ liệu JSON gửi lên sai cú pháp: {str(exc)}",
+            "data": None,
+            "code": 0
+        }, status=400)
+    _logger.error("Internal Server Error on API: %s", str(exc), exc_info=True)
+    return request.make_json_response({
+        "message": f"Internal Server Error: {str(exc)}",
+        "data": None,
+        "code": 0
+    }, status=500)
+
 class MainController(http.Controller):
+
     def _sanitize_and_get_model(self, model_name):
         sanitized_model = model_name.replace("-", ".")
         if sanitized_model not in request.env:
             return None
         return request.env[sanitized_model]
+
 
     @http.route(
         "/api/models/<string:model_name>/execute/<string:func_name>",
@@ -28,7 +99,12 @@ class MainController(http.Controller):
             model_env = self._sanitize_and_get_model(model_name)
             if model_env is None:
                 return request.make_json_response(
-                    {"message": f"Model '{model_name}' not found."}
+                {
+                    "message": f"Model '{model_name}' not found.",
+                    "data": None,
+                    "code": 0
+                },
+                status = 400
                 )
 
             body_data = json.loads(request.httprequest.data or "{}")
@@ -42,8 +118,11 @@ class MainController(http.Controller):
             if not hasattr(model_env, func_name):
                 return request.make_json_response(
                     {
-                        "message": f"Function '{func_name}' not found on model '{model_name}'."
-                    }
+                        "message": f"Function '{func_name}' not found on model '{model_name}'.",
+                        "data": None,
+                        "code": 0
+                    },
+                    status=400
                 )
 
             res = getattr(model_env, func_name)(*args, **func_kwargs)
@@ -53,7 +132,7 @@ class MainController(http.Controller):
             _logger.error(
                 "Error executing %s on %s: %s", func_name, model_name, str(exc)
             )
-            return request.make_json_response({"message": str(exc)})
+            return api_exception_handler(exc)
 
     @http.route(
         "/api/models/<string:model_name>/upload_files/<string:func_name>",
@@ -112,10 +191,7 @@ class MainController(http.Controller):
 
         except Exception as exc:
             _logger.error("Error in upload files to %s: %s", model_name, str(exc))
-            return request.make_response(
-                f'{{"message": "{str(exc)}"}}',
-                headers=[("Content-Type", "application/json")],
-            )
+            return api_exception_handler(exc)
 
     @http.route(
         "/api/models/<string:model_name>/download_file/<int:attachment_id>",
@@ -146,7 +222,7 @@ class MainController(http.Controller):
             _logger.error(
                 "Error downloading attachment %s: %s", attachment_id, str(exc)
             )
-            return request.make_response("Internal Server Error", status=500)
+            return api_exception_handler(exc)
 
     @http.route(
         "/api/models/search/<string:model_name>",
@@ -160,7 +236,12 @@ class MainController(http.Controller):
             sanitized_model = model_name.replace("-", ".")
             if sanitized_model not in request.env:
                 return request.make_json_response(
-                    {"message": f"Model '{sanitized_model}' does not exist."}
+                    {
+                        "message": f"Model '{sanitized_model}' does not exist.",
+                        "data": None,
+                        "code": 0
+                    },
+                    status=400
                 )
             body_data = json.loads(request.httprequest.data or "{}")
             domain = body_data.get("domain", [])
@@ -187,7 +268,7 @@ class MainController(http.Controller):
             _logger.error(
                 "Error during generic search on model %s: %s", model_name, str(exc)
             )
-            return request.make_json_response({"message": str(exc)})
+            return api_exception_handler(exc)
 
     @http.route("/recheck/image/<int:attachment_id>", type="http", auth="none")
     def get_recheck_image(self, attachment_id, **kwargs):
@@ -211,9 +292,9 @@ class MainController(http.Controller):
                 return attachment._to_http_stream_with_db(db).get_response(
                     as_attachment=kwargs.get("download")
                 )
-        except Exception as e:
+        except Exception as exc:
             _logger.error("Error serving recheck image: %s", e)
-            return http.request.not_found()
+            return api_exception_handler(exc)
 
     @http.route(
         "/app/signup/user", type="http", auth="none", methods=["POST"], csrf=False
@@ -228,7 +309,8 @@ class MainController(http.Controller):
             phone = payload.get("phone")
             if not name or not email or not password:
                 return request.make_json_response(
-                    {"result": False, "message": "Missing required fields."}, status=400
+                    {"result": False, "message": "Missing required fields.", "data": None,
+                        "code": 0}, status=400
                 )
             db_name = request.session.db or request.httprequest.headers.get(
                 "X-Odoo-Db-Filter"
@@ -238,7 +320,8 @@ class MainController(http.Controller):
                 db_name = dbs[0] if dbs else False
             if not db_name:
                 return request.make_json_response(
-                    {"result": False, "message": "Database could not be resolved."},
+                    {"result": False, "message": "Database could not be resolved.", "data": None,
+                        "code": 0},
                     status=400,
                 )
 
@@ -248,7 +331,8 @@ class MainController(http.Controller):
                 existed = sudo_env["res.users"].search([("login", "=", login)], limit=1)
                 if existed:
                     return request.make_json_response(
-                        {"result": False, "message": "Login or Email already exists."},
+                        {"result": False, "message": "Login or Email already exists.", "data": None,
+                        "code": 0},
                         status=400,
                     )
                 employee_fields = sudo_env["hr.employee"].fields_get()
@@ -279,13 +363,7 @@ class MainController(http.Controller):
                         _logger.error(
                             "Failed to execute action_create_employee: %s", str(exc)
                         )
-                        return request.make_json_response(
-                            {
-                                "result": True,
-                                "user_id": user.id,
-                                "message": f"Employee profile creation failed: {str(exc)}. Please check required fields: {required_fields}",
-                            }
-                        )
+                        return api_exception_handler(exc)
                 return request.make_json_response(
                     {
                         "result": True,
@@ -297,13 +375,7 @@ class MainController(http.Controller):
             _logger.error(
                 "Global system error during signup execution: %s", str(global_exc)
             )
-            return request.make_json_response(
-                {
-                    "result": False,
-                    "message": f"Internal server error: {str(global_exc)}",
-                },
-                status=500,
-            )
+            return api_exception_handler(exc)
 
     @http.route(
         "/app/forgot-password",
@@ -342,8 +414,8 @@ class MainController(http.Controller):
             )
 
             return {"message": "Link đặt lại mật khẩu đã được gửi đến email của bạn"}
-        except Exception as e:
-            return {"message": f"Lỗi hệ thống khi gửi mail: {str(e)}"}
+        except Exception as exc:
+            return api_exception_handler(exc)
 
     @http.route(
         "/api/app/login-logo", type="http", auth="public", methods=["GET"], csrf=False
@@ -378,5 +450,5 @@ class MainController(http.Controller):
                     ("Cache-Control", "max-age=86400, public"),
                 ],
             )
-        except Exception:
-            return request.make_response(b"", headers=[("Content-Type", "image/png")])
+        except Exception as exc:
+            return api_exception_handler(exc)

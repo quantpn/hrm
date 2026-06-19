@@ -711,3 +711,84 @@ class HrPayslip(models.Model):
             )
             if result:
                 record.sum_overtime_min = result[0].get("overtime_cal", 0)
+
+    @api.model
+    def get_list_payslip(self, **kwargs):
+        """
+                API mobile gọi để lấy danh sách phiếu lương của bản thân
+                """
+        user_id = self._uid
+        offset = kwargs.get('offset', 0)
+        limit = kwargs.get('limit', 50)
+        date_from = kwargs.get('date_from')
+        date_to = kwargs.get('date_to')
+        employee = self.env['hr.employee'].search([('user_id', '=', user_id)], limit=1)
+        if not employee:
+            return {"total": 0, "offset": offset, "limit": limit, "records": []}
+        domain = [('employee_id', '=', employee.id), ('state', '=', 'done')]
+        if date_from:
+            domain.append(('date_from', '>=', date_from))
+        if date_to:
+            domain.append(('date_to', '<=', date_to))
+        payslips = self.sudo().search(domain, offset=offset, limit=limit, order="date_from desc")
+        total_count = self.sudo().search_count(domain)
+        result = []
+        for slip in payslips:
+            result.append({
+                "id": slip.id,
+                "name": slip.name or '',
+                "employee_id": slip.employee_id.id,
+                "employee_name": slip.employee_id.name,
+                "employee_code": slip.employee_id.employee_code or '',
+                "date_from": slip.date_from,
+                "date_to": slip.date_to,
+            })
+        data = {
+            "total": total_count,
+            "offset": offset,
+            "limit": limit,
+            "records": result
+        }
+        return data
+
+    @api.model
+    def get_salary_payslip_details(self, **kwargs):
+        """
+        API mobile gọi để lấy chi tiết một phiếu lương cụ thể
+        """
+        payslip_id = kwargs.get('id', 0)
+        if not payslip_id:
+            raise ValidationError('Thiếu ID phiếu lương.')
+        payslip = self.sudo().browse(payslip_id)
+        if not payslip.exists():
+            raise UserError(f"Không tìm thấy phiếu lương với ID: {payslip_id}.")
+        result = [{
+            "id": payslip.id,
+            "name": payslip.name if payslip.name else '',
+            "number": payslip.number if payslip.number else '',
+            "date_from": payslip.date_from,
+            "date_to": payslip.date_to,
+            "employee_id": payslip.employee_id.id,
+            "employee_name": payslip.employee_id.name,
+            "employee_code": payslip.employee_id.employee_code,
+            "job_name": payslip.employee_id.job_id.name if payslip.employee_id.job_id else '',
+            'social_insurance_amount': payslip.contract_id.social_insurance_amount if payslip.contract_id else 0,
+            'total_salary': payslip.total_salary,
+            "work_conversion": payslip.work_conversion,
+            "lcd": payslip._get_salary_line_total('LCD'),
+            "kpi": payslip._get_salary_line_total('KPI1'),
+            'TPC': payslip._get_salary_line_total('TPC'),
+            "diligence_kpi": payslip.diligence_kpi,
+            "truylinh": payslip.kpi_salary_adjustment if payslip.kpi_salary_adjustment > 0 else 0,
+            "real_total_salary": payslip.real_total_salary,
+            "truythu": abs(payslip.kpi_salary_adjustment) if payslip.kpi_salary_adjustment < 0 else 0,
+            "bhxh": payslip._get_salary_line_total('TBHXHCN'),
+            "tncn": payslip._get_salary_line_total('TNCN'),
+            "doanphi": payslip._get_salary_line_total('ĐP'),
+            "total_minus": payslip.total_minus,
+            "total_received": payslip._get_salary_line_total('CK'),
+        }]
+        data = {
+            "records": result
+        }
+        return data
