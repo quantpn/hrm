@@ -972,13 +972,6 @@ class HrEmployee(models.Model):
             image_url = f"/employee/avatar/{employee.id}"
 
             security_groups = [
-                "sv_security.sv_branch_manager",
-                "sv_security.sv_manager",
-                "sv_security.sv_division_manager",
-                "sv_security.sv_c_and_b",
-                "sv_security.sv_c_and_b_manager",
-                "sv_security.sv_hr_manager",
-                "sv_security.sv_director",
                 "base.group_system",
             ]
             access_staff_transfer = False

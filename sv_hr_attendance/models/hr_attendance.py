@@ -2835,13 +2835,7 @@ class HrAttendance(models.Model):
         user = self.env.user
         group_xml_ids = [
             "base.group_system",
-            "sv_security.sv_branch_manager",
-            "sv_security.sv_manager",
-            "sv_security.sv_c_and_b",
-            "sv_security.sv_c_and_b_manager",
-            "sv_security.sv_division_manager",
-            "sv_security.sv_hr_manager",
-            "sv_security.sv_director",
+
         ]
         has_access = any(user.has_group(xml_id) for xml_id in group_xml_ids)
         if not has_access:
@@ -2966,61 +2960,58 @@ class HrAttendance(models.Model):
     def get_top_violations(self, **kwargs):
         month = int(kwargs.get("month"))
         year = int(kwargs.get("year"))
-        report_type = kwargs.get("type")  # 'department', 'group', 'employee'
+        report_type = kwargs.get("type")
         if not month or not year or not report_type:
             return {"message": "Thiếu tham số month, year hoặc type"}
+
         user = self.env.user
         has_access = any(
             [
                 user.has_group("base.group_system"),
-                user.has_group("sv_security.sv_director"),
-                user.has_group("sv_security.sv_manager"),
-                user.has_group("sv_security.sv_branch_manager"),
-                user.has_group("sv_security.sv_hr_manager"),
-                user.has_group("sv_security.sv_c_and_b_manager"),
             ]
         )
         if not has_access:
             return {"message": "Bạn không có quyền truy cập dữ liệu này"}
+
         first_day = date(year, month, 1)
         last_day = date(year, month, calendar_lib.monthrange(year, month)[1])
+
         if report_type == "employee":
-            target_id = "emp.id"
-            target_name = "emp.name"
+            target_id = "pub.id"
+            target_name = "pub.name"
             join_clause = ""
         elif report_type == "department":
             target_id = "dep.id"
             target_name = "COALESCE(dep.name->>'vi_VN', 'Phòng ban không tên')"
-            # Dùng INNER JOIN để chỉ lấy nhân viên có phòng ban
-            join_clause = "INNER JOIN hr_department dep ON emp.department_id = dep.id"
+            join_clause = "INNER JOIN hr_department dep ON pub.department_id = dep.id"
         elif report_type == "group":
             target_id = "grp.id"
             target_name = "COALESCE(grp.name, 'Nhóm không tên')"
-            # Dùng INNER JOIN để chỉ lấy nhân viên có nhóm/chi nhánh
-            join_clause = "INNER JOIN sv_employee_group grp ON emp.group_id = grp.id"
+            join_clause = "INNER JOIN sv_employee_group grp ON pub.group_id = grp.id"
         else:
             return {"message": "Type không hợp lệ"}
 
         query = f"""
-                SELECT
-                    {target_id} as id,
-                    {target_name} as name,
-                    SUM(CASE WHEN att.late = True THEN 1 ELSE 0 END) as count_late,
-                    SUM(CASE WHEN att.early = True THEN 1 ELSE 0 END) as count_early,
-                    SUM(CASE WHEN att.is_missing_check = True THEN 1 ELSE 0 END) as count_missing,
-                    (SUM(CASE WHEN att.late = True THEN 1 ELSE 0 END) +
-                     SUM(CASE WHEN att.early = True THEN 1 ELSE 0 END) +
-                     SUM(CASE WHEN att.is_missing_check = True THEN 1 ELSE 0 END)) as total_violations
-                FROM hr_attendance att
-                JOIN hr_employee emp ON att.employee_id = emp.id
-                {join_clause}
-                WHERE att.attendance_date >= %s
-                  AND att.attendance_date <= %s
-                  AND (att.late = True OR att.early = True OR att.is_missing_check = True)
-                GROUP BY {target_id}, {target_name}
-                ORDER BY total_violations DESC
-                LIMIT 5
-            """
+                    SELECT
+                        {target_id} as id,
+                        {target_name} as name,
+                        SUM(CASE WHEN att.late = True THEN 1 ELSE 0 END) as count_late,
+                        SUM(CASE WHEN att.early = True THEN 1 ELSE 0 END) as count_early,
+                        SUM(CASE WHEN att.is_missing_check = True THEN 1 ELSE 0 END) as count_missing,
+                        (SUM(CASE WHEN att.late = True THEN 1 ELSE 0 END) +
+                         SUM(CASE WHEN att.early = True THEN 1 ELSE 0 END) +
+                         SUM(CASE WHEN att.is_missing_check = True THEN 1 ELSE 0 END)) as total_violations
+                    FROM hr_attendance att
+                    JOIN hr_employee emp ON att.employee_id = emp.id
+                    JOIN hr_employee_public pub ON pub.employee_id = emp.id 
+                    {join_clause}
+                    WHERE att.attendance_date >= %s
+                      AND att.attendance_date <= %s
+                      AND (att.late = True OR att.early = True OR att.is_missing_check = True)
+                    GROUP BY {target_id}, {target_name}
+                    ORDER BY total_violations DESC
+                    LIMIT 5
+                """
 
         self.env.cr.execute(query, (first_day, last_day))
         return self.env.cr.dictfetchall()
