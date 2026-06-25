@@ -28,10 +28,10 @@ class Stage(models.Model):
         "No. of Authorizer", compute="compute_no_of_author", readonly=True, store=True
     )
     no_of_approve = fields.Integer(
-        "No. of Approvals Required", required=True, tracking=True
+        "No. of Approvals Required", required=True, tracking=True, defaut=1
     )
     no_of_reject = fields.Integer(
-        "No. of Rejections Required", required=True, tracking=True
+        "No. of Rejections Required", required=True, tracking=True, defaut=1
     )
     lines = fields.One2many("approval.stage.line", "master_id", "Details", copy=True)
 
