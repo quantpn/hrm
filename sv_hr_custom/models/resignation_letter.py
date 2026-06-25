@@ -220,8 +220,6 @@ class ResignationLetter(models.Model):
             raise ValidationError(
                 'Không thể chuyển về trạng thái "Nháp" khi ngày nghỉ việc đã đến hoặc đã qua!'
             )
-        if self.contract_id:
-            self.contract_id.terminate_contract_date = False
         self.state = "draft"
 
     def _cron_employee_quited(self):
@@ -260,7 +258,7 @@ class ResignationLetter(models.Model):
 
         if "state" in vals and vals["state"] == "approved":
             if self.contract_id:
-                self.contract_id.terminate_contract_date = self.day_off
+                self.contract_id.date_end = self.day_off
             if self.day_off <= date.today():
                 self.employee_quited()
             self.create_work_status_history()

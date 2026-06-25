@@ -9,8 +9,6 @@
                     <button class="btn btn-secondary" name="button_send_mail" type="object" string="Send Mail"/>
                     <button class="btn btn-secondary" name="action_popup_draft_contract" type="object"
                             invisible="official_contract" string="Create Official Contract"/>
-                    <button class="btn btn-secondary" name="action_popup_terminate_contract" type="object"
-                             string="Thanh lý hợp đồng"/>
                     <button class="btn btn-primary" name="action_create_leave_allocation" type="object"
                              string="Tạo phân bổ"/>
                 </header>
@@ -31,6 +29,8 @@
                                 <field name="tax_form" />
                                 <field name="process_contract" invisible="1"/>
                                 <field name="contract_date_end"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
                                 <field name="company_country_id" invisible="1"/>
                                 <field name="country_code" invisible="1"/>
                                 <label for="resource_calendar_id"/>
@@ -55,7 +55,6 @@
                                 <field name="trial_date_end" force_save="1" invisible="not is_service_contract"/>
                                 <field name="official_contract"/>
                                 <field name="trade_union" />
-                                <field name="terminate_contract_date" groups="base.group_system" />
                             </group>
                         </group>
                     <notebook>

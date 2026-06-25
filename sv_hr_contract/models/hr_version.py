@@ -140,9 +140,6 @@ class HrContract(models.Model):
     trade_union = fields.Boolean(
         "Tham gia công đoàn",
     )
-    terminate_contract_date = fields.Date(
-        "Ngày thanh lý hợp đồng", help="Ngày thanh lý hợp đồng", tracking=True
-    )
     household_id = fields.Many2one(
         related="employee_id.household_id", string="Hộ kinh doanh", tracking=True
     )
@@ -398,22 +395,7 @@ class HrContract(models.Model):
                 + rec.other_three_allowance
             )
 
-    def _cron_check_terminate_contracts(self):
-        """Cron job: tự động đóng HĐ nếu đến ngày thanh lý"""
-        today = date.today()
-        contracts = self.search(
-            [("state", "=", "open"), ("terminate_contract_date", "=", today)]
-        )
-        for contract in contracts:
-            contract.state = "close"
-            contract.employee_id.work_status = "quited"
-            contract.employee_id.parent_id = False
-            contract.employee_id.coach_id = False
 
-    @api.constrains("employee_id", "state", "kanban_state", "date_start", "date_end")
-    def _check_current_contract(self):
-        """Bỏ qua check trùng của base, check trùng bằng hàm _check_time_contract_unique"""
-        return
 
     @api.depends("date_start", "time_contract", "contract_type_id")
     def compute_date_end(self):
@@ -556,17 +538,6 @@ class HrContract(models.Model):
             "target": "new",
         }
 
-    def action_popup_terminate_contract(self):
-        return {
-            "name": "Thanh lý hợp đồng",
-            "type": "ir.actions.act_window",
-            "context": {
-                "default_contract_id": self.id,
-            },
-            "res_model": "contract.termination",
-            "view_mode": "form",
-            "target": "new",
-        }
 
     def action_create_leave_allocation(self):
         pass
