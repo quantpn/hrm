@@ -762,12 +762,11 @@ class HrEmployee(models.Model):
 
     @api.model
     def cron_push_global_notification(self):
-        fastapi_url = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param("fastapi.notification.url")
-            .rstrip("/")
-        )
+        fastapi_param = self.env["ir.config_parameter"].sudo().get_param("fastapi.notification.url")
+        if not fastapi_param:
+            return
+        else:
+            fastapi_url = fastapi_param.rstrip("/")
         api_url = f"{fastapi_url}/api/send-noti"
         # api_url = f"http://localhost:8080/api/send-noti"
         employees = self.search([("fcm_token", "!=", False)])

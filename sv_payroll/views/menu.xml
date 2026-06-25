@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="hr_payroll.menu_hr_payroll_payslips" model="ir.ui.menu">
-        <field name="active" eval="False"/>
-    </record>
 
     <!-- Menu -->
     <menuitem id="menu_salary_data"
