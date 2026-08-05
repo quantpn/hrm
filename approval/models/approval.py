@@ -207,70 +207,8 @@ class Approve(models.Model):
                             author_id=self.env.user.partner_id.id,
                         )
 
-            # tạo bản ghi tiến trình duyệt
-            if record_id._name == "purchase.order":
-                approval_process_vals = []
-                for approval_line in approve_id.lines:
-                    approval_process_vals.append(
-                        {
-                            "approval_template_id": approve_id.approval_template_id.id,
-                            "step_approval_id": approval_line.stage_id.id,
-                            "approval_user_ids": [
-                                (6, 0, approval_line.stage_id.lines.user_id.ids)
-                            ],
-                            "description": "Bước duyệt chưa bắt đầu",
-                            "purchase_id": int(record[1]),
-                        }
-                    )
-                approval_process_vals[0].update(
-                    {
-                        "progress_check": True,
-                        # 'approve_user_id': self.env.user.id,
-                        "progress_status": "approving",
-                        "description": "Bước duyệt hiện tại",
-                    }
-                )
-                self.env["approval.progress"].sudo().create(approval_process_vals)
-
-            if record_id._name == "staffing.plan":
-                self._create_approval_progress(approve_id, record, "plan")
-
-            if record_id._name == "staff.transfer":
-                self._create_approval_progress(approve_id, record, "transfer")
-
-            if record_id._name == "reward.discipline":
-                self._create_approval_progress(approve_id, record, "reward")
-
-            if record_id._name == "probationary.assessment":
-                self._create_approval_progress(approve_id, record, "assessment")
-
-            if record_id._name == "contract.extension":
-                self._create_approval_progress(approve_id, record, "contract_extension")
-
-            if record_id._name == "resignation.letter":
-                self._create_approval_progress(approve_id, record, "letter")
-
-            if record_id._name == "probationary.management":
-                self._create_approval_progress(approve_id, record, "management")
-
-            if record_id._name == "challenge.employee":
-                self._create_approval_progress(approve_id, record, "challenge_employee")
-
-            if record_id._name == "challenge.management":
-                self._create_approval_progress(
-                    approve_id, record, "challenge_management"
-                )
-
-            if record_id._name == "hr.attendance.explanation":
-                self._create_approval_progress(
-                    approve_id, record, "attendance_explanation"
-                )
-
-            if record_id._name == "welfare.management":
-                self._create_approval_progress(approve_id, record, "welfare_management")
-
-            if record_id._name == "hr.leave":
-                self._create_approval_progress(approve_id, record, "hr_leave")
+            model_name_conv = record_id._name.replace('.', '_')
+            self._create_approval_progress(approve_id, record, model_name_conv)
 
         return res
 
