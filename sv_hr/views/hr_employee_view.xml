@@ -138,16 +138,16 @@
                 <field name="study_school"/>
                 <field name="certificate_name"/>
                 <field name="degree_classification"/>
-                <field name="date_provide" string="Ngày cấp CCCD" required="1"/>
-                <field name="area_provide" string="Nơi cấp CCCD" required="1"/>
+                <field name="date_provide" string="Ngày cấp CCCD" required="0"/>
+                <field name="area_provide" string="Nơi cấp CCCD" required="0"/>
             </xpath>
             <xpath expr="//field[@name='lang']" position="after">
                 <field name="ethnicity_id"/>
                 <field name="religion"/>
                 <field name="country_of_birth" invisible="1"/>
-                <field name="city_place_of_birth" required="1"/>
-                <field name="ward_place_of_birth" required="1"/>
-                <field name="permanent_house_number" required="1"/>
+                <field name="city_place_of_birth" required="0"/>
+                <field name="ward_place_of_birth" required="0"/>
+                <field name="permanent_house_number" required="0"/>
 <!--                <field name="district_place_of_birth"/>-->
                 <field name="place_of_birth" string="Địa chỉ thường trú"/>
                 <field name="city_now"/>
