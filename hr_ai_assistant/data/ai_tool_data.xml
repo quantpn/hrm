@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record
+        id="ir_actions_server_get_my_leave_balance"
+        model="ir.actions.server"
+    >
+        <field name="name">AI: Get My Leave Balance</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+
+        <field name="ai_tool_description">
+            Get the current logged-in employee's leave balance.
+            Use this tool when the employee asks about allocated,
+            approved, pending, or remaining time off.
+            This tool only returns information for the current user.
+        </field>
+
+        <field name="code"><![CDATA[
+employee = env.user.employee_id
+
+if not employee:
+    ai["result"] = {
+        "error": "No employee is linked to the current user."
+    }
+else:
+    ai["result"] = {
+        "employee_name": employee.name,
+        "balances": employee._get_leave_balance_summary(),
+    }
+        ]]></field>
+    </record>
+</odoo>
